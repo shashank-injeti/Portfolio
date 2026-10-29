@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shashank Injeti | Software Engineer & AI/ML Portfolio</title>
+  <meta name="description" content="Portfolio of Shashank Injeti — First-Year B.Tech CSE (AI & ML) at Newton School of Technology, Pune. Specializing in C++, Python, FastAPI, React, and Competitive Programming.">
+  
+  <!-- Modern Clean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+<style>
+/* ==========================================================================
+   SHASHANK INJETI - SOFTWARE ENGINEERING & AI/ML PORTFOLIO
+   Design System: Minimal Monochrome / Silver Editorial (Ivan.technology inspired)
+   Theme: Pure Deep Obsidian & Silver Tone with Hairline Borders
+   ========================================================================== */
+
+/* --- CSS Reset & Custom Properties --- */
+:root {
+  /* Palette: Dark Luxury Obsidian & Silver */
+  --bg-primary: #09090b;
+  --bg-secondary: #111115;
+  --bg-tertiary: #18181c;
+  --bg-card: rgba(18, 18, 22, 0.75);
+  --bg-card-hover: rgba(28, 28, 34, 0.85);
+  --bg-surface: #141418;
+  
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --border-active: rgba(255, 255, 255, 0.45);
+  
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-faint: #52525b;
+  
+  --accent-white: #ffffff;
+  --accent-silver: #d4d4d8;
+  --accent-glow: rgba(255, 255, 255, 0.08);
+  --indicator-green: #22c55e;
+  
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, Monaco, monospace;
+  
+  /* Layout & Spacing */
+  --max-width: 1200px;
+  --header-height: 72px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Background Subtle Grid & Spotlight */
+.ambient-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 30%), rgba(255, 255, 255, 0.035), transparent 80%),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+}
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography Helpers */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-right: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text-primary);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 100;
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-logo {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-white);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.status-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--indicator-green);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-link span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.nav-link:hover {
+  color: var(--accent-white);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-white);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--accent-white);
+}
+
+.btn-pill:hover {
+  background: var(--accent-white);
+  color: var(--bg-primary);
+  border-color: var(--accent-white);
+}
+
+/* Mobile Nav Toggle */
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO / INTRO SECTION
+   ========================================================================== */
+.hero-section {
+  padding: 6rem 0 4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--accent-white);
+  margin-bottom: 1.75rem;
+  max-width: 950px;
+}
+
+.hero-title .dimmed {
+  color: var(--text-muted);
+}
+
+.hero-description {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+.hero-description strong {
+  color: var(--accent-white);
+  font-weight: 500;
+}
+
+/* Quick Specs Matrix (Ivan Style) */
+.specs-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.spec-cell {
+  background: var(--bg-primary);
+  padding: 1.25rem 1.5rem;
+  transition: background var(--transition-fast);
+}
+
+.spec-cell:hover {
+  background: var(--bg-secondary);
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.spec-value {
+  font-size: 0.9rem;
+  color: var(--accent-white);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-white);
+  color: var(--bg-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--accent-white);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #e4e4e7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--accent-white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ==========================================================================
+   SECTION COMMON LAYOUT
+   ========================================================================== */
+.page-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.section-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   WORKS SECTION (IVAN.TECHNOLOGY FLOW)
+   ========================================================================== */
+.works-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-btn span {
+  color: var(--text-muted);
+}
+
+.filter-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-white);
+}
+
+.filter-btn.active {
+  background: var(--accent-white);
+  color: var(--bg-primary);
+  border-color: var(--accent-white);
+}
+
+.filter-btn.active span {
+  color: #52525b;
+}
+
+/* Works List/Grid */
+.works-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.work-row {
+  background: var(--bg-primary);
+  padding: 1.75rem 2rem;
+  display: grid;
+  grid-template-columns: 80px 2fr 1.5fr 120px 140px;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+}
+
+.work-row:hover {
+  background: var(--bg-secondary);
+}
+
+.work-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-white);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.work-row:hover::after {
+  opacity: 1;
+}
+
+.work-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.work-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.work-title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--accent-white);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.work-status-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.work-status-tag.active {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.work-summary {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.work-tech-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tech-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+
+.work-year-col {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.work-action-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.work-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  background: transparent;
+}
+
+.work-row:hover .work-action-btn {
+  border-color: var(--accent-white);
+  color: var(--bg-primary);
+  background: var(--accent-white);
+}
+
+/* ==========================================================================
+   METRICS & COMPETITIVE PROGRAMMING DASHBOARD
+   ========================================================================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.metric-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.metric-platform {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metric-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.metric-number-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.metric-number {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--accent-white);
+  font-family: var(--font-sans);
+}
+
+.metric-unit {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 0.2rem;
+}
+
+.metric-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+}
+
+.metric-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-white);
+  transition: color var(--transition-fast);
+}
+
+.metric-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   HACKATHONS & ACHIEVEMENTS TIMELINE
+   ========================================================================== */
+.timeline-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.timeline-item {
+  background: var(--bg-primary);
+  padding: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 140px 1.8fr 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  transition: background var(--transition-fast);
+}
+
+.timeline-item:hover {
+  background: var(--bg-secondary);
+}
+
+.timeline-badge-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.timeline-event {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-white);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.timeline-details h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.timeline-details p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.timeline-highlight {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-silver);
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   TECHNICAL SKILLS MATRIX
+   ========================================================================== */
+.skills-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.skill-category-card {
+  background: var(--bg-primary);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background var(--transition-fast);
+}
+
+.skill-category-card:hover {
+  background: var(--bg-secondary);
+}
+
+.skill-category-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-cat-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-white);
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-chip {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.skill-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   INTERACTIVE TERMINAL WIDGET
+   ========================================================================== */
+.terminal-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-window {
+  background: #0c0c0f;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.terminal-topbar {
+  background: #141418;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.terminal-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.terminal-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.term-action-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.term-action-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-white);
+  border-color: var(--border-hover);
+}
+
+.terminal-body {
+  padding: 1.5rem;
+  min-height: 280px;
+  max-height: 420px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.terminal-output {
+  margin-bottom: 1rem;
+  white-space: pre-wrap;
+  color: var(--text-secondary);
+}
+
+.terminal-output .highlight {
+  color: var(--accent-white);
+  font-weight: 600;
+}
+
+.terminal-output .green {
+  color: #4ade80;
+}
+
+.terminal-output .muted {
+  color: var(--text-muted);
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terminal-prompt {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--accent-white);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+/* ==========================================================================
+   ABOUT & EDUCATION SECTION
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.about-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.about-text-col p strong {
+  color: var(--accent-white);
+  font-weight: 500;
+}
+
+.education-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.edu-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.edu-degree {
+  font-size: 1.15rem;
+  color: var(--accent-white);
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.edu-school {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.edu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.edu-list li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.edu-list li::before {
+  content: '•';
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CONTACT / FOOTER SECTION
+   ========================================================================== */
+.contact-section {
+  padding: 6rem 0 4rem;
+}
+
+.contact-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  text-align: center;
+  align-items: center;
+}
+
+.contact-lead {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--accent-white);
+  max-width: 700px;
+  line-height: 1.15;
+}
+
+.contact-lead span {
+  color: var(--text-muted);
+}
+
+.contact-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.email-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-white);
+  color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--accent-white);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.email-copy-btn:hover {
+  background: #e4e4e7;
+  transform: translateY(-1px);
+}
+
+.social-links-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-anchor {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color var(--transition-fast);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.social-anchor:hover {
+  color: var(--accent-white);
+  border-bottom-color: var(--accent-white);
+}
+
+/* Site Footer */
+.site-footer {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.footer-top-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-top-btn:hover {
+  color: var(--accent-white);
+}
+
+/* ==========================================================================
+   CASE STUDY SLIDE-OVER DRAWER (MODAL)
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 680px;
+  background: #0e0e12;
+  border-left: 1px solid var(--border-subtle);
+  z-index: 1001;
+  transform: translateX(100%);
+  transition: transform var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 50px rgba(0, 0, 0, 0.7);
+}
+
+.drawer-backdrop.open .drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #121217;
+}
+
+.drawer-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drawer-close-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.drawer-close-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-white);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.drawer-content {
+  padding: 2.5rem 2rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.drawer-title-area h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--accent-white);
+  margin-bottom: 0.5rem;
+}
+
+.drawer-title-area p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.drawer-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.drawer-meta-item {
+  background: #121217;
+  padding: 1rem;
+}
+
+.drawer-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-silver);
+  margin-bottom: 0.75rem;
+}
+
+.drawer-body-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.drawer-code-block {
+  background: #060608;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-silver);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.drawer-actions-row {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast-notice {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 2000;
+  background: var(--accent-white);
+  color: var(--bg-primary);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all var(--transition-smooth);
+}
+
+.toast-text {
+  color: var(--bg-primary);
+}
+
+.toast-notice.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .specs-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .skills-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-row {
+    grid-template-columns: 60px 1.5fr 1fr 100px;
+  }
+  .work-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-nav-toggle {
+    display: block;
+  }
+  .nav-links.mobile-open {
+    display: flex;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    background: #09090b;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: 1.25rem;
+  }
+  .hero-section {
+    padding: 4rem 0 3rem;
+  }
+  .work-row {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+  }
+  .work-index, .work-year-col, .work-tech-col {
+    display: none;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .timeline-highlight {
+    justify-content: flex-start;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .specs-matrix {
+    grid-template-columns: 1fr;
+  }
+  .skills-matrix {
+    grid-template-columns: 1fr;
+  }
+  .contact-box {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Mouse Spotlight & Grain Texture -->
+  <div class="ambient-spotlight" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       NAVIGATION BAR
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-wrapper">
+        <a href="#hero" class="brand-logo">
+          <span>SI</span>
+          <span class="brand-dot"></span>
+          <span>Shashank Injeti</span>
+        </a>
+        <div class="status-badge">
+          <span class="status-pulse"></span>
+          <span>Open for Internships</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#works" class="nav-link"><span>01</span> Works</a></li>
+          <li><a href="#metrics" class="nav-link"><span>02</span> CP & Metrics</a></li>
+          <li><a href="#hackathons" class="nav-link"><span>03</span> Hackathons</a></li>
+          <li><a href="#skills" class="nav-link"><span>04</span> Skills</a></li>
+          <li><a href="#terminal" class="nav-link"><span>05</span> Terminal</a></li>
+          <li><a href="#about" class="nav-link"><span>06</span> About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-pill email-copy-btn" title="Copy email address">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Email</span>
+        </button>
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span class="mono-label">[00 / SWE & AI/ML CANDIDATE]</span>
+          <span class="hero-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Pune, India
+          </span>
+          <span class="hero-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            Newton School of Technology
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Shashank Injeti. <br>
+          <span class="dimmed">Building scalable systems & intelligent software.</span>
+        </h1>
+
+        <p class="hero-description">
+          First-year <strong>B.Tech CSE (AI & Machine Learning)</strong> student at <strong>Newton School of Technology, Pune</strong>. Active competitor in <strong>ICPC & Competitive Programming</strong>, hackathon builder (SIH), and open-source contributor. Focused on <strong>Data Structures & Algorithms</strong>, backend infrastructure in <strong>FastAPI & C++</strong>, and modern frontends in <strong>React</strong>.
+        </p>
+
+        <!-- Quick Specs Matrix (Ivan.technology signature layout) -->
+        <div class="specs-matrix">
+          <div class="spec-cell">
+            <div class="spec-label">Education</div>
+            <div class="spec-value">B.Tech CSE (AI & ML)</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Core Focus</div>
+            <div class="spec-value">Data Structures & Algo (DSA)</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Primary Languages</div>
+            <div class="spec-value">C++20 & Python 3</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Stack & Tools</div>
+            <div class="spec-value">FastAPI, React, Git, Linux</div>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#works" class="btn-primary">
+            <span>Explore Works</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M19 12l-7 7-7-7"></path>
+            </svg>
+          </a>
+          <a href="#terminal" class="btn-secondary">
+            <span>Launch Terminal</span>
+            <span class="mono-label" style="font-size: 0.65rem; color: var(--text-muted); border: 1px solid var(--border-subtle); padding: 1px 4px; border-radius: 3px;">/</span>
+          </a>
+          <a href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         WORKS SECTION (IVAN.TECHNOLOGY FLOW)
+         ======================================================================= -->
+    <section class="page-section" id="works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="mono-label">[01 / FEATURED PROJECTS]</span>
+            <h2 class="section-title">Selected Engineering Works</h2>
+            <p class="section-subtitle">Click on any project to inspect architecture, challenges, and implementation.</p>
+          </div>
+
+          <!-- Works Category Filter Bar -->
+          <div class="works-filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">All <span>[04]</span></button>
+            <button type="button" class="filter-btn" data-filter="systems">Systems & C++ <span>[01]</span></button>
+            <button type="button" class="filter-btn" data-filter="aiml">AI & ML <span>[01]</span></button>
+            <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack <span>[01]</span></button>
+            <button type="button" class="filter-btn" data-filter="hackathons">Hackathons <span>[01]</span></button>
+          </div>
+        </div>
+
+        <!-- Works List (Ivan Minimal Row Layout) -->
+        <div class="works-list">
+          
+          <!-- Project 01: FastGraph -->
+          <div class="work-row" data-project-id="fastgraph" data-category="systems">
+            <div class="work-index">01</div>
+            <div class="work-title-col">
+              <div class="work-title">
+                <span>FastGraph Algorithmic Engine</span>
+                <span class="work-status-tag active">In Active Dev</span>
+              </div>
+              <div class="work-summary">
+                High-throughput computational graph processing engine in C++20 with lightweight Python/FastAPI wrappers via Pybind11.
+              </div>
+            </div>
+            <div class="work-tech-col">
+              <span class="tech-badge">C++20</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">Pybind11</span>
+            </div>
+            <div class="work-year-col">2024–2025</div>
+            <div class="work-action-col">
+              <span class="work-action-btn">
+                <span>Case Study</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Project 02: NeuroFlow -->
+          <div class="work-row" data-project-id="neuroflow" data-category="aiml">
+            <div class="work-index">02</div>
+            <div class="work-title-col">
+              <div class="work-title">
+                <span>NeuroFlow Inference Pipeline</span>
+                <span class="work-status-tag">Prototype</span>
+              </div>
+              <div class="work-summary">
+                Asynchronous inference pipeline and dynamic batching gateway for deep learning models with sub-50ms target latency.
+              </div>
+            </div>
+            <div class="work-tech-col">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">PyTorch</span>
+              <span class="tech-badge">React</span>
+            </div>
+            <div class="work-year-col">2024–2025</div>
+            <div class="work-action-col">
+              <span class="work-action-btn">
+                <span>Case Study</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Project 03: AlgoPulse -->
+          <div class="work-row" data-project-id="algopulse" data-category="fullstack">
+            <div class="work-index">03</div>
+            <div class="work-title-col">
+              <div class="work-title">
+                <span>AlgoPulse CP Analytics</span>
+                <span class="work-status-tag active">In Active Dev</span>
+              </div>
+              <div class="work-summary">
+                Competitive programming performance analytics platform diagnosing weakness taxonomy and problem recommendations.
+              </div>
+            </div>
+            <div class="work-tech-col">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Codeforces API</span>
+            </div>
+            <div class="work-year-col">2024</div>
+            <div class="work-action-col">
+              <span class="work-action-btn">
+                <span>Case Study</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Project 04: SIH CivicSense -->
+          <div class="work-row" data-project-id="sih-sprint" data-category="hackathons">
+            <div class="work-index">04</div>
+            <div class="work-title-col">
+              <div class="work-title">
+                <span>CivicSense SIH Prototype</span>
+                <span class="work-status-tag">SIH Sprint</span>
+              </div>
+              <div class="work-summary">
+                Rapid-response municipal issue triage engine with geospatial clustering and automated department dispatch.
+              </div>
+            </div>
+            <div class="work-tech-col">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">PostgreSQL</span>
+            </div>
+            <div class="work-year-col">2024</div>
+            <div class="work-action-col">
+              <span class="work-action-btn">
+                <span>Case Study</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         METRICS & COMPETITIVE PROGRAMMING DASHBOARD
+         ======================================================================= -->
+    <section class="page-section" id="metrics">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="mono-label">[02 / ALGORITHMIC RIGOR]</span>
+            <h2 class="section-title">Competitive Programming & Metrics</h2>
+            <p class="section-subtitle">Consistent problem-solving track, time complexity optimization, and algorithmic discipline.</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <!-- Card 1: Codeforces Profile -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-top">
+                <span class="metric-platform">
+                  <svg class="metric-icon" viewBox="0 0 24 24">
+                    <rect x="2" y="10" width="4" height="12" fill="currentColor"></rect>
+                    <rect x="10" y="4" width="4" height="18" fill="currentColor"></rect>
+                    <rect x="18" y="14" width="4" height="8" fill="currentColor"></rect>
+                  </svg>
+                  Codeforces
+                </span>
+                <span class="status-badge" style="padding: 0.15rem 0.5rem; font-size: 0.65rem;">Active</span>
+              </div>
+              <div class="metric-number-wrap">
+                <span class="metric-number animate-counter" data-target="1350">0</span>
+                <span class="metric-unit">Rating</span>
+              </div>
+              <p class="metric-sub">
+                Profile: <strong>shashank_injeti93</strong>. Contesting in Division 2/3 rounds with target Specialist/Expert tier.
+              </p>
+            </div>
+            <a href="https://codeforces.com/profile/shashank_injeti93" target="_blank" rel="noopener noreferrer" class="metric-link">
+              <span>View Codeforces Profile</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 2: DSA Problem Solving -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-top">
+                <span class="metric-platform">
+                  <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  DSA Problem Solving
+                </span>
+                <span class="status-badge" style="padding: 0.15rem 0.5rem; font-size: 0.65rem;">C++ & Python</span>
+              </div>
+              <div class="metric-number-wrap">
+                <span class="metric-number animate-counter" data-target="250">0</span>
+                <span class="metric-unit">+ Solved</span>
+              </div>
+              <p class="metric-sub">
+                Core domain mastery across Graph Theory, Dynamic Programming, Two Pointers, Trees, and Algorithmic Complexity.
+              </p>
+            </div>
+            <a href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" class="metric-link">
+              <span>Inspect DSA Solutions</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Card 3: Hackathons & Open Source -->
+          <div class="metric-card">
+            <div>
+              <div class="metric-top">
+                <span class="metric-platform">
+                  <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <line x1="1.05" y1="12" x2="7" y2="12"></line>
+                    <line x1="17.01" y1="12" x2="22.96" y2="12"></line>
+                  </svg>
+                  Open Source & Sprints
+                </span>
+                <span class="status-badge" style="padding: 0.15rem 0.5rem; font-size: 0.65rem;">Collaboration</span>
+              </div>
+              <div class="metric-number-wrap">
+                <span class="metric-number animate-counter" data-target="100">0</span>
+                <span class="metric-unit">% Verified</span>
+              </div>
+              <p class="metric-sub">
+                Hacktoberfest participant with merged PRs, Git branch management, and Smart India Hackathon prototype delivery.
+              </p>
+            </div>
+            <a href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" class="metric-link">
+              <span>View GitHub Activity</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         HACKATHONS & COMPETITIONS TIMELINE
+         ======================================================================= -->
+    <section class="page-section" id="hackathons">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="mono-label">[03 / TRACK RECORD]</span>
+            <h2 class="section-title">Hackathons & Competitive Sprints</h2>
+            <p class="section-subtitle">Collaborative high-pressure engineering sprints and collegiate contests.</p>
+          </div>
+        </div>
+
+        <div class="timeline-stream">
+          <!-- Timeline Item 1: SIH -->
+          <div class="timeline-item">
+            <div class="timeline-badge-wrap">
+              <span class="timeline-event">SIH</span>
+              <span class="timeline-year">2024 / 36-Hr Sprint</span>
+            </div>
+            <div class="timeline-details">
+              <h4>Smart India Hackathon (SIH)</h4>
+              <p>Built a rapid-response civic automation prototype under tight deadline constraints. Engineered FastAPI backend services and modular data pipelines.</p>
+            </div>
+            <div class="timeline-highlight">
+              <span>Nationwide Hackathon</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2: Hacktoberfest -->
+          <div class="timeline-item">
+            <div class="timeline-badge-wrap">
+              <span class="timeline-event">Hacktoberfest</span>
+              <span class="timeline-year">2024 / Open Source</span>
+            </div>
+            <div class="timeline-details">
+              <h4>Hacktoberfest Global Open Source Sprint</h4>
+              <p>Contributed pull requests to developer tools and community repositories. Learned Git rebase workflows, issue triage, and collaborative code reviews.</p>
+            </div>
+            <div class="timeline-highlight">
+              <span>PRs Merged</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3: ICPC -->
+          <div class="timeline-item">
+            <div class="timeline-badge-wrap">
+              <span class="timeline-event">ICPC</span>
+              <span class="timeline-year">2024–2025 / Contest</span>
+            </div>
+            <div class="timeline-details">
+              <h4>International Collegiate Programming Contest (ICPC)</h4>
+              <p>Tackling algorithmic problem-solving under strict memory and runtime bounds. Focused on C++20 standard library algorithms, graph traversals, and dynamic programming.</p>
+            </div>
+            <div class="timeline-highlight">
+              <span>Collegiate Track</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TECHNICAL SKILLS MATRIX
+         ======================================================================= -->
+    <section class="page-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="mono-label">[04 / CAPABILITIES]</span>
+            <h2 class="section-title">Technical Skillset</h2>
+            <p class="section-subtitle">Proficient languages, backend & frontend frameworks, and systems tooling.</p>
+          </div>
+        </div>
+
+        <div class="skills-matrix">
+          <!-- Category 1: Languages -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <span class="mono-label">01 /</span>
+              <span class="skill-cat-title">Languages</span>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Python 3</span>
+              <span class="skill-chip">C++20</span>
+              <span class="skill-chip">JavaScript (ES6+)</span>
+              <span class="skill-chip">HTML5 & Modern CSS</span>
+              <span class="skill-chip">SQL</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Backend & AI -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <span class="mono-label">02 /</span>
+              <span class="skill-cat-title">Backend & AI/ML</span>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">FastAPI</span>
+              <span class="skill-chip">Asynchronous I/O</span>
+              <span class="skill-chip">PyTorch (Foundations)</span>
+              <span class="skill-chip">REST APIs</span>
+              <span class="skill-chip">Pydantic</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Frontend -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <span class="mono-label">03 /</span>
+              <span class="skill-cat-title">Frontend</span>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Responsive Web</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">DOM & Event Architecture</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Core CS & Tools -->
+          <div class="skill-category-card">
+            <div class="skill-category-head">
+              <span class="mono-label">04 /</span>
+              <span class="skill-cat-title">Core CS & Tools</span>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">DSA (Algorithms)</span>
+              <span class="skill-chip">OOP Concepts</span>
+              <span class="skill-chip">Git & GitHub</span>
+              <span class="skill-chip">Linux & Bash</span>
+              <span class="skill-chip">CMake</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         INTERACTIVE TERMINAL WIDGET
+         ======================================================================= -->
+    <section class="terminal-section" id="terminal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="mono-label">[05 / INTERACTIVE SHELL]</span>
+            <h2 class="section-title">Developer Terminal</h2>
+            <p class="section-subtitle">Type commands or click quick actions to query developer info in real-time.</p>
+          </div>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-topbar">
+            <div class="terminal-dots">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+            </div>
+            <span class="terminal-title">shashank@nst-pune: ~ (zsh)</span>
+            <div class="terminal-quick-actions">
+              <button type="button" class="term-action-btn" data-cmd="help">help</button>
+              <button type="button" class="term-action-btn" data-cmd="skills">skills</button>
+              <button type="button" class="term-action-btn" data-cmd="cp-stats">cp-stats</button>
+              <button type="button" class="term-action-btn" data-cmd="projects">projects</button>
+              <button type="button" class="term-action-btn" data-cmd="clear">clear</button>
+            </div>
+          </div>
+
+          <div class="terminal-body" id="terminal-body">
+            <div class="terminal-output">
+              Welcome to Shashank Injeti's interactive portfolio CLI.
+              Type <span class="highlight">help</span> to list commands or click shortcuts above.
+              Press <span class="highlight">Up/Down</span> for command history.
+            </div>
+          </div>
+
+          <div class="terminal-input-row" style="padding: 0.75rem 1.5rem; background: #08080a; border-top: 1px solid var(--border-subtle);">
+            <span class="terminal-prompt">shashank@nst-pune:~$</span>
+            <input type="text" id="terminal-cli-input" class="terminal-input" placeholder="type 'help' or any command..." autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ABOUT & EDUCATION SECTION
+         ======================================================================= -->
+    <section class="page-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="mono-label">[06 / BACKGROUND]</span>
+            <h2 class="section-title">Academic Journey & Focus</h2>
+            <p class="section-subtitle">Bridging theoretical computer science with robust software systems.</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text-col">
+            <p>
+              I am a first-year undergraduate pursuing a <strong>B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning)</strong> at <strong>Newton School of Technology, Pune</strong>.
+            </p>
+            <p>
+              My primary fascination lies in the intersection of <strong>high-performance systems (C++)</strong>, <strong>asynchronous backend architectures (Python & FastAPI)</strong>, and <strong>algorithmic optimization (DSA)</strong>. Rather than treating DSA solely as interview preparation, I enjoy applying graph algorithms, cache-locality optimization, and time-space tradeoffs directly into real-world tools.
+            </p>
+            <p>
+              Whether participating in 36-hour hackathons like <strong>Smart India Hackathon (SIH)</strong>, solving challenging problems on <strong>Codeforces</strong>, or submitting pull requests during <strong>Hacktoberfest</strong>, I prioritize writing clean, maintainable, and well-documented code.
+            </p>
+          </div>
+
+          <div class="education-card">
+            <div>
+              <span class="edu-badge">Undergraduate Education</span>
+              <h3 class="edu-degree">B.Tech in CSE (AI & ML)</h3>
+              <p class="edu-school">Newton School of Technology, Pune</p>
+              <span class="mono-label" style="font-size: 0.75rem; margin-top: 0.25rem; display: block;">2024 – 2028</span>
+            </div>
+
+            <ul class="edu-list">
+              <li>Core Focus: Advanced Data Structures & Algorithms</li>
+              <li>Object-Oriented Programming & Systems Design</li>
+              <li>Machine Learning Foundations & Python Tooling</li>
+              <li>Collaborative Git workflows & Peer Code Reviews</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CONTACT SECTION & CALL TO ACTION
+         ======================================================================= -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <span class="mono-label">[07 / GET IN TOUCH]</span>
+          <h2 class="contact-lead">
+            Open for <span>SWE & AI/ML</span> internship opportunities.
+          </h2>
+          <p style="color: var(--text-secondary); max-width: 540px; font-size: 0.95rem;">
+            Whether you have an internship opening, an open-source collaboration, or want to discuss competitive programming, feel free to reach out.
+          </p>
+
+          <div class="contact-actions-row">
+            <button type="button" class="email-copy-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy injshashank@gmail.com</span>
+            </button>
+            <a href="mailto:injshashank@gmail.com" class="btn-secondary">
+              <span>Send Direct Email</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="social-links-row">
+            <a href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" class="social-anchor">
+              <span>GitHub</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
+            </a>
+            <a href="https://codeforces.com/profile/shashank_injeti93" target="_blank" rel="noopener noreferrer" class="social-anchor">
+              <span>Codeforces</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-anchor">
+              <span>LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © 2025 Shashank Injeti. Built with semantic HTML, CSS & vanilla JS. Inspired by ivan.technology/works.
+      </div>
+      <button type="button" class="footer-top-btn" id="scroll-top-btn">
+        <span>Back to top</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 19V5M5 12l7-7 7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CASE STUDY SLIDE-OVER DRAWER (IVAN.TECHNOLOGY FLOW)
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="case-study-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div class="drawer-header-left">
+          <span class="mono-label" id="drawer-index">CASE STUDY [01]</span>
+          <span class="work-status-tag" id="drawer-status">In Active Dev</span>
+        </div>
+        <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Case Study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-content">
+        <div class="drawer-title-area">
+          <h2 id="drawer-title">FastGraph Algorithmic Engine</h2>
+          <p id="drawer-tagline">High-performance C++ & Python Graph Algorithm Accelerator</p>
+        </div>
+
+        <div class="drawer-meta-grid">
+          <div class="drawer-meta-item">
+            <div class="mono-label">Timeline</div>
+            <div id="drawer-year" style="color: var(--accent-white); font-weight: 500; font-size: 0.85rem; margin-top: 0.2rem;">2024–2025</div>
+          </div>
+          <div class="drawer-meta-item">
+            <div class="mono-label">Role</div>
+            <div id="drawer-role" style="color: var(--accent-white); font-weight: 500; font-size: 0.85rem; margin-top: 0.2rem;">Systems Architect</div>
+          </div>
+          <div class="drawer-meta-item">
+            <div class="mono-label">Code Access</div>
+            <div style="color: var(--accent-white); font-weight: 500; font-size: 0.85rem; margin-top: 0.2rem;">Open Source</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="drawer-section-title">Overview & Motivation</div>
+          <p class="drawer-body-text" id="drawer-overview"></p>
+        </div>
+
+        <div>
+          <div class="drawer-section-title">System Architecture</div>
+          <pre class="drawer-code-block" id="drawer-arch"></pre>
+        </div>
+
+        <div>
+          <div class="drawer-section-title">Key Engineering Challenges</div>
+          <ul class="drawer-body-text" id="drawer-challenges" style="padding-left: 1.25rem;"></ul>
+        </div>
+
+        <div>
+          <div class="drawer-section-title">Core Implementation Preview</div>
+          <pre class="drawer-code-block" id="drawer-code"></pre>
+        </div>
+
+        <div>
+          <div class="drawer-section-title">Technologies Used</div>
+          <div class="work-tech-col" id="drawer-stack"></div>
+        </div>
+
+        <div class="drawer-actions-row">
+          <a href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" class="btn-primary" id="drawer-github-link">
+            <span>View on GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+            </svg>
+          </a>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('drawer-close-btn').click();">
+            <span>Close Inspector (Esc)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TOAST FEEDBACK
+       ========================================================================= -->
+  <div class="toast-notice" id="toast-notice" role="alert" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span class="toast-text">Email copied to clipboard!</span>
+  </div>
+
+<script>
+/**
+ * SHASHANK INJETI - PORTFOLIO INTERACTIVITY ENGINE
+ * Features:
+ * 1. Interactive Project Drawer (Case Study Inspector)
+ * 2. Works Category Filtering
+ * 3. Interactive Embedded Terminal with Command Parser & History
+ * 4. Animated Numerical Counters (IntersectionObserver)
+ * 5. One-Click Copy Email with Dynamic Toast Feedback
+ * 6. Ambient Mouse Spotlight Coordinates
+ * 7. Keyboard Navigation (ESC, / shortcut)
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // =========================================================================
+  // 1. PROJECT DATA & CASE STUDY DRAWER
+  // =========================================================================
+  const projectDatabase = {
+    'fastgraph': {
+      index: '01',
+      title: 'FastGraph Algorithmic Engine',
+      tagline: 'High-performance C++ & Python Graph Algorithm Accelerator',
+      category: 'Systems & C++',
+      year: '2024 - 2025',
+      status: 'In Active Development',
+      role: 'Core Systems Architect & Developer',
+      stack: ['C++20', 'Python 3.11', 'FastAPI', 'Pybind11', 'CMake'],
+      overview: 'FastGraph is a high-throughput computational graph processing engine designed to solve large-scale shortest path, maximum network flow, and topological analysis problems. By wrapping custom cache-friendly C++ data structures into a lightweight Python/FastAPI interface via Pybind11, it bridges raw systems performance with developer ergonomics.',
+      architecture: `[Client Request (FastAPI / JSON)] 
+       │
+       ▼
+[Python FastGraph Wrapper (Pybind11)]
+       │
+       ▼ (Zero-Copy Memory Buffer)
+[Core C++20 Graph Execution Engine]
+ ├── Adjacency Array (Cache-locality optimized)
+ ├── Multi-threaded Dijkstra & Dinic's Max Flow
+ └── SIMD vector operations for batch path calculations`,
+      challenges: [
+        'Mitigated GIL (Global Interpreter Lock) contention in Python by executing heavy graph traversals completely in standalone C++ threads.',
+        'Engineered an indexed edge list format that minimizes memory fragmentation and maximizes CPU L1/L2 cache hits during breadth-first traversals.',
+        'Built automated benchmarks comparing raw Python networkx vs FastGraph, showing a 14x reduction in execution time on 100k+ node graphs.'
+      ],
+      codeSnippet: `// Example C++20 Core Dispatcher
+template <typename T>
+class FastGraph {
+    std::vector<std::vector<Edge<T>>> adj;
+    std::vector<size_t> inDegree;
+public:
+    void addEdge(size_t u, size_t v, T weight) noexcept {
+        adj[u].emplace_back(Edge<T>{v, weight});
+        inDegree[v]++;
+    }
+    std::vector<T> computeShortestPathDijkstra(size_t source) noexcept;
+};`,
+      githubUrl: 'https://github.com/shashank-injeti',
+      demoUrl: '#'
+    },
+
+    'neuroflow': {
+      index: '02',
+      title: 'NeuroFlow Inference Pipeline',
+      tagline: 'Scalable AI/ML Service Backend for Low-Latency Predictions',
+      category: 'AI & ML',
+      year: '2024 - 2025',
+      status: 'Featured Prototype',
+      role: 'Backend & ML Engineer',
+      stack: ['Python', 'FastAPI', 'PyTorch', 'React', 'Docker'],
+      overview: 'NeuroFlow is an asynchronous inference pipeline built to deploy and serve lightweight deep learning models with sub-50ms latency. The service combines FastAPI’s asynchronous ASGI architecture with dynamic batching and caching to handle fluctuating inference traffic smoothly.',
+      architecture: `[React UI / Client Dashboard]
+       │
+       ▼ (Async HTTP / SSE Stream)
+[FastAPI Asynchronous Gateway]
+ ├── Rate Limiting & Input Validation (Pydantic v2)
+ ├── Dynamic Request Batcher (Queue buffer)
+ └── Model Worker Pool (PyTorch C++ LibTorch / JIT)
+       │
+       ▼
+[Prediction Results + Latency Telemetry]`,
+      challenges: [
+        'Implemented adaptive batching: incoming single requests within an 8ms window are grouped into tensor batches to maximize GPU/CPU vectorization.',
+        'Structured automated health checks and metrics endpoints measuring P99 response times and throughput.',
+        'Designed a responsive React monitoring dashboard to visualize real-time request metrics, token throughput, and memory consumption.'
+      ],
+      codeSnippet: `@app.post("/api/v1/predict")
+async def handle_inference(payload: InferencePayload):
+    # Dynamic batch accumulation buffer
+    tensor_input = await preprocess_payload(payload.data)
+    async with inference_queue.acquire(batch_size=16) as batch:
+        predictions = await engine.forward_batch(batch)
+    return {"prediction": predictions, "p99_latency_ms": engine.latency}`,
+      githubUrl: 'https://github.com/shashank-injeti',
+      demoUrl: '#'
+    },
+
+    'algopulse': {
+      index: '03',
+      title: 'AlgoPulse CP Analytics',
+      tagline: 'Competitive Programming Performance Tracker & Topic Recommender',
+      category: 'Full-Stack / FastAPI',
+      year: '2024',
+      status: 'In Active Development',
+      role: 'Full-Stack Developer',
+      stack: ['Python', 'FastAPI', 'React', 'Tailwind', 'Codeforces API'],
+      overview: 'AlgoPulse is a specialized analytics hub engineered for competitive programmers aiming for ICPC and Codeforces Candidate Master ranks. It continuously analyzes past submissions, categorizes error types (TLE, WA, MLE), identifies weak algorithmic domains (e.g., Dynamic Programming vs Graph Theory), and provides personalized problem recommendations.',
+      architecture: `[Codeforces / LeetCode Public APIs]
+       │ (Scheduled Async Scraper & Poller)
+       ▼
+[FastAPI Analytics Engine]
+ ├── Submission Taxonomy Parser (Tag & Rating clustering)
+ ├── Algorithmic Weakness Detector
+ └── Recommender Algorithm (Rating + 100 difficulty target)
+       │
+       ▼
+[React Modern Minimal Interface]`,
+      challenges: [
+        'Handled strict third-party rate limits using an asynchronous Redis-like in-memory LRU cache.',
+        'Parsed contest performance trends into predictive rating charts to project rating trajectories ahead of major contests (ICPC, Division 2 rounds).',
+        'Built full dark-mode responsive React UI with instant search across 5,000+ indexed algorithmic problems.'
+      ],
+      codeSnippet: `def compute_weak_spots(submissions: list[Submission]) -> dict:
+    tag_failure_rate = defaultdict(lambda: {"total": 0, "failed": 0})
+    for sub in submissions:
+        for tag in sub.problem.tags:
+            tag_failure_rate[tag]["total"] += 1
+            if sub.verdict != "OK":
+                tag_failure_rate[tag]["failed"] += 1
+    return sorted(tag_failure_rate.items(), key=lambda x: x[1]["failed"]/x[1]["total"], reverse=True)`,
+      githubUrl: 'https://github.com/shashank-injeti',
+      demoUrl: '#'
+    },
+
+    'sih-sprint': {
+      index: '04',
+      title: 'CivicSense SIH Prototype',
+      tagline: 'Smart India Hackathon Rapid-Response Decentralized Civic Automation',
+      category: 'Hackathons',
+      year: '2024',
+      status: 'Hackathon Sprint',
+      role: 'Lead Backend & Systems Developer',
+      stack: ['Python', 'FastAPI', 'React', 'Open Source', 'PostgreSQL'],
+      overview: 'Conceived and built within a 36-hour sprint for the Smart India Hackathon (SIH), CivicSense is a municipal grievance aggregation and triage engine. It utilizes natural language classification to tag civic issues, deduplicate submissions, and assign priority routing based on location and severity.',
+      architecture: `[Civic Problem Submissions (Images + Text)]
+       │
+       ▼
+[FastAPI Triage Dispatcher]
+ ├── Cosine-similarity deduplication of civic tickets
+ ├── Geohash location clustering
+ └── Automated department routing workflow
+       │
+       ▼
+[Municipal Operations Dashboard (React)]`,
+      challenges: [
+        'Constructed a working full-stack prototype from zero to deployment within a strict 36-hour hackathon constraint.',
+        'Engineered an automatic ticket clustering algorithm to prevent duplicate notifications for identical civic incidents (e.g., water leaks or road repairs).',
+        'Demonstrated live presentation to jury panel emphasizing scalable architecture and minimal server overhead.'
+      ],
+      codeSnippet: `// Geohash Cluster Aggregator
+async def cluster_reports(new_report: Report) -> ClusterID:
+    nearby_reports = await db.query_within_radius(new_report.lat, new_report.lon, radius_m=50)
+    for existing in nearby_reports:
+        if compute_similarity(existing.description, new_report.description) > 0.82:
+            return await attach_to_cluster(existing.cluster_id, new_report)
+    return await create_new_cluster(new_report)`,
+      githubUrl: 'https://github.com/shashank-injeti',
+      demoUrl: '#'
+    }
+  };
+
+  const drawerBackdrop = document.getElementById('case-study-drawer');
+  const drawerCloseBtn = document.getElementById('drawer-close-btn');
+
+  function openDrawer(projectId) {
+    const data = projectDatabase[projectId];
+    if (!data || !drawerBackdrop) return;
+
+    document.getElementById('drawer-index').textContent = `CASE STUDY [${data.index}]`;
+    document.getElementById('drawer-title').textContent = data.title;
+    document.getElementById('drawer-tagline').textContent = data.tagline;
+    document.getElementById('drawer-status').textContent = data.status;
+    document.getElementById('drawer-year').textContent = data.year;
+    document.getElementById('drawer-role').textContent = data.role;
+    document.getElementById('drawer-overview').textContent = data.overview;
+    document.getElementById('drawer-arch').textContent = data.architecture;
+    document.getElementById('drawer-code').textContent = data.codeSnippet;
+
+    // Challenges List
+    const challengesList = document.getElementById('drawer-challenges');
+    challengesList.innerHTML = '';
+    data.challenges.forEach(ch => {
+      const li = document.createElement('li');
+      li.style.marginBottom = '0.5rem';
+      li.textContent = ch;
+      challengesList.appendChild(li);
+    });
+
+    // Tech Stack Chips
+    const stackWrap = document.getElementById('drawer-stack');
+    stackWrap.innerHTML = '';
+    data.stack.forEach(tech => {
+      const span = document.createElement('span');
+      span.className = 'tech-badge';
+      span.textContent = tech;
+      stackWrap.appendChild(span);
+    });
+
+    // GitHub Link
+    const githubLink = document.getElementById('drawer-github-link');
+    if (githubLink) {
+      githubLink.href = data.githubUrl;
+    }
+
+    drawerBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    if (!drawerBackdrop) return;
+    drawerBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Work row click handlers
+  document.querySelectorAll('.work-row').forEach(row => {
+    row.addEventListener('click', (e) => {
+      const projectId = row.getAttribute('data-project-id');
+      if (projectId) {
+        openDrawer(projectId);
+      }
+    });
+  });
+
+  if (drawerCloseBtn) {
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+  }
+
+  if (drawerBackdrop) {
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) {
+        closeDrawer();
+      }
+    });
+  }
+
+  // =========================================================================
+  // 2. WORKS FILTER BAR
+  // =========================================================================
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const workRows = document.querySelectorAll('.work-row');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filterCategory = btn.getAttribute('data-filter');
+
+      workRows.forEach(row => {
+        const rowCategory = row.getAttribute('data-category');
+        if (filterCategory === 'all' || rowCategory === filterCategory) {
+          row.style.display = 'grid';
+          row.style.opacity = '1';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // =========================================================================
+  // 3. INTERACTIVE TERMINAL EMULATOR
+  // =========================================================================
+  const terminalInput = document.getElementById('terminal-cli-input');
+  const terminalOutput = document.getElementById('terminal-body');
+
+  const commandHistory = [];
+  let historyIndex = -1;
+
+  const terminalCommands = {
+    'help': () => `Available commands:
+  <span class="highlight">whoami</span>       Display developer identity and education
+  <span class="highlight">skills</span>       View programming languages and technical stack
+  <span class="highlight">cp-stats</span>     Show Codeforces, LeetCode, and ICPC statistics
+  <span class="highlight">hackathons</span>   List hackathons participated (SIH, ICPC, Hacktoberfest)
+  <span class="highlight">projects</span>     Summary of active engineering works
+  <span class="highlight">contact</span>      Display contact info & social profiles
+  <span class="highlight">clear</span>        Clear the terminal display
+  <span class="highlight">curl resume</span>  Download or view latest resume`,
+
+    'whoami': () => `Shashank Injeti
+First-Year B.Tech CSE (AI & Machine Learning)
+Newton School of Technology, Pune, India
+Focus: Software Engineering, Data Structures & Algorithms, Scalable AI Services.`,
+
+    'skills': () => `Technical Skillset:
+  • Languages:        <span class="highlight">C++, Python 3, JavaScript (ES6+), SQL</span>
+  • Core CS:          <span class="highlight">Data Structures & Algorithms (DSA), OOP, Complexity Analysis</span>
+  • Backend & AI:     <span class="highlight">FastAPI, PyTorch basics, Asynchronous APIs, REST</span>
+  • Frontend:         <span class="highlight">React.js, Modern CSS, HTML5, Vanilla JS</span>
+  • Developer Tools:  <span class="highlight">Git, GitHub, Linux / Shell scripting, CMake, Postman</span>`,
+
+    'cp-stats': () => `Competitive Programming Profile:
+  • Codeforces:       <span class="highlight">shashank_injeti93</span> (Target: Specialist/Expert)
+  • Primary Dialect:  <span class="highlight">C++20 & Python 3</span>
+  • Contests:         <span class="highlight">ICPC regional track & Codeforces Div 2/3 rounds</span>
+  • Core Focus:       Graphs, Dynamic Programming, Two Pointers, Trees, Number Theory`,
+
+    'hackathons': () => `Hackathon & Sprint Record:
+  [1] <span class="highlight">Smart India Hackathon (SIH)</span> - Civic automation prototype
+  [2] <span class="highlight">Hacktoberfest</span> - Open source pull requests & developer collaboration
+  [3] <span class="highlight">ICPC (International Collegiate Programming Contest)</span> - Speed problem solving`,
+
+    'projects': () => `Engineering Works:
+  [01] FastGraph Algorithmic Engine    - C++20 / Python / Pybind11 / FastAPI
+  [02] NeuroFlow Inference Pipeline    - FastAPI / PyTorch / React / Docker
+  [03] AlgoPulse CP Analytics          - Python / FastAPI / React / API Scraper
+  [04] CivicSense SIH Prototype        - Python / FastAPI / React / PostgreSQL
+Type or inspect any project above to view architecture.`,
+
+    'contact': () => `Reach Out Direct:
+  • Email:       <a href="mailto:injshashank@gmail.com" class="highlight">injshashank@gmail.com</a>
+  • GitHub:      <a href="https://github.com/shashank-injeti" target="_blank" class="highlight">github.com/shashank-injeti</a>
+  • Codeforces:  <a href="https://codeforces.com/profile/shashank_injeti93" target="_blank" class="highlight">codeforces.com/profile/shashank_injeti93</a>
+  • Location:    Pune, Maharashtra, India`,
+
+    'curl resume': () => `[200 OK] Resume request acknowledged.
+Direct contact for updated SWE/AI internship resume: <span class="green">injshashank@gmail.com</span>`,
+
+    'clear': () => {
+      terminalOutput.innerHTML = '';
+      return '';
+    }
+  };
+
+  function executeCommand(cmdStr) {
+    const rawCmd = cmdStr.trim();
+    const cmd = rawCmd.toLowerCase();
+
+    if (!rawCmd) return;
+
+    commandHistory.push(rawCmd);
+    historyIndex = commandHistory.length;
+
+    // Render executed line
+    const cmdLine = document.createElement('div');
+    cmdLine.innerHTML = `<span class="terminal-prompt">shashank@nst-pune:~$</span> <span class="highlight">${escapeHtml(rawCmd)}</span>`;
+    terminalOutput.appendChild(cmdLine);
+
+    // Render result
+    if (cmd === 'clear') {
+      terminalOutput.innerHTML = '';
+    } else if (terminalCommands[cmd]) {
+      const response = terminalCommands[cmd]();
+      const resLine = document.createElement('div');
+      resLine.className = 'terminal-output';
+      resLine.innerHTML = response;
+      terminalOutput.appendChild(resLine);
+    } else {
+      const errLine = document.createElement('div');
+      errLine.className = 'terminal-output';
+      errLine.innerHTML = `command not found: <span class="highlight">${escapeHtml(rawCmd)}</span>. Type <span class="highlight">help</span> for available commands.`;
+      terminalOutput.appendChild(errLine);
+    }
+
+    // Scroll to bottom
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  if (terminalInput) {
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        executeCommand(terminalInput.value);
+        terminalInput.value = '';
+      } else if (e.key === 'ArrowUp') {
+        if (commandHistory.length > 0 && historyIndex > 0) {
+          historyIndex--;
+          terminalInput.value = commandHistory[historyIndex];
+        }
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        if (historyIndex < commandHistory.length - 1) {
+          historyIndex++;
+          terminalInput.value = commandHistory[historyIndex];
+        } else {
+          historyIndex = commandHistory.length;
+          terminalInput.value = '';
+        }
+        e.preventDefault();
+      }
+    });
+  }
+
+  // Quick Action Buttons for Terminal
+  document.querySelectorAll('.term-action-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cmd = btn.getAttribute('data-cmd');
+      if (cmd) {
+        executeCommand(cmd);
+      }
+    });
+  });
+
+  // =========================================================================
+  // 4. ANIMATED NUMERICAL COUNTERS
+  // =========================================================================
+  const counterElements = document.querySelectorAll('.animate-counter');
+  let countersAnimated = false;
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersAnimated) {
+        countersAnimated = true;
+        counterElements.forEach(el => {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const duration = 1500;
+          const stepTime = 20;
+          const steps = duration / stepTime;
+          const increment = target / steps;
+          let current = 0;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              el.textContent = target;
+              clearInterval(timer);
+            } else {
+              el.textContent = Math.floor(current);
+            }
+          }, stepTime);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const metricsSection = document.getElementById('metrics');
+  if (metricsSection) {
+    counterObserver.observe(metricsSection);
+  }
+
+  // =========================================================================
+  // 5. ONE-CLICK EMAIL COPY & TOAST NOTIFICATION
+  // =========================================================================
+  const emailButtons = document.querySelectorAll('.email-copy-btn');
+  const toast = document.getElementById('toast-notice');
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.querySelector('.toast-text').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3200);
+  }
+
+  emailButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = 'injshashank@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        showToast('✓ Email copied: injshashank@gmail.com');
+      }).catch(() => {
+        showToast('Email: injshashank@gmail.com');
+      });
+    });
+  });
+
+  // =========================================================================
+  // 6. AMBIENT MOUSE SPOTLIGHT (APPLE / LINEAR / IVAN AESTHETIC)
+  // =========================================================================
+  window.addEventListener('mousemove', (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
+    document.documentElement.style.setProperty('--mouse-x', `${x}px`);
+    document.documentElement.style.setProperty('--mouse-y', `${y}px`);
+  });
+
+  // =========================================================================
+  // 7. KEYBOARD SHORTCUTS
+  // =========================================================================
+  window.addEventListener('keydown', (e) => {
+    // ESC closes drawer
+    if (e.key === 'Escape') {
+      closeDrawer();
+    }
+    // "/" focuses terminal CLI
+    if (e.key === '/' && document.activeElement !== terminalInput) {
+      e.preventDefault();
+      const term = document.getElementById('terminal');
+      if (term) {
+        term.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => terminalInput && terminalInput.focus(), 300);
+      }
+    }
+  });
+
+  // Mobile navigation toggle
+  const mobileToggle = document.getElementById('mobile-nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('mobile-open');
+    });
+  }
+
+  // Scroll to top button
+  const scrollTopBtn = document.getElementById('scroll-top-btn');
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+});
+
+
+  </script>
+</body>
+</html>
