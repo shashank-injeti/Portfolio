@@ -1455,6 +1455,381 @@ a {
   }
 }
 
+
+/* ==========================================================================
+   INTERACTIVE EFFECTS: cursor trail, portal, doors, fx dock, ECHO the mascot
+   ========================================================================== */
+
+/* --- Glowing cursor trail --- */
+#cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3000;
+}
+
+/* --- Portal --- */
+.portal-btn svg { transition: transform 0.6s var(--transition-smooth); }
+.portal-btn:hover svg { transform: rotate(180deg); }
+
+.portal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  pointer-events: none;
+  clip-path: circle(0px at var(--px, 50%) var(--py, 50%));
+  transition: clip-path 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.portal-layer.open { clip-path: circle(160vmax at var(--px, 50%) var(--py, 50%)); }
+.portal-edge { background: #ffffff; }
+.portal-body {
+  background:
+    repeating-radial-gradient(circle at var(--px, 50%) var(--py, 50%),
+      #050506 0 22px, rgba(255, 255, 255, 0.16) 22px 23px),
+    #050506;
+  transition-delay: 0.07s;
+}
+.portal-label {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-silver);
+  opacity: 0;
+  transition: opacity 0.3s ease 0.35s;
+}
+.portal-body.open .portal-label { opacity: 1; }
+
+/* --- Doors --- */
+.has-doors { position: relative; overflow-x: clip; }
+.doors {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  perspective: 1600px;
+  perspective-origin: 50% 25%;
+}
+.door {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #0e0e12, #08080a);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 1.3s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.door::before {
+  content: '';
+  position: absolute;
+  inset: 2rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 4px;
+}
+.door::after {
+  content: '';
+  position: absolute;
+  top: 10rem;
+  width: 4px; height: 64px;
+  border-radius: 4px;
+  background: var(--accent-silver);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+.door-l { left: 0;  transform-origin: left center; }
+.door-r { right: 0; transform-origin: right center; }
+.door-l::after { right: 1.25rem; }
+.door-r::after { left: 1.25rem; }
+.door-label {
+  position: absolute;
+  top: 5rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+.door-open .door-l { transform: rotateY(105deg); }
+.door-open .door-r { transform: rotateY(-105deg); }
+.door-open .door-label { opacity: 0; }
+
+/* --- FX dock: effect toggles (bottom-right) --- */
+.fx-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + var(--echo-lift, 0px));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.fx-btn, .portal-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: rgba(18, 18, 22, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--accent-silver);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+.fx-btn:hover, .portal-fab:hover { border-color: var(--border-hover); color: var(--accent-white); }
+.fx-btn:focus-visible, .portal-fab:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 3px; }
+.fx-btn[hidden] { display: none; }
+.fx-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--indicator-green);
+  box-shadow: 0 0 8px var(--indicator-green);
+  transition: all var(--transition-fast);
+}
+.fx-btn[aria-pressed="false"] { opacity: 0.7; }
+.fx-btn[aria-pressed="false"] .fx-dot { background: var(--text-faint); box-shadow: none; }
+.fx-state { color: var(--accent-white); font-weight: 600; }
+.fx-btn[aria-pressed="false"] .fx-state { color: var(--text-muted); }
+.portal-fab { display: none; }
+
+/* --- ECHO: Enhanced Cognitive Helper Operator --- */
+.echo {
+  position: fixed;
+  left: 1.25rem;
+  bottom: calc(1.25rem + var(--echo-lift, 0px));
+  z-index: 110;
+  width: 68px;
+  color: var(--accent-silver);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s;
+}
+.echo.is-hidden {
+  opacity: 0;
+  transform: translateY(26px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s 0.5s;
+}
+.echo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.echo-btn:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 6px; border-radius: 12px; }
+.echo-btn svg { display: block; width: 100%; height: auto; overflow: visible; animation: echo-bob 3.2s ease-in-out infinite; }
+@keyframes echo-bob { 50% { transform: translateY(-5px); } }
+
+/* faces: only the current mood's eyes + mouth are shown */
+.echo [class^="eyes-"], .echo [class^="mouth-"] { display: none; }
+.echo[data-mood="neutral"]   :is(.eyes-neutral,   .mouth-neutral),
+.echo[data-mood="happy"]     :is(.eyes-happy,     .mouth-happy),
+.echo[data-mood="sad"]       :is(.eyes-sad,       .mouth-sad),
+.echo[data-mood="surprised"] :is(.eyes-surprised, .mouth-surprised),
+.echo[data-mood="wink"]      :is(.eyes-wink,      .mouth-wink),
+.echo[data-mood="sleepy"]    :is(.eyes-sleepy,    .mouth-sleepy),
+.echo[data-mood="thinking"]  :is(.eyes-thinking,  .mouth-thinking),
+.echo[data-mood="love"]      :is(.eyes-love,      .mouth-love) { display: inline; }
+
+.echo-eye { transform-box: fill-box; transform-origin: center; animation: echo-blink 5s infinite; }
+@keyframes echo-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+#echo-look { transition: transform 0.12s ease-out; }
+.echo-antenna { animation: echo-ping 2s ease-in-out infinite; }
+@keyframes echo-ping { 50% { opacity: 0.25; } }
+.echo[data-mood="sad"] .echo-antenna { animation-duration: 4s; opacity: 0.5; }
+
+/* arms */
+.echo-arm-l, .echo-arm-r { transform-box: view-box; transition: transform 0.35s ease; }
+.echo-arm-l { transform-origin: 22px 68px; }
+.echo-arm-r { transform-origin: 58px 66px; }
+.echo[data-mood="happy"] .echo-arm-l, .echo[data-mood="love"] .echo-arm-l { transform: rotate(70deg); }
+.echo[data-mood="happy"] .echo-arm-r, .echo[data-mood="love"] .echo-arm-r { transform: rotate(-70deg); }
+.echo[data-mood="sad"] .echo-arm-l { transform: rotate(-22deg); }
+.echo[data-mood="sad"] .echo-arm-r { transform: rotate(22deg); }
+.echo.wave .echo-arm-r { animation: echo-wave 0.9s ease-in-out 2; }
+.echo.sadwave .echo-arm-r { animation: echo-wave 1.5s ease-in-out 2; }
+@keyframes echo-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-115deg); } 75% { transform: rotate(-75deg); } }
+
+/* extras: tear, zzz, thruster flames */
+.echo-tear { display: none; }
+.echo[data-mood="sad"] .echo-tear { display: inline; animation: echo-tear 1.7s ease-in infinite; }
+@keyframes echo-tear { 0% { transform: translateY(-2px); opacity: 0; } 20% { opacity: 0.9; } 100% { transform: translateY(9px); opacity: 0; } }
+.echo-zzz { display: none; }
+.echo[data-mood="sleepy"] .echo-zzz { display: inline; animation: echo-zzz 2.4s ease-in-out infinite; }
+@keyframes echo-zzz { 50% { opacity: 0.25; transform: translateY(-3px); } }
+.echo-flame { display: none; transform-box: fill-box; transform-origin: top center; }
+.echo.flying .echo-flame { display: inline; animation: echo-flicker 0.12s infinite alternate; }
+@keyframes echo-flicker { from { transform: scaleY(0.65); } to { transform: scaleY(1.25); } }
+
+/* body-motion per mood / action (later rules win) */
+.echo[data-mood="sad"] .echo-btn svg { animation: echo-sad 3.4s ease-in-out infinite; }
+@keyframes echo-sad { 0%, 100% { transform: translateY(1px) rotate(-2deg); } 50% { transform: translateY(3px) rotate(2deg); } }
+.echo[data-mood="happy"] .echo-btn svg, .echo[data-mood="love"] .echo-btn svg { animation: echo-joy 0.55s ease-in-out 3; }
+@keyframes echo-joy { 50% { transform: translateY(-9px); } }
+.echo[data-mood="surprised"] .echo-btn svg { animation: echo-pop 0.5s ease; }
+@keyframes echo-pop { 30% { transform: scale(1.12) translateY(-6px); } }
+.echo[data-mood="thinking"] .echo-btn svg { animation: echo-think 3s ease-in-out infinite; }
+@keyframes echo-think { 50% { transform: rotate(5deg) translateY(-2px); } }
+.echo[data-mood="sleepy"] .echo-btn svg { animation-duration: 6s; }
+.echo.hop .echo-btn svg { animation: echo-hop 0.5s ease; }
+@keyframes echo-hop { 40% { transform: translateY(-16px); } }
+.echo.dizzy .echo-btn svg { animation: echo-dizzy 0.9s ease; }
+@keyframes echo-dizzy { 20% { transform: rotate(-14deg); } 40% { transform: rotate(14deg); } 60% { transform: rotate(-9deg); } 80% { transform: rotate(6deg); } }
+.echo.flying .echo-btn svg { animation: echo-fly 0.45s ease-in-out infinite alternate; }
+@keyframes echo-fly { from { transform: translateY(-4px); } to { transform: translateY(-11px); } }
+.echo.talking :is(.mouth-neutral, .mouth-happy, .mouth-wink, .mouth-thinking) {
+  animation: echo-talk 0.22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center;
+}
+@keyframes echo-talk { to { transform: scaleY(1.7); } }
+
+/* speech bubble */
+.echo-bubble {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  max-width: 240px;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.echo-bubble::after {
+  content: '';
+  position: absolute;
+  left: 22px; bottom: -5px;
+  width: 8px; height: 8px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border-hover);
+  transform: rotate(45deg);
+}
+.echo-bubble.show { opacity: 1; transform: none; }
+.echo-bubble.has-actions { pointer-events: auto; }
+.echo-bubble-actions { display: flex; gap: 0.4rem; margin-top: 0.55rem; }
+.echo-bubble-actions:empty { display: none; }
+
+/* assistant panel */
+.echo-panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  width: min(292px, calc(100vw - 24px));
+  padding: 0.9rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+.echo-panel.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.echo-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+.echo-name { font-weight: 600; letter-spacing: 0.16em; color: var(--accent-white); }
+.echo-sub { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.62rem; letter-spacing: 0.03em; }
+.echo-x { background: none; border: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.echo-x:hover { color: var(--accent-white); }
+.echo-reply {
+  min-height: 2.9em;
+  margin: 0 0 0.7rem;
+  padding: 0.55rem 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--accent-silver);
+  line-height: 1.5;
+}
+.echo-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem; }
+.echo-chip {
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--accent-silver);
+  font: inherit;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.echo-chip:hover { border-color: var(--border-hover); color: var(--accent-white); background: rgba(255, 255, 255, 0.09); }
+.echo-chip.primary { background: var(--accent-white); border-color: var(--accent-white); color: #09090b; font-weight: 600; }
+.echo-chip.primary:hover { background: var(--accent-silver); }
+.echo-chip:focus-visible, .echo-x:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 2px; }
+.echo-ask { display: flex; gap: 0.4rem; margin-top: 0.15rem; }
+.echo-ask input {
+  flex: 1; min-width: 0;
+  padding: 0.45rem 0.6rem;
+  background: #0c0c0f;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--accent-white);
+  font: inherit;
+  outline: none;
+}
+.echo-ask input:focus { border-color: var(--border-hover); }
+.echo-ask input::placeholder { color: var(--text-faint); }
+.echo-ask button { padding: 0 0.7rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.05); color: var(--accent-white); font: inherit; cursor: pointer; }
+.echo-ask button:hover { border-color: var(--border-hover); }
+
+/* --- responsive --- */
+@media (min-width: 1241px) { .nav-actions .btn-pill { white-space: nowrap; flex-shrink: 0; } }
+@media (max-width: 1240px) {
+  .portal-btn .portal-btn-label { display: none; }
+  .portal-btn { padding: 0.45rem 0.6rem; }
+}
+@media (max-width: 768px) {
+  /* keep the header as it was on phones; use the floating dock instead */
+  .portal-btn { display: none; }
+  .portal-fab { display: inline-flex; }
+  .fx-btn, .portal-fab { width: 42px; height: 42px; padding: 0; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+  .fx-label, .fx-state { display: none; }
+  .fx-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; }
+}
+@media (max-width: 480px) {
+  /* the header is wider than a phone screen, which pushes fixed elements off-screen; free up space */
+  .site-header .status-badge { display: none; }
+  .echo { width: 54px; left: 0.75rem; }
+  .echo-bubble { max-width: 190px; }
+  .fx-dock { right: 0.75rem; bottom: calc(0.75rem + var(--echo-lift, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .echo-btn svg, .echo-eye, .echo-antenna, .echo-tear, .echo-zzz { animation: none !important; }
+  .door, .portal-layer { transition: none; }
+}
+
   </style>
 </head>
 <body>
@@ -1492,6 +1867,14 @@ a {
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="btn-pill portal-btn" id="portal-btn" title="Open a portal (teleport to the Terminal)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="5"></circle>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span class="portal-btn-label">Portal</span>
+        </button>
         <button type="button" class="btn-pill email-copy-btn" title="Copy email address">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -2145,6 +2528,146 @@ a {
     <span class="toast-text">Email copied to clipboard!</span>
   </div>
 
+  <!-- =========================================================================
+       PORTAL OVERLAY, EFFECT TOGGLES, AND ECHO (MASCOT / GUIDE BOT)
+       ========================================================================= -->
+  <div class="portal-layer portal-edge" id="portal-edge" aria-hidden="true"></div>
+  <div class="portal-layer portal-body" id="portal-body" aria-hidden="true">
+    <span class="portal-label" id="portal-label">Entering portal…</span>
+  </div>
+
+  <div class="fx-dock" role="group" aria-label="Visual effects">
+    <button type="button" class="portal-fab" id="portal-fab" aria-label="Open a portal (teleport to the Terminal)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+      </svg>
+    </button>
+    <button type="button" class="fx-btn" id="fx-trail" aria-pressed="true" aria-label="Glowing cursor trail" title="Turn off glowing trail">
+      <span class="fx-dot"></span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 17v4M17 19h4" stroke-linecap="round"></path>
+      </svg>
+      <span class="fx-label">Glow trail</span><span class="fx-state">ON</span>
+    </button>
+    <button type="button" class="fx-btn" id="fx-echo" aria-pressed="true" aria-label="ECHO the mascot" title="Disable ECHO">
+      <span class="fx-dot"></span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <rect x="4" y="8" width="16" height="11" rx="3.5"></rect><path d="M12 8V4"></path>
+        <circle cx="9" cy="13.5" r="1" fill="currentColor"></circle><circle cx="15" cy="13.5" r="1" fill="currentColor"></circle>
+      </svg>
+      <span class="fx-label">ECHO</span><span class="fx-state">ON</span>
+    </button>
+  </div>
+
+  <div class="echo" id="echo" data-mood="neutral">
+    <div class="echo-bubble" id="echo-bubble" role="status" aria-live="polite">
+      <span id="echo-bubble-text"></span>
+      <div class="echo-bubble-actions" id="echo-bubble-actions"></div>
+    </div>
+
+    <div class="echo-panel" id="echo-panel" role="dialog" aria-label="ECHO assistant">
+      <div class="echo-panel-head">
+        <div>
+          <span class="echo-name">ECHO</span>
+          <span class="echo-sub">Enhanced Cognitive Helper Operator</span>
+        </div>
+        <button type="button" class="echo-x" id="echo-close" aria-label="Close ECHO menu">✕</button>
+      </div>
+      <p class="echo-reply" id="echo-reply">Where to? I can glide you anywhere on this site 🚀</p>
+      <div class="echo-chips" aria-label="Jump to a section">
+        <button type="button" class="echo-chip" data-go="works">Works</button>
+        <button type="button" class="echo-chip" data-go="metrics">CP &amp; Metrics</button>
+        <button type="button" class="echo-chip" data-go="hackathons">Hackathons</button>
+        <button type="button" class="echo-chip" data-go="skills">Skills</button>
+        <button type="button" class="echo-chip" data-go="terminal">Terminal</button>
+        <button type="button" class="echo-chip" data-go="about">About</button>
+        <button type="button" class="echo-chip" data-go="contact">Contact</button>
+      </div>
+      <div class="echo-chips">
+        <button type="button" class="echo-chip primary" data-act="tour">▶ Take the tour</button>
+        <button type="button" class="echo-chip" data-act="portal">◎ Portal</button>
+        <button type="button" class="echo-chip" data-act="joke">😄 Joke</button>
+        <button type="button" class="echo-chip" data-act="tip">💡 Tip</button>
+      </div>
+      <form class="echo-ask" id="echo-form" autocomplete="off">
+        <input type="text" id="echo-input" placeholder="Ask ECHO… e.g. “show skills”" aria-label="Ask ECHO" maxlength="80">
+        <button type="submit" aria-label="Send">↵</button>
+      </form>
+    </div>
+
+    <button type="button" class="echo-btn" id="echo-btn" aria-label="ECHO, the Enhanced Cognitive Helper Operator. Click to open the menu." aria-expanded="false" aria-controls="echo-panel">
+      <svg viewBox="0 0 80 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- antenna + head -->
+        <line x1="40" y1="4" x2="40" y2="16"></line>
+        <circle class="echo-antenna" cx="40" cy="4" r="3.2" fill="#ffffff" stroke="none"></circle>
+        <rect x="12" y="16" width="56" height="42" rx="13" fill="#141418"></rect>
+        <rect x="19" y="23" width="42" height="28" rx="8" fill="#09090b" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+
+        <!-- eyes (follow the cursor) -->
+        <g id="echo-look">
+          <g class="eyes-neutral" fill="#ffffff" stroke="none">
+            <rect class="echo-eye" x="27" y="31" width="7" height="9" rx="3"></rect>
+            <rect class="echo-eye" x="46" y="31" width="7" height="9" rx="3"></rect>
+          </g>
+          <g class="eyes-happy" stroke="#ffffff" stroke-width="2.4">
+            <path d="M27 39 q3.5 -8 7 0"></path><path d="M46 39 q3.5 -8 7 0"></path>
+          </g>
+          <g class="eyes-sad">
+            <rect x="28" y="34" width="6" height="6" rx="3" fill="#ffffff" stroke="none"></rect>
+            <rect x="46" y="34" width="6" height="6" rx="3" fill="#ffffff" stroke="none"></rect>
+            <path d="M26 33 L35 30" stroke="#ffffff" stroke-width="1.8"></path><path d="M54 33 L45 30" stroke="#ffffff" stroke-width="1.8"></path>
+            <path class="echo-tear" d="M31 41 q-2.2 3.2 0 5 q2.2 -1.8 0 -5z" fill="#ffffff" stroke="none"></path>
+          </g>
+          <g class="eyes-surprised" stroke="#ffffff" stroke-width="2">
+            <circle cx="30.5" cy="35.5" r="5"></circle><circle cx="49.5" cy="35.5" r="5"></circle>
+            <circle cx="30.5" cy="35.5" r="1.4" fill="#ffffff" stroke="none"></circle><circle cx="49.5" cy="35.5" r="1.4" fill="#ffffff" stroke="none"></circle>
+          </g>
+          <g class="eyes-wink">
+            <rect class="echo-eye" x="27" y="31" width="7" height="9" rx="3" fill="#ffffff" stroke="none"></rect>
+            <path d="M46 39 q3.5 -8 7 0" stroke="#ffffff" stroke-width="2.4"></path>
+          </g>
+          <g class="eyes-sleepy" stroke="#ffffff" stroke-width="2.4">
+            <path d="M27 38 h7"></path><path d="M46 38 h7"></path>
+          </g>
+          <g class="eyes-thinking" fill="#ffffff" stroke="none">
+            <rect x="30" y="29" width="7" height="8" rx="3"></rect><rect x="49" y="29" width="7" height="8" rx="3"></rect>
+            <path d="M47 26 h9" stroke="#ffffff" stroke-width="1.8"></path>
+          </g>
+          <g class="eyes-love" fill="#ffffff" stroke="none">
+            <path d="M30.5 41 C24.5 36.5 25.8 30.8 30.5 33.8 C35.2 30.8 36.5 36.5 30.5 41z"></path>
+            <path d="M49.5 41 C43.5 36.5 44.8 30.8 49.5 33.8 C54.2 30.8 55.5 36.5 49.5 41z"></path>
+          </g>
+        </g>
+
+        <!-- mouths -->
+        <rect class="mouth-neutral" x="35" y="44" width="10" height="2" rx="1" fill="#ffffff" stroke="none"></rect>
+        <path class="mouth-happy" d="M32 43 Q40 51 48 43" stroke="#ffffff" stroke-width="2.2"></path>
+        <path class="mouth-sad" d="M33 48.5 Q40 42 47 48.5" stroke="#ffffff" stroke-width="2.2"></path>
+        <ellipse class="mouth-surprised" cx="40" cy="46" rx="3" ry="3.6" stroke="#ffffff" stroke-width="2"></ellipse>
+        <path class="mouth-wink" d="M33 44 Q41 50 48 42" stroke="#ffffff" stroke-width="2.2"></path>
+        <ellipse class="mouth-sleepy" cx="40" cy="46.5" rx="2.2" ry="1.6" fill="#ffffff" stroke="none"></ellipse>
+        <path class="mouth-thinking" d="M34 46.5 L44 44.5" stroke="#ffffff" stroke-width="2.2"></path>
+        <path class="mouth-love" d="M32 43 Q40 54 48 43 Z" fill="#ffffff" stroke="none"></path>
+
+        <!-- body, arms, feet -->
+        <rect x="22" y="62" width="36" height="22" rx="8" fill="#141418"></rect>
+        <circle cx="40" cy="73" r="2.4" fill="#ffffff" stroke="none"></circle>
+        <g class="echo-arm-l"><path d="M22 68 L11 77"></path></g>
+        <g class="echo-arm-r"><path d="M58 66 L69 76"></path></g>
+        <rect x="27" y="86" width="9" height="6" rx="2" fill="#141418"></rect>
+        <rect x="44" y="86" width="9" height="6" rx="2" fill="#141418"></rect>
+
+        <!-- extras: thruster flames (while gliding), zzz (while asleep) -->
+        <g class="echo-flame" fill="#ffffff" stroke="none" opacity="0.9">
+          <path d="M29 92 L31.5 102 L34 92 Z"></path><path d="M46 92 L48.5 102 L51 92 Z"></path>
+        </g>
+        <g class="echo-zzz" fill="currentColor" stroke="none" font-family="monospace" font-weight="700">
+          <text x="60" y="14" font-size="10">z</text><text x="67" y="7" font-size="7">z</text>
+        </g>
+      </svg>
+    </button>
+  </div>
+
 <script>
 /**
  * SHASHANK INJETI - PORTFOLIO INTERACTIVITY ENGINE
@@ -2561,5 +3084,681 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
 
 
   </script>
+
+<script>
+/**
+ * INTERACTIVE EFFECTS (added)
+ * 1. Glowing cursor trail (toggleable)   2. Portal transitions
+ * 3. Doors that open per section         4. ECHO, the Enhanced Cognitive Helper Operator
+ *    (toggleable guide bot with moods, a menu, a tour and a tiny "ask me" brain)
+ * Respects prefers-reduced-motion. The trail is skipped on touch devices.
+ * Preferences are remembered in localStorage (fx-trail, echo-enabled).
+ */
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  const root = document.documentElement;
+  const $ = (id) => document.getElementById(id);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const header = document.querySelector('.site-header');
+  const toastEl = $('toast-notice');
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.querySelector('.toast-text').textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  let portalBusy = false;
+
+  /* ================================================================ 1. TRAIL */
+  const trail = (function () {
+    const supported = !reduceMotion && !isTouch;
+    let enabled = supported && store.get('fx-trail') !== 'off';
+    let canvas = null, ctx = null, dpr = 1, running = false, lastX = null, lastY = null;
+    const pts = [];
+
+    function resize() {
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function ensure() {
+      if (canvas) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas = document.createElement('canvas');
+      canvas.id = 'cursor-trail';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext('2d');
+      resize();
+      addEventListener('resize', resize);
+    }
+    function frame() {
+      if (!enabled) { running = false; return; }
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = pts.length - 1; i >= 0; i--) {
+        const p = pts[i];
+        p.life -= 0.035;
+        if (p.life <= 0) { pts.splice(i, 1); continue; }
+        const r = 3 + 15 * p.life;
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+        g.addColorStop(0, 'rgba(255,255,255,' + (0.55 * p.life) + ')');
+        g.addColorStop(0.4, 'rgba(212,212,216,' + (0.18 * p.life) + ')');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (pts.length) requestAnimationFrame(frame);
+      else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+    function onMove(e) {
+      if (!enabled) return;
+      if (lastX !== null) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        const steps = Math.min(Math.floor(Math.hypot(dx, dy) / 6), 8);
+        for (let i = 1; i <= steps; i++) {
+          pts.push({ x: lastX + (dx * i) / (steps + 1), y: lastY + (dy * i) / (steps + 1), life: 1 });
+        }
+      }
+      pts.push({ x: e.clientX, y: e.clientY, life: 1 });
+      lastX = e.clientX; lastY = e.clientY;
+      if (pts.length > 80) pts.splice(0, pts.length - 80);
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }
+    if (supported) addEventListener('mousemove', onMove, { passive: true });
+    if (enabled) ensure();
+    return {
+      supported,
+      get enabled() { return enabled; },
+      set(v) {
+        enabled = supported && !!v;
+        store.set('fx-trail', enabled ? 'on' : 'off');
+        if (enabled) ensure();
+        else { pts.length = 0; lastX = lastY = null; if (ctx) ctx.clearRect(0, 0, innerWidth, innerHeight); }
+      }
+    };
+  })();
+
+  /* ================================================================== ECHO */
+  const echoEl = $('echo');
+  const echoBtn = $('echo-btn');
+  const bubble = $('echo-bubble');
+  const bubbleText = $('echo-bubble-text');
+  const bubbleActions = $('echo-bubble-actions');
+  const panel = $('echo-panel');
+  const reply = $('echo-reply');
+  const input = $('echo-input');
+
+  let echoOn = store.get('echo-enabled') !== 'off';
+  let sleeping = false, panelOpen = false, tourIdx = -1;
+  let moodTimer = null, bubbleTimer = null, talkTimer = null, sleepTimer = null, goodbyeTimer = null;
+  const seenSections = new Set();
+
+  /* ---- moods: neutral | happy | sad | surprised | wink | sleepy | thinking | love ---- */
+  function setMood(m, ms) {
+    if (!echoEl) return;
+    clearTimeout(moodTimer);
+    echoEl.dataset.mood = m;
+    if (ms) moodTimer = setTimeout(() => { echoEl.dataset.mood = sleeping ? 'sleepy' : 'neutral'; }, ms);
+  }
+  function animateOnce(cls) {
+    if (!echoEl) return;
+    echoEl.classList.remove(cls); void echoEl.offsetWidth; echoEl.classList.add(cls);
+  }
+
+  /* ---- speaking ---- */
+  function hideBubble() {
+    bubble.classList.remove('show', 'has-actions');
+    bubbleActions.innerHTML = '';
+  }
+  function showBubble(msg, o) {
+    o = o || {};
+    if (o.mood) setMood(o.mood, o.moodMs === undefined ? 3200 : o.moodMs);
+    echoEl.classList.add('talking');
+    clearTimeout(talkTimer);
+    talkTimer = setTimeout(() => echoEl.classList.remove('talking'), Math.min(msg.length * 45, 2400));
+    if (panelOpen && !o.bubble) { reply.textContent = msg; return; }   // menu open: answer inside the menu
+    bubbleText.textContent = msg;
+    bubbleActions.innerHTML = '';
+    (o.actions || []).forEach((a) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'echo-chip' + (a.primary ? ' primary' : ''); b.textContent = a.label;
+      b.addEventListener('click', (e) => { e.stopPropagation(); a.fn(); });
+      bubbleActions.appendChild(b);
+    });
+    bubble.classList.toggle('has-actions', !!(o.actions && o.actions.length));
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    if (!o.sticky) bubbleTimer = setTimeout(hideBubble, o.ms || 4200 + msg.length * 22);
+  }
+  function say(msg, o) {
+    if (!echoEl || (!echoOn && !(o && o.force))) return;
+    wake(true);
+    showBubble(msg, o);
+  }
+
+  /* ---- sleep / wake ---- */
+  function armSleep() {
+    clearTimeout(sleepTimer);
+    if (!echoOn) return;
+    sleepTimer = setTimeout(() => {
+      if (tourIdx >= 0 || panelOpen || echoEl.classList.contains('flying')) { armSleep(); return; }
+      sleeping = true;
+      setMood('sleepy');
+      showBubble('zzz\u2026', { ms: 2400 });
+    }, 45000);
+  }
+  function wake(silent) {
+    if (!echoEl) return;
+    if (sleeping) {
+      sleeping = false;
+      setMood('neutral');
+      if (!silent && echoOn) showBubble('Oh! You\u2019re back \uD83D\uDC40', { mood: 'surprised', moodMs: 2200, ms: 2500 });
+    }
+    armSleep();
+  }
+
+  /* ---- gliding (smooth scroll with thrusters) ---- */
+  function targetY(el) {
+    return Math.max(0, el.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) + 1);
+  }
+  function glideTo(selector, done) {
+    const el = document.querySelector(selector);
+    if (!el) { if (done) done(); return; }
+    const y = targetY(el);
+    if (reduceMotion) { window.scrollTo({ top: y, behavior: 'instant' }); if (done) done(); return; }
+    echoEl.classList.add('flying');
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    let last = -1, still = 0;
+    const t0 = performance.now();
+    (function check() {
+      const cur = window.scrollY;
+      still = Math.abs(cur - last) < 1 ? still + 1 : 0;
+      last = cur;
+      if (still >= 8 || Math.abs(cur - y) < 2 || performance.now() - t0 > 3500) {
+        echoEl.classList.remove('flying');
+        if (done) done();
+        return;
+      }
+      requestAnimationFrame(check);
+    })();
+  }
+
+  const SECTIONS = {
+    hero:       { sel: '#hero',       words: ['top', 'home', 'start', 'beginning', 'hero'],
+                  line: 'Back at the top. Fresh start \u2728', mood: 'happy' },
+    works:      { sel: '#works',      words: ['work', 'project', 'gicb', 'built', 'build'],
+                  line: 'The Works! Click a project row to peek inside.', mood: 'happy' },
+    metrics:    { sel: '#metrics',    words: ['metric', 'codeforces', 'cp', 'competitive', 'stats', 'rating', 'leetcode', 'dsa'],
+                  line: 'Numbers! Codeforces is still loading\u2026 greatness takes time \uD83D\uDE09', mood: 'wink' },
+    hackathons: { sel: '#hackathons', words: ['hackathon', 'sih', 'hacktoberfest', 'icpc', 'sprint', 'track'],
+                  line: '36 hours, zero sleep, one very ambitious Consent Bus \uD83D\uDE8C', mood: 'surprised' },
+    skills:     { sel: '#skills',     words: ['skill', 'stack', 'tech', 'language', 'tools', 'python', 'c++', 'fastapi', 'react'],
+                  line: 'C++ and Python are the main characters here.', mood: 'happy' },
+    terminal:   { sel: '#terminal',   words: ['terminal', 'shell', 'cli', 'command'],
+                  line: 'The terminal! Type "help" and go wild \uD83D\uDC7E', mood: 'thinking' },
+    about:      { sel: '#about',      words: ['about', 'education', 'college', 'university', 'nst', 'newton', 'study', 'background', 'bio', 'who is'],
+                  line: 'About: first-year, DSA-obsessed, allergic to segfaults.', mood: 'happy' },
+    contact:    { sel: '#contact',    words: ['contact', 'email', 'mail', 'hire', 'reach', 'intern', 'linkedin', 'github', 'message'],
+                  line: 'Say hi! He replies faster than I compile \uD83D\uDC8C', mood: 'love' }
+  };
+  function navigate(key) {
+    const s = SECTIONS[key];
+    if (!s) return;
+    closePanel();
+    seenSections.add(key);
+    say('On my way! \uD83D\uDE80', { mood: 'happy', ms: 1500 });
+    glideTo(s.sel, () => say(s.line, { mood: s.mood, moodMs: 3800 }));
+  }
+
+  /* ---- guided tour ---- */
+  const TOUR = [
+    ['#hero',       'Welcome aboard! I\u2019m ECHO, your guide. Seatbelts on \uD83D\uDE80', 'happy'],
+    ['#works',      'Works: click a project row to open its full case study.', 'happy'],
+    ['#metrics',    'Competitive programming and metrics. Codeforces is warming up \uD83D\uDE09', 'wink'],
+    ['#hackathons', 'Hackathons: SIH, Hacktoberfest, ICPC. Busy autumn!', 'surprised'],
+    ['#skills',     'Skills: C++, Python, FastAPI, React and friends.', 'happy'],
+    ['#terminal',   'The terminal! Type "help" and play around \uD83D\uDC7E', 'thinking'],
+    ['#about',      'About: first-year, loves DSA, hates segfaults.', 'happy'],
+    ['#contact',    'And that\u2019s the tour! Shashank is open for internships. Say hi \uD83D\uDC8C', 'love']
+  ];
+  function startTour() {
+    closePanel();
+    tourIdx = -1;
+    nextTour();
+  }
+  function nextTour() {
+    tourIdx++;
+    if (tourIdx >= TOUR.length) { endTour(true); return; }
+    const step = TOUR[tourIdx];
+    const idx = tourIdx;
+    const last = idx === TOUR.length - 1;
+    hideBubble();
+    setMood('happy');
+    glideTo(step[0], () => {
+      if (tourIdx !== idx) return;      // tour was ended while flying
+      seenSections.add(step[0].slice(1));
+      showBubble(step[1], {
+        mood: step[2], moodMs: 4000, sticky: true, bubble: true,
+        actions: last ? [{ label: 'Done \u2713', primary: true, fn: () => endTour(true) }]
+                      : [{ label: 'Next \u25B8', primary: true, fn: nextTour }, { label: 'End tour', fn: () => endTour(false) }]
+      });
+    });
+  }
+  function endTour(finished) {
+    const was = tourIdx >= 0;
+    tourIdx = -1;
+    hideBubble();
+    if (was) say(finished ? 'Tour complete! Tips are appreciated \uD83D\uDE04' : 'Tour ended. Click me if you get lost!',
+                 { mood: finished ? 'love' : 'neutral', moodMs: 3000 });
+  }
+
+  /* ---- panel (menu) ---- */
+  function openPanel() {
+    if (panelOpen) return;
+    panelOpen = true;
+    hideBubble();
+    panel.classList.add('open');
+    echoBtn.setAttribute('aria-expanded', 'true');
+    reply.textContent = pick(['Where to? I can glide you anywhere \uD83D\uDE80', 'Ask me anything. Well, anything about this site \uD83D\uDE04', 'At your service! Pick a destination or type to me.']);
+    setMood('happy', 2200);
+    setTimeout(() => { if (panelOpen) input.focus({ preventScroll: true }); }, 50);
+  }
+  function closePanel() {
+    if (!panelOpen) return;
+    panelOpen = false;
+    panel.classList.remove('open');
+    echoBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  /* ---- jokes, tips, intents ---- */
+  const JOKES = [
+    'Why do programmers prefer dark mode? Because light attracts bugs \uD83D\uDC1B',
+    'There are 10 types of people: those who understand binary, and those who don\u2019t.',
+    'I\u2019d tell you a UDP joke, but you might not get it.',
+    'A SQL query walks into a bar, sees two tables and asks: "Can I join you?"',
+    'Recursion: see "Recursion".',
+    'Segfault? Never heard of her.',
+    'O(1) jokes are my favourite. Constant time, constant laughs.',
+    'C++ and Python had a fight. Python said C++ has too many commitments\u2026 ;'
+  ];
+  const TIPS = [
+    'Press "/" anywhere to jump straight into the terminal.',
+    'Try the Portal button. It teleports you to the terminal \u2728',
+    'Click GICB in Works to open the full case study.',
+    'You can turn the glow trail and me off with the buttons at the bottom-right. (Please don\u2019t \uD83E\uDD7A)',
+    'Type "whoami" in the terminal for the short version.',
+    'Shashank is open for SWE & AI/ML internships. Just saying \uD83D\uDC40'
+  ];
+  let jokeIdx = Math.floor(Math.random() * JOKES.length), tipIdx = Math.floor(Math.random() * TIPS.length);
+  const joke = () => { say(JOKES[jokeIdx], { mood: 'happy', moodMs: 3000 }); jokeIdx = (jokeIdx + 1) % JOKES.length; };
+  const tip  = () => { say(TIPS[tipIdx],   { mood: 'thinking', moodMs: 2600 }); tipIdx = (tipIdx + 1) % TIPS.length; };
+
+  function portalOrigin() {
+    const a = $('portal-btn'), b = $('portal-fab');
+    return (a && a.getClientRects().length) ? a : b;
+  }
+
+  function respond(raw) {
+    const q = raw.toLowerCase().trim();
+    if (!q) return;
+    const tokens = q.split(/[^a-z0-9+#]+/).filter(Boolean);
+    const match = (w) => tokens.some((t) => (w.length >= 4 ? t.indexOf(w) === 0 : t === w));
+    const hasW = (...ws) => ws.some(match);
+    const hasP = (...ps) => ps.some((p) => q.indexOf(p) !== -1);
+
+    if (hasP('tour', 'show me around', 'guide me', 'walk me')) return startTour();
+    if (hasW('joke', 'funny', 'laugh')) return joke();
+    if (hasW('tip', 'hint', 'advice')) return tip();
+    if (hasW('bye', 'goodbye') || hasP('turn off echo', 'disable echo', 'go away', 'leave me alone')) {
+      say('\u2026really? \uD83E\uDD7A', { mood: 'sad' });
+      setTimeout(() => setEcho(false), 900);
+      return;
+    }
+    if (hasW('trail', 'sparkle', 'glow')) {
+      if (!trail.supported) return say('The trail only works with a mouse, sadly. No cursor, no sparkles \uD83D\uDE22', { mood: 'sad' });
+      const off = hasW('off', 'disable', 'stop', 'hide', 'kill');
+      const on = hasW('on', 'enable', 'start');
+      setTrail(off ? false : on ? true : !trail.enabled);
+      return;
+    }
+    if (hasW('portal', 'teleport', 'warp')) {
+      say('Hold tight, opening a portal! \uD83C\uDF00', { mood: 'surprised', ms: 1600 });
+      setTimeout(() => { closePanel(); portalTo('#terminal', portalOrigin(), 'the terminal'); }, 500);
+      return;
+    }
+    if (hasP('who are you', 'your name', 'what are you', 'what is echo') || (hasW('echo') && hasW('what', 'who'))) {
+      return say('I\u2019m ECHO: Enhanced Cognitive Helper Operator. Fancy name, tiny robot, big opinions \uD83E\uDD16', { mood: 'wink' });
+    }
+    if (hasW('hi', 'hello', 'hey', 'yo', 'sup', 'hola')) return say(pick(['Hey hey! \uD83D\uDC4B What are we exploring?', 'Hello, human! \uD83D\uDE04 Try "show skills".', 'Sup! Ready when you are.']), { mood: 'happy' });
+    if (hasW('thanks', 'thank', 'thx', 'ty')) return say(pick(['Anytime! \uD83D\uDE0A', 'You\u2019re welcome! I accept tips in the form of internship offers for Shashank \uD83D\uDE0F']), { mood: 'love' });
+    if (hasW('resume', 'cv')) return say('Try "curl resume" in the terminal, or email him directly. Want me to teleport you there?', { mood: 'thinking' });
+    if (hasW('help') || hasP('what can you do', 'commands')) {
+      return say('Try: "tour", "show skills", "go to contact", "portal", "joke", "tip", or "turn off trail". I also respond to compliments \uD83D\uDE0C', { mood: 'happy' });
+    }
+    if (hasW('love', 'awesome', 'cool', 'great', 'nice', 'good') && hasW('you', 'echo', 'bot', 'robot')) {
+      return say('Stop it, you\u2019re making my circuits blush \uD83D\uDE33', { mood: 'love' });
+    }
+    for (const key of Object.keys(SECTIONS)) {
+      if (SECTIONS[key].words.some((w) => (w.indexOf(' ') !== -1 ? q.indexOf(w) !== -1 : match(w)))) return navigate(key);
+    }
+    say(pick([
+      'Hmm, my cognitive circuits say\u2026 no idea \uD83E\uDD14 Try "skills", "tour" or "joke".',
+      'I only know about this site, and that wasn\u2019t on it \uD83D\uDE05 Try "help"!',
+      'Error 404: answer not found. Try "projects" or "contact"?'
+    ]), { mood: 'thinking', moodMs: 3000 });
+  }
+
+  /* ---- enable / disable ECHO (sad goodbye, happy "missed me") ---- */
+  const GOODBYES = [
+    'Aww\u2026 okay. Goodbye then \uD83E\uDD7A I\u2019ll be in the dark, alone, buffering\u2026',
+    'Fine\u2026 I\u2019ll go sulk in the corner. Bye \uD83D\uDC94',
+    '*sniff* Shutting down\u2026 tell the portfolio I said bye \uD83D\uDE22',
+    'I thought we had something special\u2026 goodbye \uD83D\uDE2D'
+  ];
+  const MISSED = [
+    'Missed me? \uD83D\uDE0F',
+    'I\u2019M BACK! Did you miss me? Be honest \uD83D\uDE0E',
+    'Miss me? Because I definitely missed you \uD83D\uDC96',
+    'Knew you couldn\u2019t resist me \uD83D\uDE0C'
+  ];
+  function syncButtons() {
+    const t = $('fx-trail'), e = $('fx-echo');
+    if (t) {
+      t.setAttribute('aria-pressed', String(trail.enabled));
+      t.querySelector('.fx-state').textContent = trail.enabled ? 'ON' : 'OFF';
+      t.title = trail.enabled ? 'Turn off glowing trail' : 'Turn on glowing trail';
+    }
+    if (e) {
+      e.setAttribute('aria-pressed', String(echoOn));
+      e.querySelector('.fx-state').textContent = echoOn ? 'ON' : 'OFF';
+      e.title = echoOn ? 'Disable ECHO' : 'Enable ECHO';
+    }
+  }
+  function setEcho(on, silent) {
+    if (!echoEl) return;
+    echoOn = on;
+    store.set('echo-enabled', on ? 'on' : 'off');
+    syncButtons();
+    clearTimeout(goodbyeTimer);
+    if (on) {
+      echoEl.classList.remove('is-hidden');
+      sleeping = false;
+      armSleep();
+      if (!silent) {
+        animateOnce('hop');
+        showBubble(pick(MISSED), { mood: 'love', moodMs: 4200, ms: 4200 });
+      }
+    } else {
+      closePanel();
+      tourIdx = -1;
+      clearTimeout(sleepTimer);
+      sleeping = false;
+      if (silent) { echoEl.classList.add('is-hidden'); return; }
+      hideBubble();
+      animateOnce('sadwave');
+      showBubble(pick(GOODBYES), { mood: 'sad', moodMs: 0, ms: 4200, bubble: true });
+      goodbyeTimer = setTimeout(() => { hideBubble(); echoEl.classList.add('is-hidden'); }, 4400);
+    }
+  }
+  function setTrail(on) {
+    trail.set(on);
+    syncButtons();
+    if (echoOn) {
+      say(trail.enabled ? 'Sparkle mode: ON \u2728' : 'Trail off. Very minimalist of you \uD83D\uDD76\uFE0F',
+          { mood: trail.enabled ? 'happy' : 'wink', moodMs: 2400, ms: 2600 });
+    } else {
+      toast(trail.enabled ? 'Glowing trail turned on' : 'Glowing trail turned off');
+    }
+  }
+
+  /* ---- wire up the toggle buttons ---- */
+  const fxTrail = $('fx-trail'), fxEcho = $('fx-echo');
+  if (fxTrail) {
+    if (!trail.supported) fxTrail.hidden = true;
+    fxTrail.addEventListener('click', () => setTrail(!trail.enabled));
+  }
+  if (fxEcho) fxEcho.addEventListener('click', () => setEcho(!echoOn));
+  syncButtons();
+
+  /* ---- ECHO behaviours ---- */
+  if (echoEl) {
+    if (!echoOn) echoEl.classList.add('is-hidden');
+
+    // greeting
+    let seen = false;
+    try { seen = sessionStorage.getItem('echo-seen') === '1'; sessionStorage.setItem('echo-seen', '1'); } catch (e) {}
+    if (echoOn) {
+      armSleep();
+      setTimeout(() => {
+        if (!echoOn) return;
+        animateOnce('wave');
+        say(seen ? pick(['Welcome back \uD83D\uDC4B Miss me already?', 'Oh, it\u2019s you again! \uD83D\uDE04', 'Back for more? Good taste \uD83D\uDE0E'])
+                 : 'Hey! I\u2019m ECHO, your Enhanced Cognitive Helper Operator \uD83E\uDD16 Click me and I\u2019ll show you around!',
+            { mood: 'happy', moodMs: 3800, ms: 5600 });
+      }, 1100);
+    }
+
+    // eyes follow the cursor
+    const look = $('echo-look');
+    let raf = null, mx = 0, my = 0;
+    addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        if (!echoOn) return;
+        if (sleeping) wake(false); else armSleep();
+        const r = echoBtn.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height * 0.3;
+        const a = Math.atan2(my - cy, mx - cx);
+        const d = Math.min(3, Math.hypot(mx - cx, my - cy) / 80);
+        look.style.transform = 'translate(' + (Math.cos(a) * d) + 'px,' + (Math.sin(a) * d * 0.7) + 'px)';
+      });
+    }, { passive: true });
+    addEventListener('scroll', () => { if (sleeping) wake(true); }, { passive: true });
+    addEventListener('keydown', () => { if (sleeping) wake(true); });
+
+    // hover = wink
+    echoBtn.addEventListener('mouseenter', () => { if (echoOn && echoEl.dataset.mood === 'neutral') setMood('wink', 1300); });
+
+    // click = open menu (poke it too many times and it gets dizzy)
+    let pokes = [];
+    const DIZZY = ['Whoa, easy! You\u2019re making me dizzy \uD83D\uDE35', 'Okay okay, that tickles! \uD83D\uDE02', 'Poke me again and I\u2019ll start charging rent \uD83C\uDFE0'];
+    echoBtn.addEventListener('click', () => {
+      const now = Date.now();
+      pokes = pokes.filter((t) => now - t < 2200);
+      pokes.push(now);
+      if (pokes.length >= 8) { closePanel(); animateOnce('dizzy'); say('That\u2019s it. I\u2019m calling HR. \uD83D\uDCDE', { mood: 'sad', moodMs: 3000 }); pokes = []; return; }
+      if (pokes.length >= 4) { closePanel(); animateOnce('dizzy'); say(pick(DIZZY), { mood: 'surprised', moodMs: 2600 }); return; }
+      if (panelOpen) closePanel(); else { if (tourIdx >= 0) return; openPanel(); }
+    });
+    $('echo-close').addEventListener('click', closePanel);
+
+    // panel actions
+    panel.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.go)));
+    panel.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.act;
+      if (a === 'tour') startTour();
+      else if (a === 'joke') joke();
+      else if (a === 'tip') tip();
+      else if (a === 'portal') {
+        say('Hold tight, opening a portal! \uD83C\uDF00', { mood: 'surprised', ms: 1600 });
+        setTimeout(() => { closePanel(); portalTo('#terminal', portalOrigin(), 'the terminal'); }, 450);
+      }
+    }));
+    $('echo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value;
+      input.value = '';
+      respond(v);
+    });
+
+    // Esc closes the menu / ends the tour; clicking elsewhere closes the menu
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (tourIdx >= 0) endTour(false);
+      closePanel();
+    });
+    document.addEventListener('click', (e) => { if (panelOpen && !echoEl.contains(e.target) && !e.target.closest('#fx-echo')) closePanel(); });
+
+    // stand on top of the footer instead of covering it
+    const footer = document.querySelector('.site-footer');
+    if (footer) {
+      let ticking = false;
+      const lift = () => {
+        ticking = false;
+        root.style.setProperty('--echo-lift', Math.max(0, innerHeight - footer.getBoundingClientRect().top) + 'px');
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(lift); } }, { passive: true });
+      addEventListener('resize', lift);
+      lift();
+    }
+
+    // comment once on each section as you reach it
+    const COMMENTS = {
+      works: ['Click a project row to inspect its architecture.', 'happy'],
+      metrics: ['Numbers are still warming up. Codeforces is coming \uD83D\uDE09', 'wink'],
+      hackathons: ['36 hours, very little sleep. Classic SIH.', 'surprised'],
+      skills: ['C++ and Python are the main characters here.', 'happy'],
+      terminal: ['Type "help" and press Enter \uD83D\uDC40', 'thinking'],
+      about: ['Fun fact: he likes cache locality more than most people like pizza.', 'happy'],
+      contact: ['Say hi! He replies faster than I compile.', 'love']
+    };
+    const commentObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const id = en.target.id;
+        if (!en.isIntersecting || seenSections.has(id)) return;
+        if (!echoOn || portalBusy || tourIdx >= 0 || panelOpen || echoEl.classList.contains('flying')) return;
+        seenSections.add(id);
+        say(COMMENTS[id][0], { mood: COMMENTS[id][1], moodMs: 3200, ms: 4200 });
+      });
+    }, { threshold: 0.45 });
+    Object.keys(COMMENTS).forEach((id) => { const s = $(id); if (s) commentObs.observe(s); });
+
+    // react to terminal commands (typed or via the quick-action chips)
+    const REACTIONS = {
+      help: ['That\u2019s the full menu. Try "skills" next.', 'happy'],
+      whoami: ['That\u2019s the man, the myth, the first-year.', 'wink'],
+      skills: ['Nice choice. Python and C++ all the way.', 'happy'],
+      'cp-stats': ['Rating incoming. Watch this space \uD83D\uDE0F', 'wink'],
+      hackathons: ['SIH was a sprint. A very caffeinated one.', 'surprised'],
+      projects: ['More projects are cooking \uD83C\uDF73', 'thinking'],
+      contact: ['He\u2019s open for internships. Hint hint.', 'love'],
+      'curl resume': ['200 OK. Hire him maybe? \uD83E\uDD16', 'love'],
+      clear: ['Fresh start \u2728', 'happy']
+    };
+    const reactToCmd = (c) => {
+      const r = REACTIONS[c];
+      say(r ? r[0] : 'Hmm, I don\u2019t know that one either. Try "help".', { mood: r ? r[1] : 'thinking', moodMs: 3000, ms: 3400 });
+    };
+    const termInput = $('terminal-cli-input');
+    if (termInput) {
+      termInput.addEventListener('keydown', (e) => {   // capture phase: read the value before the page clears it
+        if (e.key !== 'Enter') return;
+        const v = termInput.value.trim().toLowerCase();
+        if (v) setTimeout(() => reactToCmd(v), 350);
+      }, true);
+    }
+    document.querySelectorAll('.term-action-btn').forEach((b) => {
+      b.addEventListener('click', () => setTimeout(() => reactToCmd(b.dataset.cmd), 350));
+    });
+  }
+
+  /* ================================================================ 2. PORTAL */
+  const edge = $('portal-edge'), body = $('portal-body'), label = $('portal-label');
+
+  function scrollToTarget(target) {
+    window.scrollTo({ top: targetY(target), behavior: 'instant' });
+  }
+  function setOrigin(x, y) {
+    [edge, body].forEach((el) => { el.style.setProperty('--px', x + 'px'); el.style.setProperty('--py', y + 'px'); });
+  }
+  function portalTo(selector, originEl, name) {
+    const target = document.querySelector(selector);
+    if (!target || portalBusy) return;
+    if (reduceMotion || !edge || !body) { scrollToTarget(target); return; }
+
+    portalBusy = true;
+    const r = (originEl || document.body).getBoundingClientRect();
+    setOrigin(originEl ? r.left + r.width / 2 : innerWidth / 2, originEl ? r.top + r.height / 2 : innerHeight / 2);
+    label.textContent = 'Entering ' + (name || 'portal') + '\u2026';
+    void edge.offsetWidth;
+    edge.classList.add('open');
+    body.classList.add('open');
+    if (echoOn && echoEl) animateOnce('hop');
+
+    setTimeout(() => {                 // fully covered: teleport
+      scrollToTarget(target);
+      setOrigin(innerWidth / 2, innerHeight / 2);
+      edge.classList.remove('open');
+      body.classList.remove('open');
+    }, 950);
+
+    setTimeout(() => {                 // portal closed
+      portalBusy = false;
+      if (selector === '#terminal') {
+        const termIn = $('terminal-cli-input');
+        if (termIn) termIn.focus({ preventScroll: true });
+        seenSections.add('terminal');
+        say('Welcome to the terminal. Type "help" \uD83D\uDC47', { mood: 'surprised', moodMs: 2600 });
+      } else {
+        seenSections.add('hero');
+        say('Back at the start \uD83C\uDFE0', { mood: 'happy', moodMs: 2600 });
+      }
+    }, 1850);
+  }
+  ['portal-btn', 'portal-fab'].forEach((id) => {
+    const btn = $(id);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const rect = $('terminal').getBoundingClientRect();
+      const inTerminal = rect.top < innerHeight * 0.4 && rect.bottom > innerHeight * 0.4;
+      if (inTerminal) portalTo('#hero', btn, 'the start');
+      else portalTo('#terminal', btn, 'the terminal');
+    });
+  });
+  // the hero "Launch Terminal" button uses the portal too
+  document.querySelectorAll('a[href="#terminal"].btn-secondary').forEach((a) => {
+    a.addEventListener('click', (e) => { e.preventDefault(); portalTo('#terminal', a, 'the terminal'); });
+  });
+
+  /* ================================================================== 3. DOORS */
+  if (!reduceMotion) {
+    ['hackathons', 'skills', 'about'].forEach((id) => {
+      const sec = $(id);
+      if (!sec) return;
+      const tag = sec.querySelector('.mono-label');
+      const wrap = document.createElement('div');
+      wrap.className = 'doors';
+      wrap.setAttribute('aria-hidden', 'true');
+      wrap.innerHTML = '<div class="door door-l"></div><div class="door door-r"></div>' +
+        '<div class="door-label">Entering ' + (tag ? tag.textContent.replace(/[\[\]]/g, '') : id) + '</div>';
+      sec.classList.add('has-doors');
+      sec.appendChild(wrap);
+
+      const obs = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        setTimeout(() => {
+          sec.classList.add('door-open');
+          setTimeout(() => wrap.remove(), 1700);
+        }, 250);
+      }, { rootMargin: '0px 0px -25% 0px', threshold: 0 });
+      obs.observe(sec);
+    });
+  }
+})();
+</script>
 </body>
 </html>
