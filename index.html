@@ -2315,13 +2315,14 @@ a {
           <div class="section-title-wrap">
             <span class="mono-label">[01 / FEATURED PROJECTS]</span>
             <h2 class="section-title">Selected Engineering Works</h2>
-            <p class="section-subtitle">Click on any project to inspect architecture, challenges, and implementation.</p>
+            <p class="section-subtitle">Explore project details and source code below.</p>
           </div>
 
           <!-- Works Category Filter Bar -->
           <div class="works-filter-bar">
-            <button type="button" class="filter-btn active" data-filter="all">All <span>[01]</span></button>
+            <button type="button" class="filter-btn active" data-filter="all">All <span>[02]</span></button>
             <button type="button" class="filter-btn" data-filter="hackathons">Hackathons <span>[01]</span></button>
+            <button type="button" class="filter-btn" data-filter="personal">Personal <span>[01]</span></button>
           </div>
         </div>
 
@@ -2358,11 +2359,33 @@ a {
             </div>
           </div>
 
+          <!-- Project 02: To-Do List -->
+          <a class="work-row" data-category="personal" href="https://github.com/shashank-injeti/To-Do-list" target="_blank" rel="noopener noreferrer">
+            <div class="work-index">02</div>
+            <div class="work-title-col">
+              <div class="work-title">
+                <span>To-Do List</span>
+                <span class="work-status-tag active">First Project</span>
+              </div>
+              <div class="work-summary">My first project: a simple to-do list built in Python, marking the start of my programming journey.</div>
+            </div>
+            <div class="work-tech-col"><span class="tech-badge">Python</span></div>
+            <div class="work-year-col">Personal Project</div>
+            <div class="work-action-col">
+              <span class="work-action-btn">
+                <span>GitHub</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
+
           <!-- Coming Soon Block -->
           <div style="background: var(--bg-primary); padding: 3.5rem 2rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.75rem;">
             <span class="mono-label" style="letter-spacing: 0.12em; color: var(--text-muted);">[PORTFOLIO PIPELINE]</span>
             <h3 style="font-family: var(--font-mono); font-size: 1.35rem; font-weight: 600; color: var(--accent-white); letter-spacing: 0.08em;">
-              PROJECTS COMING SOON
+              MORE PROJECTS COMING SOON
             </h3>
             <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 520px; line-height: 1.6;">
               Currently architecting and building software engineering and AI/ML projects in C++, Python, and FastAPI. Source repositories and live deployments will be published here soon.
@@ -3244,7 +3267,9 @@ Focus: Software Engineering, Data Structures & Algorithms, Systems Interoperabil
 
     'projects': () => `Engineering Works:
   [01] GICB (Smart India Hackathon) - Government Interoperability And Consent Bus (FastAPI / Python)
-  [..] Personal Projects            - PROJECTS COMING SOON
+  [02] To-Do List (Python)          - My first project
+       <a href="https://github.com/shashank-injeti/To-Do-list" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  [..] Personal Projects            - MORE PROJECTS COMING SOON
 Click on GICB in the Works section to inspect the full case study.`,
 
     'contact': () => `Reach Out Direct:
