@@ -3710,42 +3710,56 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       resize();
       addEventListener('resize', resize);
     }
-    function frame() {
+    // Reuse a small glow texture rather than rebuilding a gradient for every point.
+    const glow = document.createElement('canvas');
+    glow.width = glow.height = 64;
+    const glowContext = glow.getContext('2d');
+    const gradient = glowContext.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255,232,205,.40)');
+    gradient.addColorStop(.4, 'rgba(225,195,165,.13)');
+    gradient.addColorStop(1, 'rgba(255,232,205,0)');
+    glowContext.fillStyle = gradient;
+    glowContext.fillRect(0, 0, 64, 64);
+    function frame(now) {
       if (!enabled) { running = false; return; }
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       ctx.globalCompositeOperation = 'lighter';
       for (let i = pts.length - 1; i >= 0; i--) {
         const p = pts[i];
-        p.life -= 0.035;
-        if (p.life <= 0) { pts.splice(i, 1); continue; }
-        const r = 3 + 15 * p.life;
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-        g.addColorStop(0, 'rgba(255,255,255,' + (0.55 * p.life) + ')');
-        g.addColorStop(0.4, 'rgba(212,212,216,' + (0.18 * p.life) + ')');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fill();
+        const life = Math.max(0, 1 - (now - p.born) / 480);
+        if (!life) { pts.splice(i, 1); continue; }
+        const r = 3 + 15 * life;
+        ctx.globalAlpha = life;
+        ctx.drawImage(glow, p.x - r, p.y - r, r * 2, r * 2);
       }
+      ctx.globalAlpha = 1;
       if (pts.length) requestAnimationFrame(frame);
-      else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+      else { running = false; lastX = lastY = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+    function sample(x, y) {
+      const now = performance.now();
+      if (lastX !== null) {
+        const dx = x - lastX, dy = y - lastY;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 3) return;
+        const steps = Math.min(Math.ceil(distance / 6), 64);
+        for (let i = 1; i <= steps; i++) {
+          pts.push({ x: lastX + dx * i / steps, y: lastY + dy * i / steps, born: now });
+        }
+      } else pts.push({ x, y, born: now });
+      lastX = x; lastY = y;
+      if (pts.length > 180) pts.splice(0, pts.length - 180);
     }
     function onMove(e) {
-      if (!enabled) return;
-      if (lastX !== null) {
-        const dx = e.clientX - lastX, dy = e.clientY - lastY;
-        const steps = Math.min(Math.floor(Math.hypot(dx, dy) / 6), 8);
-        for (let i = 1; i <= steps; i++) {
-          pts.push({ x: lastX + (dx * i) / (steps + 1), y: lastY + (dy * i) / (steps + 1), life: 1 });
-        }
-      }
-      pts.push({ x: e.clientX, y: e.clientY, life: 1 });
-      lastX = e.clientX; lastY = e.clientY;
-      if (pts.length > 80) pts.splice(0, pts.length - 80);
-      if (!running) { running = true; requestAnimationFrame(frame); }
+      if (!enabled || (e.pointerType && e.pointerType !== 'mouse')) return;
+      const samples = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      (samples.length ? samples : [e]).forEach(point => sample(point.clientX, point.clientY));
+      if (!running && pts.length) { running = true; requestAnimationFrame(frame); }
     }
-    if (supported) addEventListener('mousemove', onMove, { passive: true });
+    if (supported) {
+      addEventListener('PointerEvent' in window ? 'pointermove' : 'mousemove', onMove, { passive: true });
+      addEventListener('blur', () => { lastX = lastY = null; pts.length = 0; });
+    }
     if (enabled) ensure();
     return {
       supported,
