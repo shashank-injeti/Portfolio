@@ -2088,9 +2088,199 @@ a {
   .echo[data-mood="angry"] .echo-btn svg { animation: none; }
 }
 
+
+.tile-trails {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1; filter: blur(4px);
+}
+@media (prefers-reduced-motion: reduce) { .tile-trails { display: none; } }
+/* Clear liquid-glass tiles with silver rims and translucent reflections. */
+.scroll-sculpture {
+  position: fixed; top: 0; left: 0; width: 190px; height: 190px;
+  perspective: 900px; z-index: 1; pointer-events: none; transform-origin: top left; opacity: .12;
+  transform: translate3d(calc(100vw - 240px), 160px, 0);
+}
+.scroll-sculpture::before {
+  content: ''; position: absolute; inset: -65px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(235,240,250,.06), transparent 68%);
+  transform: translateZ(-50px); filter: blur(16px);
+}
+.scroll-tile { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(12deg) rotateY(-24deg) rotateZ(-8deg); }
+.tile-layer, .tile-front {
+  position: absolute; inset: 0; border-radius: 22px;
+  background: linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.006) 50%,rgba(210,215,225,.02));
+  border: 1px solid rgba(245,248,255,.24);
+}
+.tile-layer { transform: translateZ(var(--depth)); }
+.tile-front {
+  transform: translateZ(18px); overflow: hidden;
+  background: radial-gradient(ellipse at 85% 0%,rgba(255,255,255,.48),transparent 48%), linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.025) 48%,rgba(225,230,240,.10));
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  backdrop-filter: blur(8px) saturate(115%);
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 2px 3px 3px rgba(255,255,255,.65), inset -2px -3px 5px rgba(255,255,255,.10), 0 12px 32px rgba(0,0,0,.22);
+  display: grid; place-items: center;
+}
+.tile-front::before { content: ''; position: absolute; inset: 5px 14px auto; height: 3px; background: linear-gradient(90deg,transparent,#fff,transparent); filter: blur(1px); }
+.tile-front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg,transparent 15%,rgba(255,255,255,.18) 40%,transparent 62%); }
+.tile-front svg { width: 55%; height: 55%; filter: drop-shadow(0 1px 3px rgba(255,255,255,.3)); }
+@media (max-width: 700px) { .scroll-sculpture { opacity: .07; } }
+@media (prefers-reduced-motion: reduce) { .scroll-sculpture { opacity: .06; } }
+
+
+/* Graphite workstation: beveled housing, recessed CRT, and a sculpted keyboard. */
+#contact .contact-box { background:radial-gradient(ellipse at 50% 65%,#ffffff06,transparent 65%),var(--bg-secondary); }
+.retro-scene { width:min(100%,670px); perspective:1400px; }
+.retro-computer { position:relative; padding:20px 24px 0; transform:rotateX(2deg) rotateY(-7deg); transform-style:preserve-3d; }
+.retro-computer::after { content:''; position:absolute; bottom:-8px; left:8%; right:4%; height:65px; background:#0009; filter:blur(20px); border-radius:50%; z-index:-1; }
+.retro-monitor { position:relative; padding:24px 24px 0; border-radius:22px; background:linear-gradient(145deg,#54565c 0%,#33353b 8%,#202126 70%,#34363c); border:1px solid #7a7c8466; box-shadow:inset 2px 2px 2px #ffffff26,inset -3px -3px 5px #0008,2px 2px 0 #191a1e,5px 4px 0 #393b42,9px 7px 0 #25262c,14px 10px 0 #141519,17px 13px 0 #303138,20px 17px 24px #0009; }
+.retro-monitor::before { content:''; position:absolute; top:12px; right:-12px; width:9px; bottom:22px; border-radius:3px; background:repeating-linear-gradient(0deg,#111216 0 2px,#34363b 2px 5px); transform:skewY(30deg); }
+.retro-screen { position:relative; overflow:hidden; border:12px solid #111215; border-top-color:#0a0b0d; border-bottom-color:#42444b; border-radius:18px; background:radial-gradient(ellipse at 50% 25%,#26302f,#111a1b 75%); color:#e2e9e5; box-shadow:0 0 0 1px #74767c55,0 1px 0 #ffffff24,inset 0 0 28px #000b; font-family:var(--font-mono); }
+.retro-screen::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg,transparent 0 3px,#00000012 3px 4px),linear-gradient(135deg,#ffffff0b,transparent 45%); border-radius:5px; }
+.retro-menubar,.retro-taskbar { display:flex; justify-content:space-between; gap:8px; padding:10px 12px; font-size:9px; letter-spacing:.05em; background:#0005; }
+.retro-menubar { border-bottom:1px solid #ffffff1a; }
+.retro-taskbar { border-top:1px solid #ffffff1a; color:#b7c4bc; }
+.retro-desktop { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 8px; padding:22px 10px; }
+.retro-app { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-width:0; background:transparent; border:1px solid transparent; border-radius:5px; padding:8px 2px; color:#e4eae6; font:11px/1.4 var(--font-mono); text-align:center; text-decoration:none; }
+.retro-icon { display:grid; place-items:center; width:46px; height:42px; border:1px solid #b8c1b8; border-radius:3px; background:linear-gradient(135deg,#d5dcd2,#8e9a91); color:#25332e; box-shadow:2px 3px 0 #0008,inset 1px 1px 0 #fff9; font-size:24px; font-weight:bold; }
+.retro-app:hover,.retro-app:focus-visible { background:#c6e1bf15; border-color:#b2c5b8; outline:2px solid transparent; }
+.retro-app:active .retro-icon { transform:translate(2px,2px); box-shadow:0 1px 0 #0006; }
+.retro-secret-icon { background:linear-gradient(135deg,#d4d0e1,#9491a8); }
+.retro-chin { display:flex; align-items:center; justify-content:space-between; height:48px; font:8px var(--font-mono); letter-spacing:.14em; color:#a3a5ae; }
+.retro-power { width:6px; height:6px; border-radius:50%; background:#c9efc4; box-shadow:0 0 7px #b0ff6277; }
+.retro-sticky { position:absolute; right:18px; top:9px; color:#93969f; font:7px/1.4 var(--font-mono); text-align:right; text-transform:uppercase; letter-spacing:.08em; }
+.retro-neck { width:25%; height:35px; margin:auto; background:linear-gradient(90deg,#111216,#4a4c53 30%,#27292f 70%,#16171b); transform:skewX(-9deg); box-shadow:inset 0 9px 12px #0008; }
+.retro-base { position:relative; width:83%; height:44px; margin:auto; border:1px solid #62656c; border-radius:9px 9px 6px 6px; background:linear-gradient(#494b52,#292b31 30%,#222329); box-shadow:inset 1px 2px 0 #ffffff22,3px 4px 0 #101115,6px 7px 0 #34353d,9px 12px 16px #0007; }
+.retro-base span { position:absolute; top:17px; left:7%; width:27%; height:4px; background:#101115; border-bottom:1px solid #676a72; }
+.retro-base i { position:absolute; right:7%; top:18px; width:5px; height:5px; background:#bed9b9; border-radius:50%; box-shadow:0 0 5px #c0efba66; }
+.retro-keyboard { width:83%; height:87px; margin:24px auto 0; padding:10px 15px; border:1px solid #676a72; border-radius:8px; background:linear-gradient(155deg,#4c4f56,#292b31); transform:perspective(700px) rotateX(32deg); box-shadow:inset 1px 2px 0 #ffffff22,0 5px 0 #17181c,0 8px 0 #34363c,0 20px 22px #0009; }
+.retro-keyboard div { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; }
+.retro-keyboard kbd { height:10px; border-radius:2px; border-top:1px solid #85888f; background:linear-gradient(#585b63,#35373e); box-shadow:0 2px 0 #111216; }
+.retro-keyboard>span { display:block; width:38%; height:9px; margin:6px auto 0; border-radius:2px; background:#555860; border-top:1px solid #85888f; box-shadow:0 2px 0 #111216; }
+.retro-hint { margin-top:28px; font:11px/1.6 var(--font-mono); color:var(--text-secondary); }
+.retro-status { min-height:2.8em; margin-top:8px; font:12px/1.4 var(--font-mono); color:var(--text-primary); }
+.retro-screen,.retro-screen * { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M2%202h3v3h3v3h3v3h3v3h3v3h3v3h-8l5%209h-5l-4-8-6%205Z%22%20fill%3D%22white%22%20stroke%3D%22%23101014%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E") 2 2, auto; }
+@media(max-width:600px) { #contact .contact-box { padding:2.5rem 12px; } .retro-computer { padding:12px 10px 0 2px; transform:rotateY(-3deg); } .retro-monitor { padding:20px 12px 0; box-shadow:inset 1px 1px 2px #ffffff26,4px 3px 0 #393b42,8px 6px 0 #141519,10px 8px 0 #303138; } .retro-monitor::before { right:-5px; width:4px; } .retro-screen { border-width:7px; } .retro-menubar { font-size:7px; padding:9px 5px; } .retro-desktop { gap:8px 2px; padding:14px 4px; } .retro-app { font-size:9px; } .retro-chin { font-size:6px; letter-spacing:.05em; } .retro-sticky { font-size:6px; top:5px; } .retro-keyboard { padding:8px; height:77px; } .retro-keyboard div { gap:2px; } }
+@media(prefers-reduced-motion:reduce) { .retro-computer { transform:none; } }
+
+
+/* A dedicated shelf above the monitor keeps landing and hover interaction clear. */
+.tile-dock { display:flex; justify-content:center; align-items:flex-end; gap:22px; height:100px; margin:0 auto 18px; pointer-events:none; }
+.tile-landing { position:relative; display:block; width:68px; height:68px; border-bottom:1px solid #ffffff22; }
+.tile-landing::after { content:''; position:absolute; left:-15px; right:-15px; bottom:-5px; height:17px; border-radius:50%; background:radial-gradient(ellipse,#dce0e74d,transparent 68%); opacity:0; filter:blur(3px); }
+.tile-landing.impact::after { animation:tile-dust .65s ease-out both; }
+@keyframes tile-dust { 0% { opacity:0; transform:scale(.3,.4); } 15% { opacity:.6; } 100% { opacity:0; transform:translateY(-9px) scale(1.65,1.2); } }
+.scroll-sculpture[data-settled="true"] { pointer-events:auto; cursor:help; }
+.scroll-sculpture[data-settled="true"]:focus-visible { outline:2px solid #c7d1dd; outline-offset:7px; border-radius:22px; }
+.scroll-sculpture[data-settled="true"]:hover .tile-front { border-color:white; }
+.scroll-tile.landed { animation:tile-impact .22s ease-out; }
+@keyframes tile-impact { 0% { scale:1.1 .83; } 65% { scale:.98 1.03; } 100% { scale:1; } }
+@media(max-width:600px) { .tile-dock { height:90px; gap:15px; } .tile-landing { width:52px; height:52px; } }
+@media(prefers-reduced-motion:reduce) { .tile-landing.impact::after,.scroll-tile.landed { animation:none; } }
+
+
+/* ECHO: a larger sculpted companion, with popups anchored to its position. */
+.echo { width:108px; left:12px; top:calc(100vh - 165px); bottom:auto; }
+.echo-btn svg { filter:drop-shadow(0 5px 5px #0008); }
+.echo.perched .echo-btn svg { animation:none; }
+.echo.perched .echo-paw { transform:translateY(1px); }
+.echo-bubble,.echo-panel { left:var(--echo-popup-x,0px); max-width:calc(100vw - 24px); }
+.echo-bubble { max-width:min(260px,calc(100vw - 24px)); }
+.echo-panel { max-height:var(--echo-popup-height,65vh); overflow-y:auto; overscroll-behavior:contain; }
+.echo-bubble::after { left:var(--echo-tail-x,22px); }
+.echo.popup-below .echo-bubble,.echo.popup-below .echo-panel { top:calc(100% + 8px); bottom:auto; }
+.echo.popup-below .echo-bubble::after { top:-5px; bottom:auto; border:0; border-left:1px solid var(--border-hover); border-top:1px solid var(--border-hover); }
+@media(max-width:700px) { .echo { width:76px; } .echo-bubble { max-width:min(260px,calc(100vw - 24px)); } }
+@media(prefers-reduced-motion:reduce) { .echo-btn svg { animation:none!important; } }
+
+
+/* Portal travel: ECHO only changes page position while concealed. */
+.echo { width:88px; }
+.echo-btn>svg { transform-origin:50% 90%; }
+.echo-remote { opacity:0; transform:translateY(12px); }
+.echo.portal-remote .echo-remote { opacity:1; transform:none; transition:opacity .2s,transform .35s; }
+.echo.portal-remote .echo-arm-r { transform:rotate(-18deg); }
+.echo.portal-press .echo-remote { animation:echo-click .25s ease 2; }
+@keyframes echo-click { 50% { transform:translateY(2px) rotate(-8deg); } }
+.echo.portal-entering .echo-btn>svg { animation:echo-step-in .6s ease-in forwards; }
+@keyframes echo-step-in { 0% { transform:scaleX(.86); opacity:1; } 30% { transform:translate(5px,-4px) rotate(6deg) scaleX(.86); } 100% { transform:translate(22px,-6px) scale(.1,.7); opacity:0; } }
+.echo.portal-entering .echo-paw { transform-box:fill-box; transform-origin:center; animation:echo-portal-step .2s ease-in-out 3 alternate; }
+.echo.portal-entering .echo-paw:last-of-type { animation-direction:alternate-reverse; }
+@keyframes echo-portal-step { from { transform:translateY(-3px) rotate(-9deg); } to { transform:translateY(2px) rotate(9deg); } }
+.echo.portal-concealed { opacity:0!important; pointer-events:none; transition:none; }
+.echo.portal-falling .echo-btn>svg { animation:echo-tumble .8s ease-out forwards; }
+@keyframes echo-tumble { 0% { opacity:0; transform:translateY(-30px) rotate(-70deg) scale(.4); } 25% { opacity:1; } 60% { transform:translateY(7px) rotate(24deg) scale(.94,.78); } 80% { transform:translateY(-4px) rotate(-9deg) scaleX(.86); } 100% { transform:scaleX(.86); } }
+.echo-btn>svg { scale:.86 1; }
+.echo-gate { position:fixed; width:72px; height:132px; border:2px solid #ffd59a; border-radius:3px; background:linear-gradient(110deg,#ffb64b55,#d97a2144 45%,#ffbe6255); box-shadow:0 0 7px #ffc879aa,0 0 20px #ff8e3544,inset 0 0 15px #ffb34d88; z-index:109; pointer-events:none; opacity:0; transform:scaleX(.02); transition:transform .3s ease,opacity .25s; }
+.echo-gate.open { opacity:.8; transform:scaleX(1); }
+@media(max-width:700px) { .echo { width:65px; } .echo-gate { width:58px; height:100px; } }
+@media(prefers-reduced-motion:reduce) { .echo-gate { display:none; } .echo.portal-entering .echo-btn>svg,.echo.portal-falling .echo-btn>svg,.echo.portal-press .echo-remote { animation:none; } }
+
+
+/* Larger, full-contrast text on a translucent speech surface. */
+.echo-bubble { font-size:.82rem; line-height:1.6; background:rgba(15,19,20,.72); border-color:rgba(215,231,220,.28); color:#f2f4ef; box-shadow:0 5px 18px #0004; }
+.echo-bubble::after { background:rgba(15,19,20,.72); }
+.echo-reply { font-size:.82rem; line-height:1.6; background:rgba(255,255,255,.025); color:#edf2ec; }
+
 </style>
 </head>
 <body>
+  <canvas class="tile-trails" id="tile-trails" aria-hidden="true"></canvas>
+
+  <div class="scroll-sculpture" data-scroll-logo="python" aria-hidden="true">
+    <div class="scroll-tile">
+      <span class="tile-layer" style="--depth: 0.0px"></span>
+      <span class="tile-layer" style="--depth: 1.5px"></span>
+      <span class="tile-layer" style="--depth: 3.0px"></span>
+      <span class="tile-layer" style="--depth: 4.5px"></span>
+      <span class="tile-layer" style="--depth: 6.0px"></span>
+      <span class="tile-layer" style="--depth: 7.5px"></span>
+      <span class="tile-layer" style="--depth: 9.0px"></span>
+      <span class="tile-layer" style="--depth: 10.5px"></span>
+      <span class="tile-layer" style="--depth: 12.0px"></span>
+      <span class="tile-layer" style="--depth: 13.5px"></span>
+      <span class="tile-layer" style="--depth: 15.0px"></span>
+      <span class="tile-layer" style="--depth: 16.5px"></span>
+      <span class="tile-layer" style="--depth: 18.0px"></span>
+      <span class="tile-front"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#3776ab" stroke="#c4eaff" stroke-width=".7" d="M49 9C28 9 29 17 29 17v13h22v4H20S8 33 8 50s11 17 11 17h8V55s-1-12 12-12h22s11 0 11-11V20S74 9 49 9Z"/><circle cx="39" cy="20" r="3" fill="white"/><path fill="#ffdb4d" stroke="#fff1ad" stroke-width=".7" d="M51 91c21 0 20-8 20-8V70H49v-4h31s12 1 12-16-11-17-11-17h-8v12s1 12-12 12H39s-11 0-11 11v12s-2 11 23 11Z"/><circle cx="61" cy="80" r="3" fill="white"/></svg></span>
+    </div>
+  </div>
+  <div class="scroll-sculpture" data-scroll-logo="vscode" aria-hidden="true">
+    <div class="scroll-tile">
+      <span class="tile-layer" style="--depth: 0.0px"></span>
+      <span class="tile-layer" style="--depth: 1.5px"></span>
+      <span class="tile-layer" style="--depth: 3.0px"></span>
+      <span class="tile-layer" style="--depth: 4.5px"></span>
+      <span class="tile-layer" style="--depth: 6.0px"></span>
+      <span class="tile-layer" style="--depth: 7.5px"></span>
+      <span class="tile-layer" style="--depth: 9.0px"></span>
+      <span class="tile-layer" style="--depth: 10.5px"></span>
+      <span class="tile-layer" style="--depth: 12.0px"></span>
+      <span class="tile-layer" style="--depth: 13.5px"></span>
+      <span class="tile-layer" style="--depth: 15.0px"></span>
+      <span class="tile-layer" style="--depth: 16.5px"></span>
+      <span class="tile-layer" style="--depth: 18.0px"></span>
+      <span class="tile-front"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#e9faff" d="M72 8 95 19v62L72 92 31 61 13 75 5 71V29l8-4 18 14Zm0 20L44 50l28 22ZM13 37v26l14-13Z"/><path fill="#b8e8ff" d="M72 8v84l23-11V19Z"/></svg></span>
+    </div>
+  </div>
+  <div class="scroll-sculpture" data-scroll-logo="cpp" aria-hidden="true">
+    <div class="scroll-tile">
+      <span class="tile-layer" style="--depth: 0.0px"></span>
+      <span class="tile-layer" style="--depth: 1.5px"></span>
+      <span class="tile-layer" style="--depth: 3.0px"></span>
+      <span class="tile-layer" style="--depth: 4.5px"></span>
+      <span class="tile-layer" style="--depth: 6.0px"></span>
+      <span class="tile-layer" style="--depth: 7.5px"></span>
+      <span class="tile-layer" style="--depth: 9.0px"></span>
+      <span class="tile-layer" style="--depth: 10.5px"></span>
+      <span class="tile-layer" style="--depth: 12.0px"></span>
+      <span class="tile-layer" style="--depth: 13.5px"></span>
+      <span class="tile-layer" style="--depth: 15.0px"></span>
+      <span class="tile-layer" style="--depth: 16.5px"></span>
+      <span class="tile-layer" style="--depth: 18.0px"></span>
+      <span class="tile-front"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#1762a1" stroke="#e7f8ff" stroke-width="2" d="m50 5 39 22v46L50 95 11 73V27Z"/><path d="M60 32a24 24 0 1 0 0 36" fill="none" stroke="white" stroke-width="10"/><path d="M66 43v14m-7-7h14m10-7v14m-7-7h14" stroke="white" stroke-width="4"/></svg></span>
+    </div>
+  </div>
 
   <!-- Ambient Mouse Spotlight & Grain Texture -->
   <div class="ambient-spotlight" aria-hidden="true"></div>
@@ -2749,36 +2939,36 @@ a {
             Whether you have an internship opening, an open-source collaboration, or want to discuss competitive programming, feel free to reach out.
           </p>
 
-          <div class="contact-actions-row">
-            <button type="button" class="email-copy-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copy injshashank@gmail.com</span>
-            </button>
-            <a href="mailto:injshashank@gmail.com" class="btn-secondary">
-              <span>Send Direct Email</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M7 17l9.2-9.2M17 17V8H8"></path>
-              </svg>
-            </a>
-          </div>
+          <div class="retro-scene">
+            <div class="tile-dock" id="tile-dock" aria-hidden="true">
+              <span class="tile-landing"></span><span class="tile-landing"></span><span class="tile-landing"></span>
+            </div>
 
-          <div class="social-links-row">
-            <a href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" class="social-anchor">
-              <span>GitHub</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
-            </a>
-            <a href="https://codeforces.com/profile/shashank_injeti93" target="_blank" rel="noopener noreferrer" class="social-anchor">
-              <span>Codeforces</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-anchor">
-              <span>LinkedIn</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
-            </a>
+            <div class="retro-computer" id="retro-computer">
+              <div class="retro-monitor">
+                <div class="retro-screen">
+                  <div class="retro-menubar"><span>▣ SHASHANK OS</span><span>CONTACT DESKTOP</span></div>
+                  <div class="retro-desktop" aria-label="Contact desktop applications">
+                    <button type="button" class="retro-app" id="retro-copy"><span class="retro-icon" aria-hidden="true">✉</span><span>Copy Gmail</span></button>
+                    <a class="retro-app" href="mailto:injshashank@gmail.com"><span class="retro-icon" aria-hidden="true">↗</span><span>Direct Contact</span></a>
+                    <button type="button" class="retro-app" id="scroll-top-btn"><span class="retro-icon" aria-hidden="true">↑</span><span>Back to Top</span></button>
+                    <a class="retro-app" href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer"><span class="retro-icon" aria-hidden="true">{ }</span><span>GitHub</span></a>
+                    <a class="retro-app" href="https://codeforces.com/profile/shashank_injeti93" target="_blank" rel="noopener noreferrer"><span class="retro-icon" aria-hidden="true">▂▅▇</span><span>Codeforces</span></a>
+                    <button type="button" class="retro-app" id="retro-secret"><span class="retro-icon retro-secret-icon" aria-hidden="true">?</span><span>Secret App</span></button>
+                  </div>
+                  <div class="retro-taskbar"><span>● Ready to connect</span><span>6 APPS</span></div>
+                </div>
+                <div class="retro-chin"><span>INJETI / PERSONAL COMPUTER</span><span class="retro-power" aria-label="Power on"></span></div>
+                <span class="retro-sticky" aria-hidden="true">let’s build<br>something great.</span>
+              </div>
+              <div class="retro-neck" aria-hidden="true"></div>
+              <div class="retro-base" aria-hidden="true"><span></span><i></i></div>
+              <div class="retro-keyboard" aria-hidden="true"><div><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd><kbd></kbd></div><span></span></div>
+            </div>
+            <p class="retro-hint">Click an app to connect · Try the secret app</p>
+            <p id="retro-status" class="retro-status" role="status" aria-live="polite"></p>
           </div>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-anchor">LinkedIn ↗</a>
         </div>
       </div>
     </section>
@@ -2792,12 +2982,6 @@ a {
       <div class="footer-copy">
         © 2026 Shashank Injeti. Built with semantic HTML, CSS & vanilla JS. Inspired by ivan.technology/works.
       </div>
-      <button type="button" class="footer-top-btn" id="scroll-top-btn">
-        <span>Back to top</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 19V5M5 12l7-7 7 7"></path>
-        </svg>
-      </button>
     </div>
   </footer>
 
@@ -2970,11 +3154,20 @@ a {
 
     <button type="button" class="echo-btn" id="echo-btn" aria-label="ECHO, the Enhanced Cognitive Helper Operator. Click to open the menu." aria-expanded="false" aria-controls="echo-panel">
       <svg viewBox="0 0 80 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <!-- antenna + head -->
-        <line x1="40" y1="4" x2="40" y2="16"></line>
-        <circle class="echo-antenna" cx="40" cy="4" r="3.2" fill="#ffffff" stroke="none"></circle>
-        <rect x="12" y="16" width="56" height="42" rx="13" fill="#141418"></rect>
-        <rect x="19" y="23" width="42" height="28" rx="8" fill="#09090b" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <defs>
+          <radialGradient id="echo-shell" cx="28%" cy="18%" r="85%"><stop stop-color="#f2f5e9"/><stop offset=".38" stop-color="#b4c8b9"/><stop offset=".8" stop-color="#5e7a71"/><stop offset="1" stop-color="#293f3d"/></radialGradient>
+          <radialGradient id="echo-face" cx="45%" cy="20%" r="90%"><stop stop-color="#233a35"/><stop offset="1" stop-color="#090f12"/></radialGradient>
+          <linearGradient id="echo-ear" x2="0" y2="1"><stop stop-color="#dce6d7"/><stop offset="1" stop-color="#698379"/></linearGradient>
+        </defs>
+        <!-- Soft ears, a rounded shell and a recessed expressive face. -->
+        <ellipse cx="40" cy="96" rx="25" ry="3" fill="#00000055" stroke="none"/>
+        <path d="M16 24 Q4 1 16 5 Q29 9 29 22 M51 22 Q53 7 65 5 Q76 3 65 27" fill="url(#echo-ear)" stroke="#cad0dc" stroke-width="1"/>
+        <path d="M16 12 L21 22 M64 12 L59 22" stroke="#e8b4cb" stroke-width="3" opacity=".65"/>
+        <path d="M40 10 Q45 3 49 8" stroke="#adb8cd"/>
+        <circle class="echo-antenna" cx="49" cy="7" r="2.3" fill="#ffffff" stroke="none"/>
+        <path d="M17 62 Q10 42 13 29 Q15 16 39 16 Q64 15 68 30 Q72 46 62 62Z" fill="url(#echo-shell)" stroke="#d2d8e5" stroke-width=".8"/>
+        <rect x="19" y="24" width="42" height="29" rx="13" fill="url(#echo-face)" stroke="#c3cee055" stroke-width="1"/>
+        <path d="M21 20 Q35 14 48 19" stroke="white" stroke-width="1.5" opacity=".65"/>
 
         <!-- eyes (follow the cursor) -->
         <g id="echo-look">
@@ -3031,13 +3224,14 @@ a {
         <path class="mouth-thinking" d="M34 46.5 L44 44.5" stroke="#ffffff" stroke-width="2.2"></path>
         <path class="mouth-love" d="M32 43 Q40 54 48 43 Z" fill="#ffffff" stroke="none"></path>
 
-        <!-- body, arms, feet -->
-        <rect x="22" y="62" width="36" height="22" rx="8" fill="#141418"></rect>
-        <circle cx="40" cy="73" r="2.4" fill="#ffffff" stroke="none"></circle>
-        <g class="echo-arm-l"><path d="M22 68 L11 77"></path></g>
-        <g class="echo-arm-r"><path d="M58 66 L69 76"></path></g>
-        <rect x="27" y="86" width="9" height="6" rx="2" fill="#141418"></rect>
-        <rect x="44" y="86" width="9" height="6" rx="2" fill="#141418"></rect>
+        <!-- Plush body, flippers, and little seated paws. -->
+        <ellipse cx="40" cy="72" rx="20" ry="17" fill="url(#echo-shell)" stroke="#c2cad9" stroke-width=".8"/>
+        <ellipse cx="39" cy="73" rx="11" ry="10" fill="#c9d1e8" opacity=".45" stroke="none"/>
+        <path d="m40 67 2 4 4 1-4 2-2 4-2-4-4-2 4-1Z" fill="#f2f6ff" stroke="none"/>
+        <g class="echo-arm-l"><path d="M22 66 Q8 62 13 74 Q17 79 24 73" fill="url(#echo-shell)" stroke="#c2cad9" stroke-width=".8"/></g>
+        <g class="echo-arm-r"><g class="echo-remote"><rect x="59" y="58" width="9" height="15" rx="2" fill="#30384a" stroke="#dce4f2" stroke-width=".8"/><circle cx="63.5" cy="62" r="1.6" fill="#b8ecdc" stroke="none"/><path d="M62 67h3" stroke="#e6ebf5"/></g><path d="M58 66 Q72 62 67 74 Q63 79 56 73" fill="url(#echo-shell)" stroke="#c2cad9" stroke-width=".8"/></g>
+        <ellipse class="echo-paw" cx="28" cy="88" rx="10" ry="6" fill="url(#echo-shell)" stroke="#c2cad9" stroke-width=".8"/>
+        <ellipse class="echo-paw" cx="52" cy="88" rx="10" ry="6" fill="url(#echo-shell)" stroke="#c2cad9" stroke-width=".8"/>
 
         <!-- extras: thruster flames (while gliding), zzz (while asleep) -->
         <g class="echo-flame" fill="#ffffff" stroke="none" opacity="0.9">
@@ -3454,7 +3648,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   const scrollTopBtn = document.getElementById('scroll-top-btn');
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
   }
 
@@ -3699,6 +3893,8 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   }
   function showBubble(msg, o) {
     o = o || {};
+    const readingBonus = 500 + Math.round(Math.min(msg.length, 180) / 180 * 300);
+    bubble.dataset.readingBonus = String(readingBonus);
     if (o.mood) setMood(o.mood, o.moodMs === undefined ? 3200 : o.moodMs);
     echoEl.classList.add('talking');
     clearTimeout(talkTimer);
@@ -3715,9 +3911,11 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     bubble.classList.toggle('has-actions', !!(o.actions && o.actions.length));
     bubble.classList.add('show');
     clearTimeout(bubbleTimer);
-    if (!o.sticky) bubbleTimer = setTimeout(hideBubble, o.ms || 4200 + msg.length * 22);
+    if (!o.sticky) bubbleTimer = setTimeout(hideBubble, (o.ms || 4200 + msg.length * 22) + readingBonus);
   }
   function say(msg, o) {
+    bubble.dataset.portalReply = String(!!(o && o.portal));
+    if (!(o && o.portal)) document.dispatchEvent(new Event('echo-interact'));
     if (!echoEl || (!echoOn && !(o && o.force))) return;
     wake(true);
     showBubble(msg, o);
@@ -3986,6 +4184,53 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       goodbyeTimer = setTimeout(() => { hideBubble(); echoEl.classList.add('is-hidden'); }, 4400);
     }
   }
+  const portalStories = [["Pocket portal… where did I put that remote?", "One tiny button. What could go wrong?", "Shortcut activated. See you on the other side!", "Whoa—wrong foot! Totally meant to do that.", "Perfect landing. Please don’t check the replay. 😉"], ["Remote retrieved. Confidence loading.", "Amber button. Very official.", "Taking the scenic shortcut!", "The floor arrived early.", "All good. My dignity has a backup. 😉"], ["Time for a change of scenery.", "Boop. That sounded promising.", "Next stop: somewhere with better Wi-Fi.", "Gravity, we talked about this!", "I’m up! Nobody saw that, right? 😉"], ["My pocket-sized travel department is ready.", "Permission to bend space: granted.", "Stepping into the orange glow.", "A small tumble for a small creature!", "Still faster than taking the stairs. 😉"], ["Found the remote next to my spare courage.", "Please be the portal button…", "Off to inspect another corner!", "That exit needs a handrail.", "Inspection complete. Landing needs work. 😉"], ["Packing light: one remote, two paws.", "Click! Reality is listening.", "Through the doorway, paws first!", "I may have reversed those instructions.", "Nothing broken. Except my cool entrance. 😉"], ["A tiny explorer needs a tiny shortcut.", "Orange door, open sesame!", "See you a few pixels away.", "Unexpected floor encounter!", "Back on my paws. Ready to help. 😉"], ["Navigation remote: definitely not a TV remote.", "This button owes me a smooth landing.", "One amber doorway coming right up.", "I would like to file a gravity complaint.", "Five stars for the journey. Two for the exit. 😉"]];
+  let portalBag = [], portalStory = 0, lastPortalStory = -1;
+  document.addEventListener('echo-portal-line', event => {
+    if (!echoOn) return;
+    if (event.detail === 'remote') {
+      if (!portalBag.length) {
+        portalBag = portalStories.map((_, i) => i);
+        for (let i = portalBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [portalBag[i], portalBag[j]] = [portalBag[j], portalBag[i]]; }
+        if (portalBag[portalBag.length - 1] === lastPortalStory) [portalBag[0], portalBag[portalBag.length - 1]] = [portalBag[portalBag.length - 1], portalBag[0]];
+      }
+      portalStory = portalBag.pop(); lastPortalStory = portalStory;
+    }
+    const phases = ['remote', 'press', 'enter', 'fall', 'recover'];
+    const index = phases.indexOf(event.detail);
+    if (index >= 0) say(portalStories[portalStory][index], { mood:['thinking','wink','happy','surprised','wink'][index], moodMs:1600, ms:1700, portal:true });
+  });
+  const logoNotes = {
+    python: ['That’s Python! A versatile language Shashank uses for backend development and AI/ML exploration. Small scripts, big possibilities. 🐍', 'happy'],
+    vscode: ['That’s Visual Studio Code — a code editor for writing, running, and debugging projects. Every idea needs a workspace! 💻', 'thinking'],
+    cpp: ['That’s C++! Shashank uses it for competitive programming and exploring efficient algorithms. Fast code, thoughtful solutions. ⚡', 'wink']
+  };
+  document.querySelectorAll('[data-scroll-logo]').forEach(icon => {
+    let lastReply = 0;
+    function explainLogo() {
+      if (icon.dataset.settled !== 'true' || Date.now() - lastReply < 1500) return;
+      lastReply = Date.now();
+      if (!echoOn) setEcho(true, true);
+      const note = logoNotes[icon.dataset.scrollLogo];
+      say(note[0], { mood: note[1], moodMs: 4200, ms: 6500, bubble: true });
+    }
+    icon.addEventListener('pointerenter', explainLogo);
+    icon.addEventListener('focus', explainLogo);
+    icon.addEventListener('click', explainLogo);
+    icon.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); explainLogo(); }
+    });
+  });
+  const secretApp = $('retro-secret');
+  if (secretApp) secretApp.addEventListener('click', () => {
+    if (!echoOn) setEcho(true, true);
+    say(pick([
+      'Hire Shashank to look into the details of this app. 😉',
+      'Access restricted! An internship offer might unlock this one. 😉',
+      'Classified project. Hire Shashank for the full walkthrough. 😉',
+      'This app is under wraps. Your next intern knows the password. 😉'
+    ]), { mood: 'wink', moodMs: 4200, ms: 5500, bubble: true });
+  });
   function setTrail(on) {
     trail.set(on);
     syncButtons();
@@ -4233,5 +4478,273 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   }
 })();
 </script>
+
+<script>
+(() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Choose paths once per visit: random variety without jitter on each scroll event.
+  const tiles = [...document.querySelectorAll('[data-scroll-logo]')].map((el, i) => ({
+    el, tile: el.querySelector('.scroll-tile'),
+    phase: Math.random() * Math.PI * 2 + i * 2.1,
+    turns: 1.2 + Math.random() * .7,
+    tilt: Math.random() * Math.PI * 2,
+    size: [1, .78, .88][i], band: i
+  }));
+  // Small, bounded histories fade out even after scrolling stops.
+  const canvas = document.getElementById('tile-trails');
+  const context = canvas.getContext('2d');
+  const histories = tiles.map(() => []);
+  let trailFrame = 0;
+  function clearTrails() {
+    histories.forEach(points => points.length = 0);
+    if (trailFrame) cancelAnimationFrame(trailFrame);
+    trailFrame = 0;
+    if (context) context.clearRect(0, 0, innerWidth, innerHeight);
+  }
+  function resizeTrails() {
+    clearTrails();
+    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(innerWidth * ratio);
+    canvas.height = Math.round(innerHeight * ratio);
+    if (context) context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+  function drawTrails(now) {
+    trailFrame = 0;
+    if (!context || motion.matches || document.hidden) { clearTrails(); return; }
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    let active = false;
+    histories.forEach(points => {
+      while (points.length && now - points[0].time > 600) points.shift();
+      if (points.length > 1) active = true;
+      for (let i = 1; i < points.length; i++) {
+        const age = Math.max(0, 1 - (now - points[i - 1].time) / 600);
+        context.strokeStyle = `rgba(235, 242, 255, ${age * (innerWidth <= 700 ? .025 : .045)})`;
+        context.lineWidth = 7;
+        context.lineCap = 'round';
+        context.beginPath();
+        context.moveTo(points[i - 1].x, points[i - 1].y);
+        context.lineTo(points[i].x, points[i].y);
+        context.stroke();
+      }
+    });
+    if (active) trailFrame = requestAnimationFrame(drawTrails);
+  }
+  function recordTrail(index, x, y) {
+    if (!context || motion.matches || document.hidden) return;
+    const points = histories[index];
+    const last = points[points.length - 1];
+    const distance = last ? Math.hypot(x - last.x, y - last.y) : 0;
+    // Instant jumps should never paint a long stripe across the content.
+    if (last && distance > 180) points.length = 0;
+    else if (last && distance < 2) return;
+    points.push({ x, y, time: performance.now() });
+    if (points.length > 32) points.shift();
+    if (!trailFrame) trailFrame = requestAnimationFrame(drawTrails);
+  }
+  resizeTrails();
+  addEventListener('resize', resizeTrails, { passive: true });
+  motion.addEventListener('change', clearTrails);
+  document.addEventListener('visibilitychange', clearTrails);
+  const dock = document.getElementById('tile-dock');
+  const slots = [...dock.querySelectorAll('.tile-landing')];
+  let frame = 0, docking = false, assembly = 0, lastTime = 0, impacted = false;
+  function render(now) {
+    frame = 0;
+    const dt = lastTime ? Math.min(now - lastTime, 40) : 16;
+    lastTime = now;
+    const dockRect = dock.getBoundingClientRect();
+    // Hysteresis prevents repeated impacts around a single scroll boundary.
+    if (!docking && dockRect.top < innerHeight * .65) docking = true;
+    else if (docking && dockRect.top > innerHeight * .82) docking = false;
+    if (!docking) {
+      impacted = false;
+      slots.forEach(slot => slot.classList.remove('impact'));
+      tiles.forEach(({tile}) => tile.classList.remove('landed'));
+    }
+    const target = docking ? 1 : 0;
+    assembly = motion.matches ? target : Math.max(0, Math.min(1, assembly + (docking ? 1 : -1) * dt / 720));
+    const mix = assembly * assembly * (3 - 2 * assembly);
+    const distance = document.documentElement.scrollHeight - innerHeight;
+    const progress = motion.matches ? 0 : Math.max(0, Math.min(1, distance > 0 ? scrollY / distance : 0));
+    const mobile = innerWidth <= 700;
+    tiles.forEach(({el, tile, phase, turns, tilt, size, band}) => {
+      const freeScale = (mobile ? .32 : Math.min(.95, innerWidth / 1500)) * size;
+      const extent = 190 * freeScale;
+      const angle = phase + progress * Math.PI * 2 * turns;
+      const margin = mobile ? 24 : 45;
+      const travel = Math.max(0, innerWidth - extent - margin * 2);
+      const freeX = margin + travel * (.5 + .5 * Math.sin(angle));
+      const availableY = Math.max(0, innerHeight - extent - 150);
+      const freeY = 85 + availableY * (.15 + band * .3 + .12 * Math.sin(angle * 1.3 + tilt));
+      const slot = slots[band].getBoundingClientRect();
+      const scale = freeScale + (slot.width / 190 - freeScale) * mix;
+      const x = freeX + (slot.left - freeX) * mix;
+      // Lift into formation, then accelerate into the shelf for a soft slam.
+      const y = freeY + (slot.top - freeY) * mix - Math.sin(Math.PI * assembly) * (mobile ? 45 : 85);
+      if (assembly < 1) recordTrail(band, x + 95 * scale, y + 95 * scale);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      el.style.opacity = String((mobile ? .07 : .12) + mix * .22);
+      el.style.zIndex = mix > .01 ? '3' : '1';
+      const settled = assembly === 1;
+      el.dataset.settled = String(settled);
+      el.tabIndex = settled ? 0 : -1;
+      el.setAttribute('aria-hidden', String(!settled));
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Ask ECHO about ' + ({python:'Python',vscode:'Visual Studio Code',cpp:'C++'})[el.dataset.scrollLogo]);
+      if (!settled && document.activeElement === el) el.blur();
+      tile.style.transform = `rotateX(${Math.sin(angle + tilt) * 22 * (1 - mix)}deg) rotateY(${Math.cos(angle) * 32 * (1 - mix)}deg) rotateZ(${Math.sin(angle * .8 + tilt) * 18 * (1 - mix)}deg)`;
+    });
+    if (assembly === 1 && !impacted) {
+      impacted = true;
+      if (!motion.matches) {
+        slots.forEach(slot => slot.classList.add('impact'));
+        tiles.forEach(({tile}) => tile.classList.add('landed'));
+      }
+    }
+    dock.dataset.assembled = assembly === 1 ? 'true' : 'false';
+    if (assembly !== target) schedule();
+    else lastTime = 0;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  addEventListener('load', schedule, { once: true });
+  motion.addEventListener('change', schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  schedule();
+})();
+</script>
+
+<script>
+(() => {
+  const copy = document.getElementById('retro-copy');
+  const status = document.getElementById('retro-status');
+  copy.addEventListener('click', async () => {
+    const email = 'injshashank@gmail.com';
+    try {
+      if (!navigator.clipboard || !window.isSecureContext) throw new Error('fallback');
+      await navigator.clipboard.writeText(email);
+      status.textContent = 'Copied: ' + email;
+    } catch (_) {
+      const field = document.createElement('textarea');
+      field.value = email; field.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+      document.body.appendChild(field); field.select();
+      try { status.textContent = document.execCommand('copy') ? 'Copied: ' + email : 'Copy this address: ' + email; }
+      catch (_) { status.textContent = 'Copy this address: ' + email; }
+      finally { field.remove(); copy.focus(); }
+    }
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const echo=document.getElementById('echo'), monitor=document.querySelector('.retro-monitor');
+  const panel=document.getElementById('echo-panel'),bubble=document.getElementById('echo-bubble');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(Math.max(lo,hi),v));
+  let x=12,y=Math.max(100,innerHeight-180),busy=false,token=0,held=false,perched=false;
+  let endActive=false,completed=0,roamingStep=0,timer=0,scrollTimer=0,mode='home',nextIdleAt=performance.now()+4000;
+  const gates=[0,1].map(()=>{const el=document.createElement('div');el.className='echo-gate';el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el;});
+  function popups() {
+    const width = Math.min(292, innerWidth - 24);
+    const offset = clamp(x + echo.offsetWidth / 2 - width / 2, 12, innerWidth - width - 12) - x;
+    echo.style.setProperty('--echo-popup-x', offset + 'px');
+    echo.style.setProperty('--echo-tail-x', clamp(echo.offsetWidth / 2 - offset, 12, width - 20) + 'px');
+    const needs = panel.classList.contains('open') ? Math.min(panel.scrollHeight, 430) : bubble.offsetHeight;
+    const below = y < needs + 95 && innerHeight - y - echo.offsetHeight > needs + 12;
+    echo.classList.toggle('popup-below', below);
+    echo.style.setProperty('--echo-popup-height', Math.max(100, below ? innerHeight - y - echo.offsetHeight - 20 : y - 85) + 'px');
+  }
+
+
+  function syncEnd() {
+    const r=monitor.getBoundingClientRect();
+    if (!endActive && r.top < innerHeight*.78) endActive=true;
+    else if (endActive && r.top > innerHeight*.92) endActive=false;
+  }
+  function destination(kind) {
+    const w=echo.offsetWidth,h=echo.offsetHeight,r=monitor.getBoundingClientRect();
+    if(kind==='monitor')return {x:clamp(r.right-w*.86,10,innerWidth-w-10),y:clamp(r.top-h*.88,85,innerHeight-h-75),perch:true};
+    if(kind==='home'||kind==='final-home')return {x:12,y:Math.max(85,innerHeight-h-80),perch:false};
+    const right=innerWidth>700&&roamingStep%2===1;
+    return {x:right?innerWidth-w-12:12,y:clamp(innerHeight*(roamingStep%2?.42:.68),85,innerHeight-h-75),perch:false};
+  }
+  function place(d){x=d.x;y=d.y;perched=d.perch;echo.style.left=x+'px';echo.style.top=y+'px';echo.classList.toggle('perched',perched);popups();}
+  function gate(el,d){el.style.left=(d.x+echo.offsetWidth/2-(innerWidth<=700?29:36))+'px';el.style.top=(d.y-4)+'px';}
+  const phases=['portal-remote','portal-press','portal-entering','portal-concealed','portal-falling'];
+  function clean(){phases.forEach(c=>echo.classList.remove(c));gates.forEach(g=>g.classList.remove('open'));busy=false;echo.dataset.portalPhase='idle';}
+  function cancel(){if(!busy)return;token++;clean();nextIdleAt=performance.now()+4000;}
+  const line=phase=>{echo.dataset.portalPhase=phase;document.dispatchEvent(new CustomEvent('echo-portal-line',{detail:phase}));};
+  function unavailable(){return held||panel.classList.contains('open')||echo.classList.contains('is-hidden')||document.hidden;}
+  function schedule(delay=0){clearTimeout(timer);timer=setTimeout(tick,delay);}
+  async function travel(kind) {
+    if(busy||unavailable())return false;
+    if(kind==='roam'&&bubble.classList.contains('show')&&bubble.dataset.portalReply!=='true')return false;
+    const d=destination(kind);
+    if(motion.matches||Math.hypot(d.x-x,d.y-y)<20){place(d);mode=kind;return false;}
+    busy=true;const id=++token;
+    echo.dataset.portalKind=kind;
+    const wait=ms=>new Promise(resolve=>setTimeout(()=>resolve(id===token),ms));
+    const readWait=ms=>wait(ms + (Number(bubble.dataset.readingBonus) || 500));
+    echo.classList.add('portal-remote');line('remote');if(!await readWait(650))return false;
+    echo.classList.add('portal-press');line('press');if(!await readWait(450))return false;
+    gate(gates[0],{x,y});gates[0].classList.add('open');if(!await wait(350))return false;
+    line('enter');echo.classList.add('portal-entering');if(!await readWait(600))return false;
+    echo.classList.add('portal-concealed');gates[0].classList.remove('open');
+    echo.classList.remove('portal-entering','portal-press','portal-remote');if(!await wait(220))return false;
+    // Revalidate the destination if the user reversed direction during the trip.
+    syncEnd();if(kind==='monitor'&&!endActive)kind='home';else if(endActive)kind='monitor';
+    place(destination(kind));mode=kind==='final-home'?'home':kind;gate(gates[1],{x,y});gates[1].classList.add('open');if(!await wait(350))return false;
+    echo.classList.remove('portal-concealed');echo.classList.add('portal-falling');line('fall');if(!await readWait(800))return false;
+    gates[1].classList.remove('open');echo.classList.remove('portal-falling');line('recover');if(!await readWait(300))return false;
+    clean();
+    if(echo.dataset.portalKind==='roam'||echo.dataset.portalKind==='final-home')completed++;
+    echo.dataset.portalCount=String(completed);
+    nextIdleAt=performance.now()+4000; // Four full seconds AFTER the completed animation.
+    schedule(4000);return true;
+  }
+  async function tick(){
+    syncEnd();popups();
+    if(busy){schedule(500);return;}
+    if(unavailable()){schedule(500);return;}
+    if(endActive){
+      if(!perched||mode!=='monitor')await travel('monitor');
+      else place(destination('monitor'));
+      schedule(500);return;
+    }
+    if(perched||mode==='monitor'){await travel('home');schedule(4000);return;}
+    if(completed>=10){if(mode!=='home')await travel('home');schedule(1000);return;}
+    if(motion.matches){schedule(1000);return;}
+    const remaining=nextIdleAt-performance.now();if(remaining>0){schedule(remaining);return;}
+    roamingStep++;
+    // The tenth roaming trip lands at home; later monitor visits do not consume the budget.
+    await travel(completed===9?'final-home':'roam');
+    schedule(Math.max(500,nextIdleAt-performance.now()));
+  }
+  function update(){
+    popups();syncEnd();
+    if(perched&&endActive&&!busy)place(destination('monitor'));
+    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>schedule(0),200);
+  }
+  echo.addEventListener('pointerenter',()=>{held=true;});
+  echo.addEventListener('pointerleave',()=>{held=false;schedule(200);});
+  echo.addEventListener('focusin',()=>{held=true;cancel();});
+  echo.addEventListener('focusout',()=>{held=echo.contains(document.activeElement);schedule(200);});
+  echo.addEventListener('pointerdown',cancel);
+  document.addEventListener('echo-interact',()=>{cancel();schedule(1000);});
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',()=>{cancel();place(destination(endActive?'monitor':completed>=10?'home':mode));schedule(1000);},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();else schedule(4000);});
+  motion.addEventListener('change',()=>{cancel();place(destination(endActive?'monitor':'home'));schedule(4000);});
+  new MutationObserver(()=>{if(panel.classList.contains('open'))cancel();popups();}).observe(panel,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{if(echo.classList.contains('is-hidden'))cancel();}).observe(echo,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(popups).observe(bubble,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  place(destination('home'));echo.dataset.portalCount='0';schedule(4000);
+})();
+</script>
+
 </body>
 </html>
