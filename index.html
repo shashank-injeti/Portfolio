@@ -2397,6 +2397,13 @@ a {
 @media (max-width: 640px) {
   .gh-heatmap-wrap { padding: 1.2rem 1rem; }
 }
+
+.cf-scroll { overflow-x:auto; padding:12px 0; }
+#cf-grid { display:grid; grid-template-rows:repeat(7,11px); grid-auto-flow:column; grid-auto-columns:11px; gap:4px; width:max-content; min-height:101px; }
+.cf-day,.cf-legend i { display:block; width:11px; height:11px; border-radius:2px; background:#26262b; }
+.cf-legend { display:flex; gap:5px; align-items:center; flex-wrap:wrap; font:11px/1.5 var(--font-mono); color:var(--text-secondary); }
+.cf-legend i:nth-of-type(2) { background:#665329; }.cf-legend i:nth-of-type(3) { background:#a17f32; }.cf-legend i:nth-of-type(4) { background:#d4a83b; }.cf-legend i:nth-of-type(5) { background:#f5c842; }
+
 </style>
 </head>
 <body>
@@ -2589,33 +2596,16 @@ a {
             <span>GitHub</span>
           </a>
 
-          <!-- ── GitHub Contribution Heatmap ─────────────────────────── -->
-          <div class="gh-heatmap-wrap">
+          <section class="gh-heatmap-wrap" aria-label="Live Codeforces activity">
             <div class="gh-heatmap-header">
-              <span class="gh-heatmap-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.867 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.031 1.531 1.031.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.682-.103-.253-.446-1.27.098-2.646 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.337 1.909-1.295 2.748-1.026 2.748-1.026.545 1.376.202 2.393.1 2.646.64.698 1.028 1.59 1.028 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.338-.012 2.416-.012 2.744 0 .267.18.578.688.48C19.135 20.162 22 16.416 22 12c0-5.523-4.477-10-10-10z"/>
-                </svg>
-                GitHub Contribution Graph
-              </span>
-              <a class="gh-heatmap-link" href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer">
-                @shashank-injeti
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
-              </a>
+              <span class="gh-heatmap-title">▂▅▇ Codeforces Activity</span>
+              <a class="gh-heatmap-link" href="https://codeforces.com/profile/shashank_injeti93" target="_blank" rel="noopener noreferrer">@shashank_injeti93 ↗</a>
             </div>
-            <div class="gh-heatmap-img-wrap">
-              <div class="gh-heatmap-loading" id="gh-heatmap-loading">Loading contribution graph…</div>
-              <img
-                id="gh-heatmap-img"
-                src="https://ghchart.rshah.org/f5c842/shashank-injeti"
-                alt="Shashank Injeti GitHub contributions"
-                style="display:none; width:100%; border-radius:4px; background:#0d0d0f;"
-                onload="this.style.display='block'; document.getElementById('gh-heatmap-loading').style.display='none';"
-                onerror="var l=document.getElementById('gh-heatmap-loading'); l.style.position='static'; l.style.padding='1rem 0'; l.textContent='Activity graph unavailable — view profile on GitHub ↗';"
-              >
-            </div>
-            <p class="gh-heatmap-note">↑ Live contribution graph — updates daily via GitHub's public activity data.</p>
-          </div>
+            <p id="cf-summary" class="gh-heatmap-note">Loading public submission activity…</p>
+            <div class="cf-scroll"><div id="cf-grid" aria-label="Daily submissions over the last 365 days"></div></div>
+            <div class="cf-legend">Less <i></i><i></i><i></i><i></i><i></i> More · submissions per day (UTC)</div>
+            <p id="cf-status" class="gh-heatmap-note" role="status">Connecting to Codeforces…</p>
+          </section>
         </div>
       </div>
     </section>
@@ -4855,6 +4845,61 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
 </script>
 
 
+
+<script>
+(() => {
+  const handle='shashank_injeti93', key='cf-activity-v1-'+handle, interval=300000;
+  const grid=document.getElementById('cf-grid'), summary=document.getElementById('cf-summary'), status=document.getElementById('cf-status');
+  const day=86400000, colors=['#26262b','#665329','#a17f32','#d4a83b','#f5c842'];
+  let saved=null,busy=false,lastAttempt=0,serial=0;
+  const dateKey=ms=>new Date(ms).toISOString().slice(0,10);
+  function startDate(){return Date.parse(dateKey(Date.now())+'T00:00:00Z')-364*day;}
+  function paint(data){
+    grid.replaceChildren();let total=0,active=0;const start=startDate();
+    for(let i=0;i<new Date(start).getUTCDay();i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');grid.appendChild(blank);}
+    for(let i=0;i<365;i++){
+      const date=dateKey(start+i*day),n=data.days[date]||0;total+=n;if(n)active++;
+      const cell=document.createElement('span');cell.className='cf-day';cell.style.background=colors[n===0?0:n<3?1:n<6?2:n<10?3:4];
+      cell.title=date+': '+n+' submission'+(n===1?'':'s');cell.setAttribute('aria-label',cell.title);grid.appendChild(cell);
+    }
+    summary.textContent=total+' submissions · '+active+' active days · last 365 days';
+  }
+  // Official Codeforces JSONP works on static hosts and downloaded HTML without a proxy.
+  function page(from){return new Promise((resolve,reject)=>{
+    const name='cfActivity_'+Date.now()+'_'+(++serial),script=document.createElement('script');
+    let done=false;const timeout=setTimeout(()=>finish(new Error('timeout')),15000);
+    function finish(error,result){if(done)return;done=true;clearTimeout(timeout);script.remove();delete window[name];error?reject(error):resolve(result);}
+    window[name]=data=>{if(data.status!=='OK'||!Array.isArray(data.result))finish(new Error('API unavailable'));else finish(null,data.result);};
+    script.onerror=()=>finish(new Error('connection failed'));
+    script.src='https://codeforces.com/api/user.status?handle='+encodeURIComponent(handle)+'&from='+from+'&count=1000&jsonp='+name;
+    document.head.appendChild(script);
+  });}
+  async function refresh(){
+    if(busy||document.hidden||Date.now()-lastAttempt<interval)return;
+    busy=true;lastAttempt=Date.now();status.textContent=saved?'Refreshing Codeforces activity…':'Loading Codeforces activity…';
+    try{
+      const days={},seen=new Set(),cutoff=startDate()/1000;
+      for(let from=1;;from+=1000){
+        const rows=await page(from);
+        for(const row of rows){
+          if(seen.has(row.id)||!Number.isFinite(row.creationTimeSeconds)||row.creationTimeSeconds<cutoff)continue;
+          seen.add(row.id);const date=dateKey(row.creationTimeSeconds*1000);days[date]=(days[date]||0)+1;
+        }
+        if(rows.length<1000||rows.some(row=>row.creationTimeSeconds<cutoff))break;
+        await new Promise(resolve=>setTimeout(resolve,2200));
+      }
+      saved={days,updated:Date.now()};paint(saved);
+      try{localStorage.setItem(key,JSON.stringify(saved));}catch(_){}
+      status.textContent='Updated '+new Date(saved.updated).toLocaleString()+' · Refreshes every 5 minutes while open.';
+    }catch(_){
+      status.textContent=saved?'Connection unavailable. Showing saved activity from '+new Date(saved.updated).toLocaleString()+'. Will retry automatically.':'Codeforces is temporarily unavailable. Use the profile link above; this graph will retry automatically.';
+      if(!saved)summary.textContent='Activity not available yet — no live data received.';
+    }finally{busy=false;}
+  }
+  try{const cache=JSON.parse(localStorage.getItem(key));if(cache&&cache.days&&typeof cache.days==='object'&&Number.isFinite(cache.updated)){saved=cache;paint(saved);}}catch(_){}
+  refresh();setInterval(refresh,interval);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+})();
+</script>
 
 </body>
 </html>
