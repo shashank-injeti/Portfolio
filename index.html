@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shashank Injeti | Software Engineer & AI/ML Portfolio</title>
-  <meta name="description" content="Portfolio of Shashank Injeti — First-Year B.Tech CSE (AI & ML) at Newton School of Technology, Pune. Specializing in C++, Python, FastAPI, React, and Competitive Programming.">
+  <meta name="description" content="Portfolio of Shashank Injeti — B.Tech CSE (AI &amp; ML) 2026–2030 at Newton School of Technology, Pune. Building scalable systems, AI/ML software, hackathon builder (SIH), and competitive programmer.">
   
   <!-- Modern Clean Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -346,6 +346,40 @@ a {
 
 .hero-title .dimmed {
   color: var(--text-muted);
+}
+
+/* 3D layered name effect */
+.hero-name-3d {
+  display: inline-block;
+  position: relative;
+  color: var(--accent-white);
+  text-shadow:
+    1px 1px 0 rgba(180,180,190,0.45),
+    2px 2px 0 rgba(130,130,140,0.35),
+    3px 3px 0 rgba(90,90,100,0.28),
+    4px 4px 0 rgba(50,50,60,0.22),
+    5px 5px 0 rgba(20,20,30,0.18),
+    0 0 40px rgba(255,255,255,0.05);
+  transition: text-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              letter-spacing 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+.hero-name-3d:hover {
+  text-shadow:
+    1px 1px 0 rgba(200,200,210,0.6),
+    2px 2px 0 rgba(160,160,170,0.5),
+    3px 3px 0 rgba(120,120,130,0.42),
+    4px 4px 0 rgba(80,80,90,0.35),
+    5px 5px 0 rgba(40,40,50,0.28),
+    6px 6px 12px rgba(0,0,0,0.5),
+    0 0 60px rgba(255,255,255,0.08);
+  letter-spacing: -0.03em;
+  transform: translateY(-2px) perspective(400px) translateZ(6px);
+}
+@keyframes nameShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }
 
 .hero-description {
@@ -1471,6 +1505,14 @@ a {
 }
 
 /* --- Portal --- */
+.portal-btn {
+  border-color: rgba(255, 200, 80, 0.75) !important;
+  color: #ffd060 !important;
+}
+.portal-btn:hover {
+  border-color: #ffd060 !important;
+  color: #ffe88a !important;
+}
 .portal-btn svg { transition: transform 0.6s var(--transition-smooth); }
 .portal-btn:hover svg { transform: rotate(180deg); }
 
@@ -1561,6 +1603,10 @@ a {
 .door-open .door-l { transform: rotateY(105deg); }
 .door-open .door-r { transform: rotateY(-105deg); }
 .door-open .door-label { opacity: 0; }
+/* Door closing — doors slide back from open position; CSS transition handles the reverse */
+.has-doors:not(.door-open) .door-l { transform: rotateY(0deg); }
+.has-doors:not(.door-open) .door-r { transform: rotateY(0deg); }
+.has-doors:not(.door-open) .door-label { opacity: 1; }
 
 /* --- FX dock: effect toggles (bottom-right) --- */
 .fx-dock {
@@ -1579,30 +1625,36 @@ a {
   gap: 0.45rem;
   padding: 0.42rem 0.8rem;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle);
-  background: rgba(18, 18, 22, 0.88);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: var(--accent-silver);
+  border: 1px solid rgba(255, 200, 80, 0.55);
+  background: rgba(30, 24, 10, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #f5c842;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   letter-spacing: 0.03em;
   cursor: pointer;
   transition: all var(--transition-fast);
   white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255,200,80,0.18), 0 2px 12px rgba(245,200,66,0.15);
 }
-.fx-btn:hover { border-color: var(--border-hover); color: var(--accent-white); }
+.fx-btn:hover {
+  border-color: rgba(255, 210, 100, 0.9);
+  color: #ffe88a;
+  background: rgba(50, 38, 8, 0.96);
+  box-shadow: 0 0 0 1px rgba(255,210,100,0.35), 0 4px 20px rgba(245,200,66,0.28);
+}
 .fx-btn:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 3px; }
 .fx-btn[hidden] { display: none; }
 .fx-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: var(--indicator-green);
-  box-shadow: 0 0 8px var(--indicator-green);
+  background: #f5c842;
+  box-shadow: 0 0 8px rgba(245, 200, 66, 0.8);
   transition: all var(--transition-fast);
 }
-.fx-btn[aria-pressed="false"] { opacity: 0.7; }
-.fx-btn[aria-pressed="false"] .fx-dot { background: var(--text-faint); box-shadow: none; }
+.fx-btn[aria-pressed="false"] { opacity: 0.55; filter: saturate(0.4); }
+.fx-btn[aria-pressed="false"] .fx-dot { background: #6b5a20; box-shadow: none; }
 .fx-state { color: var(--accent-white); font-weight: 600; }
 .fx-btn[aria-pressed="false"] .fx-state { color: var(--text-muted); }
 
@@ -2048,14 +2100,14 @@ a {
 }
 .fx-item-caption {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.62rem;
   color: var(--text-muted);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
-  background: rgba(14, 14, 18, 0.85);
-  padding: 0.15rem 0.45rem;
+  background: rgba(14, 14, 18, 0.88);
+  padding: 0.12rem 0.38rem;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -2255,6 +2307,96 @@ a {
 .echo-reply { font-size:13.12px; line-height:1.6; padding:8.8px 10.4px; margin-bottom:11.2px; }
 .echo-ask input,.echo-ask button { font-size:11.52px; }
 
+
+/* ── GitHub Contribution Heatmap ─────────────────────────────────────── */
+.gh-heatmap-wrap {
+  margin-top: 2.5rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.gh-heatmap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.gh-heatmap-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gh-heatmap-title svg { opacity: 0.7; }
+.gh-heatmap-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color var(--transition-fast);
+}
+.gh-heatmap-link:hover { color: var(--text-secondary); }
+.gh-heatmap-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  line-height: 0;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* GitHub heatmap image */
+#gh-heatmap-img {
+  border-radius: var(--radius-sm);
+  opacity: 0.92;
+  transition: opacity 0.3s ease;
+}
+#gh-heatmap-img:hover { opacity: 1; }
+.gh-heatmap-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  gap: 0.5rem;
+}
+.gh-heatmap-loading::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  animation: heatmapPulse 1.2s ease-in-out infinite;
+}
+@keyframes heatmapPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+.gh-heatmap-note {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+@media (max-width: 640px) {
+  .gh-heatmap-wrap { padding: 1.2rem 1rem; }
+}
 </style>
 </head>
 <body>
@@ -2401,7 +2543,7 @@ a {
         </div>
 
         <h1 class="hero-title">
-          Shashank Injeti. <br>
+          <span class="hero-name-3d">Shashank Injeti.</span> <br>
           <span class="dimmed">Building scalable systems & intelligent software.</span>
         </h1>
 
@@ -2446,6 +2588,34 @@ a {
             </svg>
             <span>GitHub</span>
           </a>
+
+          <!-- ── GitHub Contribution Heatmap ─────────────────────────── -->
+          <div class="gh-heatmap-wrap">
+            <div class="gh-heatmap-header">
+              <span class="gh-heatmap-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.867 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.031 1.531 1.031.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.682-.103-.253-.446-1.27.098-2.646 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.337 1.909-1.295 2.748-1.026 2.748-1.026.545 1.376.202 2.393.1 2.646.64.698 1.028 1.59 1.028 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.338-.012 2.416-.012 2.744 0 .267.18.578.688.48C19.135 20.162 22 16.416 22 12c0-5.523-4.477-10-10-10z"/>
+                </svg>
+                GitHub Contribution Graph
+              </span>
+              <a class="gh-heatmap-link" href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer">
+                @shashank-injeti
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
+              </a>
+            </div>
+            <div class="gh-heatmap-img-wrap">
+              <div class="gh-heatmap-loading" id="gh-heatmap-loading">Loading contribution graph…</div>
+              <img
+                id="gh-heatmap-img"
+                src="https://ghchart.rshah.org/f5c842/shashank-injeti"
+                alt="Shashank Injeti GitHub contributions"
+                style="display:none; width:100%; border-radius:4px; background:#0d0d0f;"
+                onload="this.style.display='block'; document.getElementById('gh-heatmap-loading').style.display='none';"
+                onerror="var l=document.getElementById('gh-heatmap-loading'); l.style.position='static'; l.style.padding='1rem 0'; l.textContent='Activity graph unavailable — view profile on GitHub ↗';"
+              >
+            </div>
+            <p class="gh-heatmap-note">↑ Live contribution graph — updates daily via GitHub's public activity data.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -3369,7 +3539,7 @@ async def route_interdepartmental_request(
   <span class="highlight">curl resume</span>  Download or view latest resume`,
 
     'whoami': () => `Shashank Injeti
-First-Year B.Tech CSE (AI & Machine Learning)
+B.Tech CSE (AI & Machine Learning)
 Newton School of Technology, Pune (2026 – 2030)
 Focus: Software Engineering, Data Structures & Algorithms, Systems Interoperability.`,
 
@@ -3629,6 +3799,8 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       requestAnimationFrame(updateSideGraphicsScroll);
     }
   }, { passive: true });
+  // Run once on load so portal caption shows the correct destination immediately
+  updateSideGraphicsScroll();
   updateSideGraphicsScroll();
 
   // =========================================================================
@@ -4681,6 +4853,8 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   place(destination('home'));echo.dataset.portalCount='0';schedule(4000);
 })();
 </script>
+
+
 
 </body>
 </html>
