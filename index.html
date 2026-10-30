@@ -2065,6 +2065,29 @@ a {
   color: var(--accent-white);
   border-color: var(--border-hover);
 }
+
+/* Mood accents retain the existing layout. */
+.echo[data-mood="blush"] :is(.eyes-happy, .mouth-happy),
+.echo[data-mood="angry"] :is(.eyes-angry, .mouth-angry) { display: inline; }
+.echo-blush { display: none; fill: #ff566b; stroke: none; }
+.echo:is([data-mood="love"], [data-mood="blush"]) .echo-blush {
+  display: inline; animation: echo-blushing 1.6s ease-in-out infinite;
+}
+@keyframes echo-blushing { 0%,100% { opacity: .35; } 50% { opacity: .95; } }
+.echo[data-mood="sad"] .echo-btn { color: #70baff; }
+.echo[data-mood="sad"] .eyes-sad [fill="#ffffff"],
+.echo[data-mood="sad"] .echo-antenna { fill: #70baff; }
+.echo[data-mood="sad"] .eyes-sad [stroke="#ffffff"],
+.echo[data-mood="sad"] .mouth-sad { stroke: #70baff; }
+.echo[data-mood="angry"] .echo-btn { color: #ff6262; }
+.echo[data-mood="angry"] .echo-antenna { fill: #ff6262; }
+.echo[data-mood="angry"] .echo-btn svg { animation: echo-angry .32s ease-in-out 5; }
+@keyframes echo-angry { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .echo:is([data-mood="love"], [data-mood="blush"]) .echo-blush,
+  .echo[data-mood="angry"] .echo-btn svg { animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -2945,6 +2968,10 @@ a {
           <g class="eyes-happy" stroke="#ffffff" stroke-width="2.4">
             <path d="M27 39 q3.5 -8 7 0"></path><path d="M46 39 q3.5 -8 7 0"></path>
           </g>
+          <g class="eyes-angry" stroke="#ff6262" stroke-width="2.4">
+            <path d="M26 30 L35 34 M45 34 L54 30"></path>
+            <path d="M29 36 v3 M51 36 v3"></path>
+          </g>
           <g class="eyes-sad">
             <rect x="28" y="34" width="6" height="6" rx="3" fill="#ffffff" stroke="none"></rect>
             <rect x="46" y="34" width="6" height="6" rx="3" fill="#ffffff" stroke="none"></rect>
@@ -2972,9 +2999,14 @@ a {
           </g>
         </g>
 
+        <g class="echo-blush">
+          <ellipse cx="25" cy="44" rx="4.5" ry="2.7"></ellipse>
+          <ellipse cx="55" cy="44" rx="4.5" ry="2.7"></ellipse>
+        </g>
         <!-- mouths -->
         <rect class="mouth-neutral" x="35" y="44" width="10" height="2" rx="1" fill="#ffffff" stroke="none"></rect>
         <path class="mouth-happy" d="M32 43 Q40 51 48 43" stroke="#ffffff" stroke-width="2.2"></path>
+        <path class="mouth-angry" d="M33 48 Q40 42 47 48" stroke="#ff6262" stroke-width="2.4"></path>
         <path class="mouth-sad" d="M33 48.5 Q40 42 47 48.5" stroke="#ffffff" stroke-width="2.2"></path>
         <ellipse class="mouth-surprised" cx="40" cy="46" rx="3" ry="3.6" stroke="#ffffff" stroke-width="2"></ellipse>
         <path class="mouth-wink" d="M33 44 Q41 50 48 42" stroke="#ffffff" stroke-width="2.2"></path>
@@ -3635,7 +3667,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   let moodTimer = null, bubbleTimer = null, talkTimer = null, sleepTimer = null, goodbyeTimer = null;
   const seenSections = new Set();
 
-  /* ---- moods: neutral | happy | sad | surprised | wink | sleepy | thinking | love ---- */
+  /* ---- moods: neutral | happy | sad | surprised | wink | sleepy | thinking | love | blush | angry ---- */
   function setMood(m, ms) {
     if (!echoEl) return;
     clearTimeout(moodTimer);
@@ -3877,7 +3909,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       return say('Try: "tour", "show skills", "go to contact", "portal", "joke", "tip", or "turn off trail". I also respond to compliments \uD83D\uDE0C', { mood: 'happy' });
     }
     if (hasW('love', 'awesome', 'cool', 'great', 'nice', 'good') && hasW('you', 'echo', 'bot', 'robot')) {
-      return say('Stop it, you\u2019re making my circuits blush \uD83D\uDE33', { mood: 'love' });
+      return say('Stop it, you\u2019re making my circuits blush \uD83D\uDE33', { mood: 'blush' });
     }
     for (const key of Object.keys(SECTIONS)) {
       if (SECTIONS[key].words.some((w) => (w.indexOf(' ') !== -1 ? q.indexOf(w) !== -1 : match(w)))) return navigate(key);
@@ -4009,7 +4041,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       const now = Date.now();
       pokes = pokes.filter((t) => now - t < 2200);
       pokes.push(now);
-      if (pokes.length >= 8) { closePanel(); animateOnce('dizzy'); say('That\u2019s it. I\u2019m calling HR. \uD83D\uDCDE', { mood: 'sad', moodMs: 3000 }); pokes = []; return; }
+      if (pokes.length >= 8) { closePanel(); animateOnce('dizzy'); say('That\u2019s it. I\u2019m calling HR. \uD83D\uDCDE', { mood: 'angry', moodMs: 3000 }); pokes = []; return; }
       if (pokes.length >= 4) { closePanel(); animateOnce('dizzy'); say(pick(DIZZY), { mood: 'surprised', moodMs: 2600 }); return; }
       if (panelOpen) closePanel(); else { if (tourIdx >= 0) return; openPanel(); }
     });
@@ -4177,13 +4209,12 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       sec.appendChild(wrap);
 
       const obs = new IntersectionObserver((entries) => {
-        if (!entries[0].isIntersecting) return;
-        obs.disconnect();
-        setTimeout(() => {
-          sec.classList.add('door-open');
-          setTimeout(() => wrap.remove(), 1700);
-        }, 250);
-      }, { rootMargin: '0px 0px -25% 0px', threshold: 0 });
+        // Keep observing: CSS reverses smoothly from its current position,
+        // including when navigation changes during an unfinished transition.
+        for (const entry of entries) {
+          sec.classList.toggle('door-open', entry.isIntersecting);
+        }
+      }, { rootMargin: '-15% 0px -25% 0px', threshold: 0 });
       obs.observe(sec);
     });
   }
