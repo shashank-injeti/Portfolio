@@ -1572,7 +1572,7 @@ a {
   align-items: center;
   gap: 0.5rem;
 }
-.fx-btn, .portal-fab {
+.fx-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -1591,8 +1591,8 @@ a {
   transition: all var(--transition-fast);
   white-space: nowrap;
 }
-.fx-btn:hover, .portal-fab:hover { border-color: var(--border-hover); color: var(--accent-white); }
-.fx-btn:focus-visible, .portal-fab:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 3px; }
+.fx-btn:hover { border-color: var(--border-hover); color: var(--accent-white); }
+.fx-btn:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 3px; }
 .fx-btn[hidden] { display: none; }
 .fx-dot {
   width: 6px; height: 6px;
@@ -1605,7 +1605,7 @@ a {
 .fx-btn[aria-pressed="false"] .fx-dot { background: var(--text-faint); box-shadow: none; }
 .fx-state { color: var(--accent-white); font-weight: 600; }
 .fx-btn[aria-pressed="false"] .fx-state { color: var(--text-muted); }
-.portal-fab { display: none; }
+
 
 /* --- ECHO: Enhanced Cognitive Helper Operator --- */
 .echo {
@@ -1806,15 +1806,8 @@ a {
 
 /* --- responsive --- */
 @media (min-width: 1241px) { .nav-actions .btn-pill { white-space: nowrap; flex-shrink: 0; } }
-@media (max-width: 1240px) {
-  .portal-btn .portal-btn-label { display: none; }
-  .portal-btn { padding: 0.45rem 0.6rem; }
-}
 @media (max-width: 768px) {
-  /* keep the header as it was on phones; use the floating dock instead */
-  .portal-btn { display: none; }
-  .portal-fab { display: inline-flex; }
-  .fx-btn, .portal-fab { width: 42px; height: 42px; padding: 0; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+  .fx-btn { width: 42px; height: 42px; padding: 0; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
   .fx-label, .fx-state { display: none; }
   .fx-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; }
 }
@@ -1830,13 +1823,351 @@ a {
   .door, .portal-layer { transition: none; }
 }
 
-  </style>
+  
+/* ==========================================================================
+   ENHANCED BACKGROUND: TECH GRID, NEBULAE, BLUEPRINT & STARDUST
+   ========================================================================== */
+.bg-cyber-grid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 0),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 36px 36px, 144px 144px, 144px 144px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 40%, transparent 100%);
+}
+
+.bg-ambient-nebulae {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nebula-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: nebulaFloat 24s ease-in-out infinite alternate;
+}
+
+.nebula-1 {
+  top: -10%;
+  right: -5%;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, rgba(139, 92, 246, 0.03) 60%, transparent 80%);
+}
+
+.nebula-2 {
+  top: 45%;
+  left: -12%;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.035) 0%, rgba(56, 189, 248, 0.02) 60%, transparent 80%);
+  animation-delay: -8s;
+  animation-duration: 28s;
+}
+
+.nebula-3 {
+  bottom: -15%;
+  right: 15%;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.04) 0%, rgba(255, 255, 255, 0.02) 50%, transparent 80%);
+  animation-delay: -14s;
+  animation-duration: 32s;
+}
+
+@keyframes nebulaFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+  100% { transform: translate3d(-30px, 40px, 0) scale(0.95); }
+}
+
+#bg-stars-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+.bg-blueprint-lines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(90deg, transparent 49.9%, rgba(255, 255, 255, 0.018) 50%, transparent 50.1%);
+  background-size: 100% 100%;
+}
+
+/* ==========================================================================
+   FLOATING SIDE GRAPHICS WITH SCROLL ANIMATIONS (PARALLAX VERTICAL)
+   ========================================================================== */
+.side-gutter {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 76px;
+  z-index: 40;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6rem 0;
+}
+
+.side-gutter-left {
+  left: clamp(0.75rem, 2vw, 2.5rem);
+}
+
+.side-gutter-right {
+  right: clamp(0.75rem, 2vw, 2.5rem);
+}
+
+.side-graphic-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.side-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+}
+
+/* Side Ladder */
+.side-ladder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.ladder-step {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.32);
+}
+.ladder-bar {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.25), transparent);
+}
+
+/* Side Gauge */
+.gauge-track {
+  width: 2px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  border-radius: 2px;
+}
+.gauge-thumb {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-white);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  transition: transform 0.06s linear;
+}
+
+/* Side HUD Box */
+.side-hud-box {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 14, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.hud-line {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.hud-line.active {
+  color: var(--accent-silver);
+}
+.hud-line.active #side-scroll-percent {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+@media (max-width: 1380px) {
+  .side-gutter { display: none; }
+}
+
+/* ==========================================================================
+   PORTAL BUTTON SPECIFICATION & FX DOCK CAPTIONS
+   ========================================================================== */
+
+
+.portal-btn-wrap:hover 
+
+
+@media (max-width: 768px) {
+  
+}
+
+.fx-item-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.fx-item-caption {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(14, 14, 18, 0.85);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: all var(--transition-fast);
+}
+.fx-item-wrap:hover .fx-item-caption {
+  color: var(--accent-white);
+  border-color: var(--border-hover);
+}
+</style>
 </head>
 <body>
 
   <!-- Ambient Mouse Spotlight & Grain Texture -->
   <div class="ambient-spotlight" aria-hidden="true"></div>
   <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Enhanced Background Elements: Grid Mesh, Deep Ambient Nebulae & Stardust -->
+  <div class="bg-cyber-grid" aria-hidden="true"></div>
+  <div class="bg-ambient-nebulae" aria-hidden="true">
+    <div class="nebula-orb nebula-1"></div>
+    <div class="nebula-orb nebula-2"></div>
+    <div class="nebula-orb nebula-3"></div>
+  </div>
+  <div class="bg-blueprint-lines" aria-hidden="true"></div>
+  <canvas id="bg-stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- Left Side Floating Graphics with Vertical Scroll Animations -->
+  <aside class="side-gutter side-gutter-left" aria-hidden="true">
+    <div class="side-graphic-item side-graphic-orbit" id="sg-left-1">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor">
+        <circle cx="22" cy="22" r="20" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>
+        <circle cx="22" cy="22" r="14" stroke-width="1" opacity="0.25"/>
+        <line x1="22" y1="0" x2="22" y2="44" stroke-width="1" opacity="0.2"/>
+        <line x1="0" y1="22" x2="44" y2="22" stroke-width="1" opacity="0.2"/>
+        <circle cx="22" cy="8" r="2.5" fill="var(--accent-silver)" opacity="0.75"/>
+        <circle cx="22" cy="22" r="1.5" fill="var(--accent-white)"/>
+      </svg>
+      <span class="side-tag">SYS.CORE // 01</span>
+    </div>
+
+    <div class="side-graphic-item side-graphic-telemetry" id="sg-left-2">
+      <div class="side-ladder">
+        <span class="ladder-step">01</span>
+        <span class="ladder-bar"></span>
+        <span class="ladder-step">10</span>
+        <span class="ladder-bar"></span>
+        <span class="ladder-step">11</span>
+      </div>
+      <span class="side-tag">DSA.BUS</span>
+    </div>
+
+    <div class="side-graphic-item side-graphic-diamond" id="sg-left-3">
+      <svg width="36" height="48" viewBox="0 0 36 48" fill="none" stroke="currentColor">
+        <polygon points="18,2 34,24 18,46 2,24" stroke-width="1" opacity="0.45"/>
+        <line x1="2" y1="24" x2="34" y2="24" stroke-width="1" opacity="0.25"/>
+        <line x1="18" y1="2" x2="18" y2="46" stroke-width="1" stroke-dasharray="2 2" opacity="0.3"/>
+        <circle cx="18" cy="24" r="2" fill="var(--accent-white)"/>
+      </svg>
+      <span class="side-tag">GEO.POLY</span>
+    </div>
+
+    <div class="side-graphic-item side-graphic-gauge" id="sg-left-4">
+      <div class="gauge-track">
+        <div class="gauge-thumb" id="side-gauge-thumb"></div>
+      </div>
+      <span class="side-tag">ALT.SCROLL</span>
+    </div>
+  </aside>
+
+  <!-- Right Side Floating Graphics with Vertical Scroll Animations -->
+  <aside class="side-gutter side-gutter-right" aria-hidden="true">
+    <div class="side-graphic-item side-graphic-cube" id="sg-right-1">
+      <svg width="42" height="46" viewBox="0 0 42 46" fill="none" stroke="currentColor">
+        <polygon points="21,2 39,12 21,22 3,12" stroke-width="1" opacity="0.45"/>
+        <polygon points="3,12 21,22 21,42 3,32" stroke-width="1" opacity="0.35"/>
+        <polygon points="39,12 21,22 21,42 39,32" stroke-width="1" opacity="0.25"/>
+        <circle cx="21" cy="22" r="1.5" fill="var(--accent-white)"/>
+      </svg>
+      <span class="side-tag">ISO.CUBE</span>
+    </div>
+
+    <div class="side-graphic-item side-graphic-nodes" id="sg-right-2">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor">
+        <line x1="10" y1="12" x2="34" y2="12" stroke-width="1" opacity="0.25"/>
+        <line x1="10" y1="12" x2="22" y2="34" stroke-width="1" opacity="0.25"/>
+        <line x1="34" y1="12" x2="22" y2="34" stroke-width="1" opacity="0.25"/>
+        <circle cx="10" cy="12" r="3" fill="#141418" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="34" cy="12" r="3" fill="#141418" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="22" cy="34" r="3" fill="#141418" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="22" cy="12" r="1.5" fill="var(--indicator-green)"/>
+      </svg>
+      <span class="side-tag">GRAPH.DSA</span>
+    </div>
+
+    <div class="side-graphic-item side-graphic-hud" id="sg-right-3">
+      <div class="side-hud-box">
+        <span class="hud-line">NST // PUNE</span>
+        <span class="hud-line">18.52° N</span>
+        <span class="hud-line active">SCROLL: <span id="side-scroll-percent">00%</span></span>
+      </div>
+    </div>
+
+    <div class="side-graphic-item side-graphic-arc" id="sg-right-4">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor">
+        <circle cx="20" cy="20" r="18" stroke-width="1" stroke-dasharray="4 4" opacity="0.25"/>
+        <path d="M20 6 A14 14 0 0 1 34 20" stroke-width="1.5" stroke="var(--accent-silver)" opacity="0.6"/>
+        <circle cx="20" cy="20" r="2" fill="var(--accent-white)"/>
+      </svg>
+      <span class="side-tag">RAD.2026</span>
+    </div>
+  </aside>
 
   <!-- =========================================================================
        NAVIGATION BAR
@@ -1867,21 +2198,6 @@ a {
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-pill portal-btn" id="portal-btn" title="Open a portal (teleport to the Terminal)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <circle cx="12" cy="12" r="5"></circle>
-            <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
-          </svg>
-          <span class="portal-btn-label">Portal</span>
-        </button>
-        <button type="button" class="btn-pill email-copy-btn" title="Copy email address">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Copy Email</span>
-        </button>
         <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -2536,27 +2852,44 @@ a {
     <span class="portal-label" id="portal-label">Entering portal…</span>
   </div>
 
-  <div class="fx-dock" role="group" aria-label="Visual effects">
-    <button type="button" class="portal-fab" id="portal-fab" aria-label="Open a portal (teleport to the Terminal)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
-      </svg>
-    </button>
-    <button type="button" class="fx-btn" id="fx-trail" aria-pressed="true" aria-label="Glowing cursor trail" title="Turn off glowing trail">
-      <span class="fx-dot"></span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 17v4M17 19h4" stroke-linecap="round"></path>
-      </svg>
-      <span class="fx-label">Glow trail</span><span class="fx-state">ON</span>
-    </button>
-    <button type="button" class="fx-btn" id="fx-echo" aria-pressed="true" aria-label="ECHO the mascot" title="Disable ECHO">
-      <span class="fx-dot"></span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <rect x="4" y="8" width="16" height="11" rx="3.5"></rect><path d="M12 8V4"></path>
-        <circle cx="9" cy="13.5" r="1" fill="currentColor"></circle><circle cx="15" cy="13.5" r="1" fill="currentColor"></circle>
-      </svg>
-      <span class="fx-label">ECHO</span><span class="fx-state">ON</span>
-    </button>
+  <div class="fx-dock" role="group" aria-label="Visual effects and controls">
+    <!-- Portal Button (Bottom Right Corner Only) -->
+    <div class="fx-item-wrap">
+      <button type="button" class="fx-btn portal-btn" id="portal-btn" aria-label="Open a portal (teleport to the Terminal)" title="Teleport to Terminal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="5"></circle>
+          <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+        </svg>
+        <span class="fx-label">Portal</span>
+      </button>
+      <span class="fx-item-caption" id="portal-caption">Takes you to Terminal ↓</span>
+    </div>
+
+    <!-- Cursor Trail Toggle -->
+    <div class="fx-item-wrap">
+      <button type="button" class="fx-btn" id="fx-trail" aria-pressed="true" aria-label="Glowing cursor trail" title="Turn off glowing trail">
+        <span class="fx-dot"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 17v4M17 19h4" stroke-linecap="round"></path>
+        </svg>
+        <span class="fx-label">Glow trail</span><span class="fx-state">ON</span>
+      </button>
+      <span class="fx-item-caption">Cursor Trail Toggle</span>
+    </div>
+
+    <!-- ECHO Mascot Toggle -->
+    <div class="fx-item-wrap">
+      <button type="button" class="fx-btn" id="fx-echo" aria-pressed="true" aria-label="ECHO the mascot" title="Disable ECHO">
+        <span class="fx-dot"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="4" y="8" width="16" height="11" rx="3.5"></rect><path d="M12 8V4"></path>
+          <circle cx="9" cy="13.5" r="1" fill="currentColor"></circle><circle cx="15" cy="13.5" r="1" fill="currentColor"></circle>
+        </svg>
+        <span class="fx-label">ECHO</span><span class="fx-state">ON</span>
+      </button>
+      <span class="fx-item-caption">ECHO Mascot Toggle</span>
+    </div>
   </div>
 
   <div class="echo" id="echo" data-mood="neutral">
@@ -3080,6 +3413,104 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     });
   }
 
+
+  // =========================================================================
+  // SIDE GRAPHICS VERTICAL SCROLL ANIMATIONS & DYNAMIC TELEMETRY
+  // =========================================================================
+  const sgLeft1 = document.getElementById('sg-left-1');
+  const sgLeft2 = document.getElementById('sg-left-2');
+  const sgLeft3 = document.getElementById('sg-left-3');
+  const sgLeft4 = document.getElementById('sg-left-4');
+  const sgRight1 = document.getElementById('sg-right-1');
+  const sgRight2 = document.getElementById('sg-right-2');
+  const sgRight3 = document.getElementById('sg-right-3');
+  const sgRight4 = document.getElementById('sg-right-4');
+  const gaugeThumb = document.getElementById('side-gauge-thumb');
+  const scrollPercentText = document.getElementById('side-scroll-percent');
+  const portalCaption = document.getElementById('portal-caption');
+
+  let scrollTicking = false;
+  function updateSideGraphicsScroll() {
+    scrollTicking = false;
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+
+    // Parallax vertical translations
+    if (sgLeft1) sgLeft1.style.transform = `translate3d(0, ${scrollY * 0.16}px, 0) rotate(${scrollY * 0.04}deg)`;
+    if (sgLeft2) sgLeft2.style.transform = `translate3d(0, ${scrollY * -0.18}px, 0)`;
+    if (sgLeft3) sgLeft3.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0) rotate(${scrollY * -0.05}deg)`;
+    if (sgLeft4) sgLeft4.style.transform = `translate3d(0, ${scrollY * -0.12}px, 0)`;
+
+    if (sgRight1) sgRight1.style.transform = `translate3d(0, ${scrollY * -0.2}px, 0) rotate(${scrollY * 0.05}deg)`;
+    if (sgRight2) sgRight2.style.transform = `translate3d(0, ${scrollY * 0.18}px, 0)`;
+    if (sgRight3) sgRight3.style.transform = `translate3d(0, ${scrollY * -0.14}px, 0)`;
+    if (sgRight4) sgRight4.style.transform = `translate3d(0, ${scrollY * 0.24}px, 0) rotate(${scrollY * -0.03}deg)`;
+
+    // Update gauge runner & scroll percent indicator
+    if (gaugeThumb) gaugeThumb.style.transform = `translateY(${progress * 72}px) rotate(45deg)`;
+    if (scrollPercentText) scrollPercentText.textContent = `${Math.round(progress * 100).toString().padStart(2, '0')}%`;
+
+    // Dynamic destination text for portal button
+    if (portalCaption) {
+      const term = document.getElementById('terminal');
+      if (term) {
+        const rect = term.getBoundingClientRect();
+        const inTerminal = rect.top < window.innerHeight * 0.4 && rect.bottom > window.innerHeight * 0.4;
+        portalCaption.textContent = inTerminal ? 'Takes you to Top ↑' : 'Takes you to Terminal ↓';
+      }
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateSideGraphicsScroll);
+    }
+  }, { passive: true });
+  updateSideGraphicsScroll();
+
+  // =========================================================================
+  // BACKGROUND DRIFTING STAR DUST CANVAS
+  // =========================================================================
+  const starCanvas = document.getElementById('bg-stars-canvas');
+  if (starCanvas) {
+    const ctx = starCanvas.getContext('2d');
+    let width = starCanvas.width = window.innerWidth;
+    let height = starCanvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = starCanvas.width = window.innerWidth;
+      height = starCanvas.height = window.innerHeight;
+    }, { passive: true });
+
+    const stars = Array.from({ length: 42 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 1.5 + 0.5,
+      speedY: Math.random() * 0.3 + 0.1,
+      alpha: Math.random() * 0.5 + 0.2,
+      flicker: Math.random() * 0.02 + 0.005
+    }));
+
+    function renderStarField() {
+      ctx.clearRect(0, 0, width, height);
+      for (const s of stars) {
+        s.y -= s.speedY;
+        s.alpha += Math.sin(Date.now() * s.flicker) * 0.008;
+        if (s.y < 0) {
+          s.y = height;
+          s.x = Math.random() * width;
+        }
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(s.alpha, 0.7))})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(renderStarField);
+    }
+    renderStarField();
+  }
 });
 
 
@@ -3323,7 +3754,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
 
   /* ---- guided tour ---- */
   const TOUR = [
-    ['#hero',       'Welcome aboard! I\u2019m ECHO, your guide. Seatbelts on \uD83D\uDE80', 'happy'],
+    ['#hero',       'Welcome aboard! I\u2019m ECHO (Enhanced Cognitive Helper Operator), your interactive guide. Seatbelts on \uD83D\uDE80', 'happy'],
     ['#works',      'Works: click a project row to open its full case study.', 'happy'],
     ['#metrics',    'Competitive programming and metrics. Codeforces is warming up \uD83D\uDE09', 'wink'],
     ['#hackathons', 'Hackathons: SIH, Hacktoberfest, ICPC. Busy autumn!', 'surprised'],
@@ -3405,8 +3836,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   const tip  = () => { say(TIPS[tipIdx],   { mood: 'thinking', moodMs: 2600 }); tipIdx = (tipIdx + 1) % TIPS.length; };
 
   function portalOrigin() {
-    const a = $('portal-btn'), b = $('portal-fab');
-    return (a && a.getClientRects().length) ? a : b;
+    return $('portal-btn');
   }
 
   function respond(raw) {
@@ -3543,9 +3973,9 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       setTimeout(() => {
         if (!echoOn) return;
         animateOnce('wave');
-        say(seen ? pick(['Welcome back \uD83D\uDC4B Miss me already?', 'Oh, it\u2019s you again! \uD83D\uDE04', 'Back for more? Good taste \uD83D\uDE0E'])
-                 : 'Hey! I\u2019m ECHO, your Enhanced Cognitive Helper Operator \uD83E\uDD16 Click me and I\u2019ll show you around!',
-            { mood: 'happy', moodMs: 3800, ms: 5600 });
+        say(seen ? 'Welcome back! I\u2019m ECHO \u2014 Enhanced Cognitive Helper Operator \uD83E\uDD16. Click me anytime to explore!'
+                 : 'Hello! I\u2019m ECHO: Enhanced Cognitive Helper Operator \uD83E\uDD16 \u2014 your interactive portfolio guide and companion. Click me and I\u2019ll show you around!',
+            { mood: 'happy', moodMs: 4500, ms: 6500 });
       }, 1100);
     }
 
@@ -3718,16 +4148,15 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       }
     }, 1850);
   }
-  ['portal-btn', 'portal-fab'].forEach((id) => {
-    const btn = $(id);
-    if (!btn) return;
-    btn.addEventListener('click', () => {
+  const portalBtn = $('portal-btn');
+  if (portalBtn) {
+    portalBtn.addEventListener('click', () => {
       const rect = $('terminal').getBoundingClientRect();
       const inTerminal = rect.top < innerHeight * 0.4 && rect.bottom > innerHeight * 0.4;
-      if (inTerminal) portalTo('#hero', btn, 'the start');
-      else portalTo('#terminal', btn, 'the terminal');
+      if (inTerminal) portalTo('#hero', portalBtn, 'the start');
+      else portalTo('#terminal', portalBtn, 'the terminal');
     });
-  });
+  }
   // the hero "Launch Terminal" button uses the portal too
   document.querySelectorAll('a[href="#terminal"].btn-secondary').forEach((a) => {
     a.addEventListener('click', (e) => { e.preventDefault(); portalTo('#terminal', a, 'the terminal'); });
