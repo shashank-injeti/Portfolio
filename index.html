@@ -1707,14 +1707,14 @@ a {
   bottom: calc(100% + 12px);
   width: max-content;
   max-width: 240px;
-  padding: 0.6rem 0.85rem;
+  padding: 9.6px 13.6px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hover);
   border-radius: var(--radius-md);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 11.52px;
   line-height: 1.5;
   text-align: left;
   opacity: 0;
@@ -1734,7 +1734,7 @@ a {
 }
 .echo-bubble.show { opacity: 1; transform: none; }
 .echo-bubble.has-actions { pointer-events: auto; }
-.echo-bubble-actions { display: flex; gap: 0.4rem; margin-top: 0.55rem; }
+.echo-bubble-actions { display: flex; gap: 6.4px; margin-top: 8.8px; }
 .echo-bubble-actions:empty { display: none; }
 
 /* assistant panel */
@@ -1743,44 +1743,44 @@ a {
   left: 0;
   bottom: calc(100% + 12px);
   width: min(292px, calc(100vw - 24px));
-  padding: 0.9rem;
+  padding: 14.4px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hover);
   border-radius: var(--radius-lg);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 11.52px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
 }
 .echo-panel.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.echo-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+.echo-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10.4px; }
 .echo-name { font-weight: 600; letter-spacing: 0.16em; color: var(--accent-white); }
-.echo-sub { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.03em; }
-.echo-x { background: none; border: 0; color: var(--text-muted); font-size: 1.045rem; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.echo-sub { display: block; margin-top: 2px; color: var(--text-muted); font-size: 11.52px; letter-spacing: 0.03em; }
+.echo-x { background: none; border: 0; color: var(--text-muted); font-size: 15.2px; line-height: 1; cursor: pointer; padding: 2px 4px; }
 .echo-x:hover { color: var(--accent-white); }
 .echo-reply {
   min-height: 2.9em;
-  margin: 0 0 0.7rem;
-  padding: 0.55rem 0.65rem;
+  margin: 0 0 11.2px;
+  padding: 8.8px 10.4px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   color: var(--accent-silver);
   line-height: 1.5;
 }
-.echo-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem; }
+.echo-chips { display: flex; flex-wrap: wrap; gap: 5.6px; margin-bottom: 8.8px; }
 .echo-chip {
-  padding: 0.28rem 0.6rem;
+  padding: 4.48px 9.6px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.03);
   color: var(--accent-silver);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 11.52px;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -1788,10 +1788,10 @@ a {
 .echo-chip.primary { background: var(--accent-white); border-color: var(--accent-white); color: #09090b; font-weight: 600; }
 .echo-chip.primary:hover { background: var(--accent-silver); }
 .echo-chip:focus-visible, .echo-x:focus-visible { outline: 1px dashed var(--accent-silver); outline-offset: 2px; }
-.echo-ask { display: flex; gap: 0.4rem; margin-top: 0.15rem; }
+.echo-ask { display: flex; gap: 6.4px; margin-top: 2.4px; }
 .echo-ask input {
   flex: 1; min-width: 0;
-  padding: 0.45rem 0.6rem;
+  padding: 7.2px 9.6px;
   background: #0c0c0f;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -1801,7 +1801,7 @@ a {
 }
 .echo-ask input:focus { border-color: var(--border-hover); }
 .echo-ask input::placeholder { color: var(--text-faint); }
-.echo-ask button { padding: 0 0.7rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.05); color: var(--accent-white); font: inherit; cursor: pointer; }
+.echo-ask button { padding: 0 11.2px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.05); color: var(--accent-white); font: inherit; cursor: pointer; }
 .echo-ask button:hover { border-color: var(--border-hover); }
 
 /* --- responsive --- */
@@ -2240,6 +2240,20 @@ a {
 .retro-menubar,.retro-taskbar { font-size:11px; }
 .retro-sticky { display:none; }
 @media(max-width:600px) { .retro-app { font-size:12px; } .retro-menubar,.retro-taskbar { font-size:10px; } }
+
+
+
+
+/* ECHO's pre-global-font-change proportions, independent of the page root size. */
+.echo-bubble {
+  position:absolute; width:max-content; max-width:min(260px,calc(100vw - 24px));
+  padding:9.6px 13.6px; font-size:13.12px; line-height:1.6;
+}
+.echo-panel { font-size:11.52px; padding:14.4px; width:min(292px,calc(100vw - 24px)); }
+.echo-sub { font-size:9.92px; }
+.echo-chip { font-size:10.88px; }
+.echo-reply { font-size:13.12px; line-height:1.6; padding:8.8px 10.4px; margin-bottom:11.2px; }
+.echo-ask input,.echo-ask button { font-size:11.52px; }
 
 </style>
 </head>
