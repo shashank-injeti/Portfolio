@@ -2503,6 +2503,16 @@ a {
 /* Slightly raise the opening name without shifting other content. */
 #hero .hero-title { position:relative; top:-20px; }
 
+
+/* Native custom pointers stay crisp and track without a JavaScript follower. */
+@media(hover:hover) and (pointer:fine) {
+  html,body { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2236%22%20viewBox%3D%220%200%2032%2036%22%3E%3Cpath%20d%3D%22M4%203%2024%2018%2015%2020%2011%2029Z%22%20fill%3D%22%2310161d%22%20fill-opacity%3D%22.9%22%20stroke%3D%22%23e5eef0%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m8%209%2010%208-6%201%22%20fill%3D%22none%22%20stroke%3D%22%23e5eef0%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") 4 3,auto; }
+  body :is(a,button,[role="button"],.work-row,.hero-name-3d) { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2236%22%20viewBox%3D%220%200%2032%2036%22%3E%3Cpath%20d%3D%22M4%203%2024%2018%2015%2020%2011%2029Z%22%20fill%3D%22%2310161d%22%20fill-opacity%3D%22.9%22%20stroke%3D%22%23ffd6a0%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22m8%209%2010%208-6%201%22%20fill%3D%22none%22%20stroke%3D%22%23ffd6a0%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") 4 3,pointer; }
+  body :is(input,textarea,[contenteditable="true"]) { cursor:text; }
+  body :is(button:disabled,[aria-disabled="true"]) { cursor:not-allowed; }
+  body .retro-screen,body .retro-screen * { cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M2%202h3v3h3v3h3v3h3v3h3v3h3v3h-8l5%209h-5l-4-8-6%205Z%22%20fill%3D%22white%22%20stroke%3D%22%23101014%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E") 2 2, auto; }
+}
+
 </style>
 </head>
 <body>
@@ -3017,10 +3027,7 @@ a {
               <span class="skill-cat-title">Backend & AI/ML</span>
             </div>
             <div class="skill-chips">
-              <span class="skill-chip">FastAPI</span>
-              <span class="skill-chip">REST APIs</span>
-              <span class="skill-chip">Async Python</span>
-              <span class="skill-chip">ML Foundations</span>
+              <span class="skill-chip">WILL BE UPDATED SHORTLY</span>
             </div>
           </div>
 
@@ -3031,8 +3038,7 @@ a {
               <span class="skill-cat-title">Frontend</span>
             </div>
             <div class="skill-chips">
-              <span class="skill-chip">React</span>
-              <span class="skill-chip">Vanilla JavaScript</span>
+              <span class="skill-chip">WILL BE UPDATED SHORTLY</span>
             </div>
           </div>
 
@@ -4865,13 +4871,33 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   let x=12,y=Math.max(100,innerHeight-180),busy=false,token=0,held=false,perched=false;
   let endActive=false,completed=0,roamingStep=0,timer=0,scrollTimer=0,mode='home',nextIdleAt=performance.now()+4000;
   const gates=[0,1].map(()=>{const el=document.createElement('div');el.className='echo-gate';el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el;});
+  function scrollIndicatorRect() {
+    const indicator=document.querySelector('.side-hud-box');
+    if(!indicator||!indicator.getClientRects().length)return null;
+    return indicator.getBoundingClientRect();
+  }
+  function clearIndicator(d) {
+    const r=scrollIndicatorRect(),w=echo.offsetWidth,h=echo.offsetHeight,pad=28;
+    if(!r||d.x+w<r.left-pad||d.x>r.right+pad||d.y+h<r.top-pad||d.y>r.bottom+pad)return d;
+    const result={...d};
+    if(d.perch)result.x=clamp(r.left-w-pad,10,innerWidth-w-10);
+    else if(r.bottom+pad+h<=innerHeight-60)result.y=r.bottom+pad;
+    else if(r.top-pad-h>=85)result.y=r.top-pad-h;
+    else result.x=clamp(r.left-w-pad,10,innerWidth-w-10);
+    return result;
+  }
   function popups() {
     const width = Math.min(292, innerWidth - 24);
-    const offset = clamp(x + echo.offsetWidth / 2 - width / 2, 12, innerWidth - width - 12) - x;
-    echo.style.setProperty('--echo-popup-x', offset + 'px');
-    echo.style.setProperty('--echo-tail-x', clamp(echo.offsetWidth / 2 - offset, 12, width - 20) + 'px');
+    let offset = clamp(x + echo.offsetWidth / 2 - width / 2, 12, innerWidth - width - 12) - x;
     const needs = panel.classList.contains('open') ? Math.min(panel.scrollHeight, 430) : bubble.offsetHeight;
     const below = y < needs + 95 && innerHeight - y - echo.offsetHeight > needs + 12;
+    const hud=scrollIndicatorRect();
+    const top=below?y+echo.offsetHeight+8:y-needs-12;
+    if(hud&&x+offset+width>hud.left-12&&x+offset<hud.right+12&&top+needs>hud.top-12&&top<hud.bottom+12){
+      offset=clamp(hud.left-width-16,12,innerWidth-width-12)-x;
+    }
+    echo.style.setProperty('--echo-popup-x', offset + 'px');
+    echo.style.setProperty('--echo-tail-x', clamp(echo.offsetWidth / 2 - offset, 12, width - 20) + 'px');
     echo.classList.toggle('popup-below', below);
     echo.style.setProperty('--echo-popup-height', Math.max(100, below ? innerHeight - y - echo.offsetHeight - 20 : y - 85) + 'px');
   }
@@ -4889,7 +4915,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     const right=innerWidth>700&&roamingStep%2===1;
     return {x:right?innerWidth-w-12:12,y:clamp(innerHeight*(roamingStep%2?.42:.68),85,innerHeight-h-75),perch:false};
   }
-  function place(d){x=d.x;y=d.y;perched=d.perch;echo.style.left=x+'px';echo.style.top=y+'px';echo.classList.toggle('perched',perched);popups();}
+  function place(d){d=clearIndicator(d);x=d.x;y=d.y;perched=d.perch;echo.style.left=x+'px';echo.style.top=y+'px';echo.classList.toggle('perched',perched);popups();}
   function gate(el,d){el.style.left=(d.x+echo.offsetWidth/2-(innerWidth<=700?29:36))+'px';el.style.top=(d.y-4)+'px';}
   const phases=['portal-remote','portal-press','portal-entering','portal-concealed','portal-falling'];
   function clean(){phases.forEach(c=>echo.classList.remove(c));gates.forEach(g=>g.classList.remove('open'));busy=false;echo.dataset.portalPhase='idle';}
