@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shashank Injeti | Software Engineer & AI/ML Portfolio</title>
   <meta name="description" content="Portfolio of Shashank Injeti — B.Tech CSE (AI &amp; ML) 2026–2030 at Newton School of Technology, Pune. Building scalable systems, AI/ML software, hackathon builder (SIH), and competitive programmer.">
+
+  <!-- Link previews, favicon and browser theme -->
+  <link rel="canonical" href="https://portfolio-shashank-injeti.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23d4d4d8' stroke-opacity='.35' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ESI%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#09090b">
+  <meta name="author" content="Shashank Injeti">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shashank Injeti">
+  <meta property="og:title" content="Shashank Injeti | Software Engineer &amp; AI/ML Portfolio">
+  <meta property="og:description" content="Portfolio of Shashank Injeti — B.Tech CSE (AI &amp; ML) 2026–2030 at Newton School of Technology, Pune. Building scalable systems, AI/ML software, hackathon builder (SIH), and competitive programmer.">
+  <meta property="og:url" content="https://portfolio-shashank-injeti.vercel.app/">
+  <meta property="og:image" content="https://portfolio-shashank-injeti.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shashank Injeti. Building scalable systems and intelligent software.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shashank Injeti | Software Engineer &amp; AI/ML Portfolio">
+  <meta name="twitter:description" content="Portfolio of Shashank Injeti — B.Tech CSE (AI &amp; ML) 2026–2030 at Newton School of Technology, Pune. Building scalable systems, AI/ML software, hackathon builder (SIH), and competitive programmer.">
+  <meta name="twitter:image" content="https://portfolio-shashank-injeti.vercel.app/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shashank Injeti", "url": "https://portfolio-shashank-injeti.vercel.app/", "jobTitle": "Software Engineering & AI/ML student", "affiliation": {"@type": "CollegeOrUniversity", "name": "Newton School of Technology", "address": "Pune, India"}, "sameAs": ["https://github.com/shashank-injeti", "https://codeforces.com/profile/shashank_injeti93"]}</script>
   
   <!-- Modern Clean Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -835,7 +855,7 @@ a {
   color: var(--text-muted);
 }
 
-.timeline-details h4 {
+.timeline-details :is(h3, h4) {
   font-size: 1rem;
   font-weight: 500;
   color: var(--text-primary);
@@ -2085,13 +2105,6 @@ a {
    ========================================================================== */
 
 
-.portal-btn-wrap:hover 
-
-
-@media (max-width: 768px) {
-  
-}
-
 .fx-item-wrap {
   display: flex;
   flex-direction: column;
@@ -2422,6 +2435,74 @@ a {
 #cf-refresh:focus-visible { outline:2px solid #83eaa4; outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { .gh-heatmap-wrap.cf-refreshing::after { animation:none; opacity:.2; } }
 
+
+/* ==========================================================================
+   REVIEW FIXES
+   ========================================================================== */
+
+/* Dock captions: show on hover/keyboard focus only (they used to sit on top of page content
+   and, on phones, pushed the Portal / Glow trail buttons off the left edge). */
+.fx-item-wrap { position: relative; }
+.fx-item-caption {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  opacity: 0;
+  transform: translateY(4px);
+}
+.fx-item-wrap:hover .fx-item-caption,
+.fx-item-wrap:focus-within .fx-item-caption { opacity: 1; transform: none; }
+@media (max-width: 768px), (hover: none) { .fx-item-caption { display: none; } }
+
+/* Phones: project rows and the terminal toolbar must not be wider than the screen. */
+@media (max-width: 768px) {
+  .work-row { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .work-title-col { min-width: 0; }
+  .work-title { flex-wrap: wrap; }
+  .work-action-col { justify-content: flex-start; }
+  .terminal-topbar { flex-wrap: wrap; row-gap: 0.5rem; }
+  .terminal-quick-actions { flex-wrap: wrap; }
+}
+.terminal-input { min-width: 0; }
+@media (max-width: 480px) {
+  .terminal-title { display: none; }
+  .terminal-input-row { flex-wrap: wrap; row-gap: 0.35rem; }
+  .terminal-input { flex: 1 1 100%; }
+}
+
+/* Reduced motion: also calm the ambient animations that were still running. */
+@media (prefers-reduced-motion: reduce) {
+  .nebula-orb, .status-pulse, .echo, .echo *, .echo-bubble * { animation: none !important; }
+}
+
+/* Reference-inspired opening, with the existing live background layers preserved. */
+#hero { padding:0 0 80px; }
+.hero-intro { box-sizing:border-box; min-height:calc(100svh - 72px); padding:58px 0 54px; display:flex; flex-direction:column; justify-content:space-between; gap:52px; }
+.hero-kicker { display:flex; align-items:center; gap:18px; color:#a5a5ad; font:16px/1.5 var(--font-mono); letter-spacing:.12em; }
+.hero-monogram { display:grid; place-items:center; flex:0 0 52px; width:52px; height:52px; border:2px solid #68686e; border-radius:14px; color:#fff; font-weight:700; letter-spacing:.04em; }
+#hero .hero-title { margin:0 0 22px; font:700 clamp(52px,8.9vw,116px)/1.04 var(--font-sans); letter-spacing:-.055em; color:#fafafa; max-width:none; text-shadow:none; }
+.hero-tagline { margin:0; max-width:1000px; font:650 clamp(28px,4vw,52px)/1.16 var(--font-sans); letter-spacing:-.035em; color:#77777f; }
+.hero-bottom-line { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+.hero-bottom-line>p { margin:0; color:#a5a5ad; font:15px/1.6 var(--font-mono); }
+.hero-availability { display:inline-flex; align-items:center; gap:12px; white-space:nowrap; border:1px solid #ffffff24; border-radius:100px; padding:12px 22px; color:#dddde2; font:15px/1.5 var(--font-mono); background:#09090b33; }
+.hero-availability:hover { border-color:#ffffff66; background:#ffffff06; }
+.hero-details { padding-top:52px; border-top:1px solid var(--border-subtle); }
+.hero-details .hero-meta-bar { margin-bottom:22px; }
+.hero-details .gh-heatmap-wrap { flex-basis:100%; width:100%; }
+@media(max-width:900px) { .hero-bottom-line { align-items:flex-start; flex-direction:column; gap:20px; } .hero-intro { padding:40px 0; gap:44px; } }
+@media(max-width:600px) { .hero-kicker { font-size:11px; gap:12px; letter-spacing:.05em; } .hero-monogram { flex-basis:42px; width:42px; height:42px; border-radius:11px; } #hero .hero-title { font-size:clamp(44px,11.5vw,68px); overflow-wrap:normal; } .hero-tagline { font-size:clamp(26px,6.9vw,36px); } .hero-desktop-break { display:none; } .hero-bottom-line>p { font-size:13px; } .hero-availability { font-size:13px; padding:10px 16px; } .hero-intro { min-height:calc(100svh - 72px); padding:34px 0; gap:36px; } }
+
+
+/* Keep the lower caption clear of the fixed companion and effects controls. */
+.hero-intro { padding-bottom:100px; }
+.site-header .brand-logo,.site-header .nav-link { white-space:nowrap; }
+@media(min-width:1024px) and (max-width:1600px) { .site-header .brand-wrapper>.status-badge { display:none; } .site-header .nav-links { gap:1rem; } }
+@media(max-width:600px) { .hero-intro { padding-bottom:136px; } }
+
+
+/* Slightly raise the opening name without shifting other content. */
+#hero .hero-title { position:relative; top:-20px; }
+
 </style>
 </head>
 <body>
@@ -2549,8 +2630,21 @@ a {
          ======================================================================= -->
     <section class="hero-section" id="hero">
       <div class="container">
+
+        <div class="hero-intro">
+          <div class="hero-kicker"><span class="hero-monogram">SI</span><span>[ SWE & AI/ML CANDIDATE ]</span></div>
+          <div class="hero-headline">
+            <h1 class="hero-title">Shashank Injeti.</h1>
+            <p class="hero-tagline">Building scalable systems &amp;<br class="hero-desktop-break"> intelligent software.</p>
+          </div>
+          <div class="hero-bottom-line">
+            <p>B.Tech CSE (AI &amp; ML) · Newton School of Technology</p>
+            <a href="#contact" class="hero-availability"><span class="status-pulse"></span>Open for internships</a>
+          </div>
+        </div>
+        <div class="hero-details">
+
         <div class="hero-meta-bar">
-          <span class="mono-label">[00 / SWE & AI/ML CANDIDATE]</span>
           <span class="hero-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
@@ -2567,10 +2661,6 @@ a {
           </span>
         </div>
 
-        <h1 class="hero-title">
-          <span class="hero-name-3d">Shashank Injeti.</span> <br>
-          <span class="dimmed">Building scalable systems & intelligent software.</span>
-        </h1>
 
         <p class="hero-description">
           First-year <strong>B.Tech CSE (AI & Machine Learning)</strong> student at <strong>Newton School of Technology, Pune</strong>. Active competitor in <strong>ICPC & Competitive Programming</strong>, hackathon builder (SIH), and open-source contributor. Focused on <strong>Data Structures & Algorithms</strong>, backend infrastructure in <strong>FastAPI & Python (Currently learning C++)</strong>, and modern frontends in <strong>React</strong>.
@@ -2625,6 +2715,7 @@ a {
             <div class="cf-legend">Less <i></i><i></i><i></i><i></i><i></i> More · submissions per day (UTC)</div>
             <div class="cf-refresh-row"><p id="cf-status" class="gh-heatmap-note" role="status">Connecting to Codeforces…</p><button type="button" id="cf-refresh">↻ Refresh now</button></div>
           </section>
+        </div>
         </div>
       </div>
     </section>
@@ -2711,7 +2802,7 @@ a {
               MORE PROJECTS COMING SOON
             </h3>
             <p style="font-size: 0.99rem; color: var(--text-secondary); max-width: 520px; line-height: 1.6;">
-              Currently architecting and building software engineering and AI/ML projects in C++, Python, and FastAPI. Source repositories and live deployments will be published here soon.
+              Currently architecting and building software engineering and AI/ML projects in Python and FastAPI, with C++ coming next. Source repositories and live deployments will be published here soon.
             </p>
           </div>
 
@@ -2775,7 +2866,7 @@ a {
                   </svg>
                   Coding Questions
                 </span>
-                <span class="status-badge" style="padding: 0.15rem 0.5rem; font-size: 0.9rem;">C++ & Python</span>
+                <span class="status-badge" style="padding: 0.15rem 0.5rem; font-size: 0.9rem;">Python & C++ (learning)</span>
               </div>
               <div class="metric-number-wrap">
                 <span class="metric-number animate-counter" data-target="50">0</span>
@@ -2841,7 +2932,7 @@ a {
               <span class="timeline-year">August 2026 / 36-Hr Sprint</span>
             </div>
             <div class="timeline-details">
-              <h4>Smart India Hackathon (SIH) — GICB</h4>
+              <h3>Smart India Hackathon (SIH) — GICB</h3>
               <p>Architected <strong>GICB (Government Interoperability And Consent Bus)</strong>: a thin, standardized layer between existing department systems and citizens — acting as a translator, traffic controller, and consent broker enabling universal inter-departmental data exchange.</p>
             </div>
             <div class="timeline-highlight">
@@ -2859,7 +2950,7 @@ a {
               <span class="timeline-year">October 2026 / Open Source</span>
             </div>
             <div class="timeline-details">
-              <h4>Hacktoberfest Global Open Source Sprint</h4>
+              <h3>Hacktoberfest Global Open Source Sprint</h3>
               <p>Contributed pull requests to developer tools and community repositories. Learned Git rebase workflows, issue triage, and collaborative code reviews.</p>
             </div>
             <div class="timeline-highlight">
@@ -2877,8 +2968,8 @@ a {
               <span class="timeline-year">2026 / Contest Track</span>
             </div>
             <div class="timeline-details">
-              <h4>International Collegiate Programming Contest (ICPC)</h4>
-              <p>Tackling algorithmic problem-solving under strict memory and runtime bounds. Focused on C++20 standard library algorithms, graph traversals, and dynamic programming.</p>
+              <h3>International Collegiate Programming Contest (ICPC)</h3>
+              <p>Tackling algorithmic problem-solving under strict memory and runtime bounds. Building contest fluency in graph traversals and dynamic programming, and learning C++ and its standard library along the way.</p>
             </div>
             <div class="timeline-highlight">
               <span>Collegiate Track</span>
@@ -2926,7 +3017,10 @@ a {
               <span class="skill-cat-title">Backend & AI/ML</span>
             </div>
             <div class="skill-chips">
-              <span class="skill-chip">To be updated</span>
+              <span class="skill-chip">FastAPI</span>
+              <span class="skill-chip">REST APIs</span>
+              <span class="skill-chip">Async Python</span>
+              <span class="skill-chip">ML Foundations</span>
             </div>
           </div>
 
@@ -2937,7 +3031,8 @@ a {
               <span class="skill-cat-title">Frontend</span>
             </div>
             <div class="skill-chips">
-              <span class="skill-chip">To be updated</span>
+              <span class="skill-chip">React</span>
+              <span class="skill-chip">Vanilla JavaScript</span>
             </div>
           </div>
 
@@ -3022,7 +3117,7 @@ a {
               I am a first-year undergraduate pursuing a <strong>B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning)</strong> at <strong>Newton School of Technology, Pune</strong>.
             </p>
             <p>
-              My primary fascination lies in the intersection of <strong>high-performance systems (C++)</strong>, <strong>asynchronous backend architectures (Python & FastAPI)</strong>, and <strong>algorithmic optimization (DSA)</strong>. Rather than treating DSA solely as interview preparation, I enjoy applying graph algorithms, cache-locality optimization, and time-space tradeoffs directly into real-world tools.
+              My primary fascination lies in the intersection of <strong>high-performance systems (C++, which I’m currently learning)</strong>, <strong>asynchronous backend architectures (Python & FastAPI)</strong>, and <strong>algorithmic optimization (DSA)</strong>. Rather than treating DSA solely as interview preparation, I enjoy applying graph algorithms, cache-locality optimization, and time-space tradeoffs directly into real-world tools.
             </p>
             <p>
               Whether participating in 36-hour hackathons like <strong>Smart India Hackathon (SIH)</strong>, solving challenging problems on <strong>Codeforces</strong>, or submitting pull requests during <strong>Hacktoberfest</strong>, I prioritize writing clean, maintainable, and well-documented code.
@@ -3091,6 +3186,7 @@ a {
             <p class="retro-hint">Click an app to connect · Try the secret app</p>
             <p id="retro-status" class="retro-status" role="status" aria-live="polite"></p>
           </div>
+          <!-- TODO: replace with your personal profile URL, e.g. https://www.linkedin.com/in/your-handle -->
           <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-anchor">LinkedIn ↗</a>
         </div>
       </div>
@@ -3554,14 +3650,14 @@ Focus: Software Engineering, Data Structures & Algorithms, Systems Interoperabil
 
     'skills': () => `Technical Skillset:
   • Languages:       <span class="highlight">Python, C++ (learning), HTML5, Modern CSS</span>
-  • Backend & AI/ML: <span class="highlight">To be updated</span>
-  • Frontend:        <span class="highlight">To be updated</span>
+  • Backend & AI/ML: <span class="highlight">FastAPI, REST APIs, Async Python, ML Foundations</span>
+  • Frontend:        <span class="highlight">React, Vanilla JavaScript</span>
   • Core CS & Tools: <span class="highlight">DSA, Git & GitHub, Linux & Bash</span>`,
 
     'cp-stats': () => `Competitive Programming Profile:
   • Codeforces:       <span class="highlight">shashank_injeti93</span> (unrated as of now, but gonna impress soon 😉)
   • Coding Questions: <span class="highlight">50+ Solved</span> (Codeforces & LeetCode)
-  • Contests:         <span class="highlight">ICPC regional track & Codeforces Div 2/3 rounds</span>
+  • Contests:         <span class="highlight">ICPC prep & upcoming Codeforces Div 2/3 rounds</span>
   • Core Focus:       Graphs, Dynamic Programming, Two Pointers, Trees, Number Theory`,
 
     'hackathons': () => `Hackathon & Sprint Record:
@@ -4095,7 +4191,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     hackathons: { sel: '#hackathons', words: ['hackathon', 'sih', 'hacktoberfest', 'icpc', 'sprint', 'track'],
                   line: '36 hours, zero sleep, one very ambitious Consent Bus \uD83D\uDE8C', mood: 'surprised' },
     skills:     { sel: '#skills',     words: ['skill', 'stack', 'tech', 'language', 'tools', 'python', 'c++', 'fastapi', 'react'],
-                  line: 'C++ and Python are the main characters here.', mood: 'happy' },
+                  line: 'Python leads the way, with C++ warming up on the bench \uD83C\uDFCF', mood: 'happy' },
     terminal:   { sel: '#terminal',   words: ['terminal', 'shell', 'cli', 'command'],
                   line: 'The terminal! Type "help" and go wild \uD83D\uDC7E', mood: 'thinking' },
     about:      { sel: '#about',      words: ['about', 'education', 'college', 'university', 'nst', 'newton', 'study', 'background', 'bio', 'who is'],
@@ -4115,7 +4211,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   /* ---- guided tour ---- */
   const TOUR = [
     ['#hero',       'Welcome aboard! I\u2019m ECHO (Enhanced Cognitive Helper Operator), your interactive guide. Seatbelts on \uD83D\uDE80', 'happy'],
-    ['#works',      'Works: click a project row to open its full case study.', 'happy'],
+    ['#works',      'Works: tap or click a project row to open its full case study.', 'happy'],
     ['#metrics',    'Competitive programming and metrics. Codeforces is warming up \uD83D\uDE09', 'wink'],
     ['#hackathons', 'Hackathons: SIH, Hacktoberfest, ICPC. Busy autumn!', 'surprised'],
     ['#skills',     'Skills: Python, C++ (learning), HTML5, Modern CSS, DSA, Git & GitHub, Linux & Bash.', 'happy'],
@@ -4385,7 +4481,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
         if (!echoOn) return;
         animateOnce('wave');
         say(seen ? 'Welcome back! I\u2019m ECHO \u2014 Enhanced Cognitive Helper Operator \uD83E\uDD16. Click me anytime to explore!'
-                 : 'Hello! I\u2019m ECHO: Enhanced Cognitive Helper Operator \uD83E\uDD16 \u2014 your interactive portfolio guide and companion. Click me and I\u2019ll show you around!',
+                 : (innerWidth <= 480 ? 'Hi, I\u2019m ECHO \uD83E\uDD16 Tap me for a quick tour!' : 'Hello! I\u2019m ECHO: Enhanced Cognitive Helper Operator \uD83E\uDD16 \u2014 your interactive portfolio guide and companion. Click me and I\u2019ll show you around!'),
             { mood: 'happy', moodMs: 4500, ms: 6500 });
       }, 1100);
     }
@@ -4468,10 +4564,10 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
 
     // comment once on each section as you reach it
     const COMMENTS = {
-      works: ['Click a project row to inspect its architecture.', 'happy'],
+      works: ['Tap or click a project row to inspect its architecture.', 'happy'],
       metrics: ['Numbers are still warming up. Codeforces is coming \uD83D\uDE09', 'wink'],
       hackathons: ['36 hours, very little sleep. Classic SIH.', 'surprised'],
-      skills: ['C++ and Python are the main characters here.', 'happy'],
+      skills: ['Python leads the way, with C++ warming up on the bench \uD83C\uDFCF', 'happy'],
       terminal: ['Type "help" and press Enter \uD83D\uDC40', 'thinking'],
       about: ['Fun fact: he likes cache locality more than most people like pizza.', 'happy'],
       contact: ['Say hi! He replies faster than I compile.', 'love']
@@ -4491,7 +4587,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     const REACTIONS = {
       help: ['That\u2019s the full menu. Try "skills" next.', 'happy'],
       whoami: ['That\u2019s the man, the myth, the first-year.', 'wink'],
-      skills: ['Nice choice. Python and C++ all the way.', 'happy'],
+      skills: ['Nice choice. Python today, C++ loading\u2026 \u23F3', 'happy'],
       'cp-stats': ['Rating incoming. Watch this space \uD83D\uDE0F', 'wink'],
       hackathons: ['SIH was a sprint. A very caffeinated one.', 'surprised'],
       projects: ['More projects are cooking \uD83C\uDF73', 'thinking'],
@@ -4863,7 +4959,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   new MutationObserver(()=>{if(panel.classList.contains('open'))cancel();popups();}).observe(panel,{attributes:true,attributeFilter:['class']});
   new MutationObserver(()=>{if(echo.classList.contains('is-hidden'))cancel();}).observe(echo,{attributes:true,attributeFilter:['class']});
   new MutationObserver(popups).observe(bubble,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-  place(destination('home'));echo.dataset.portalCount='0';schedule(4000);
+  place(innerWidth >= 900 ? {x:innerWidth-echo.offsetWidth-Math.max(24,innerWidth*.08),y:Math.max(100,innerHeight*.42),perch:false} : destination('home'));echo.dataset.portalCount='0';schedule(4000);
 })();
 </script>
 
