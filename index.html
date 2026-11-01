@@ -2735,12 +2735,13 @@ a {
               <div class="cf-year-panel"><p class="cf-month-label">LAST 365 DAYS</p><div class="cf-scroll" id="cf-year-scroll"><div id="cf-year-grid" class="cf-activity-grid" aria-label="Daily activity over the last year"></div></div></div>
               <div><p class="cf-month-label" id="cf-month-label"></p><div class="cf-scroll"><div id="cf-grid" class="cf-activity-grid" aria-label="Current month activity"></div></div></div>
             </div>
-            <div class="cf-legend">Less <i></i><i></i><i></i><i></i><i></i> More · submissions per day (UTC)</div>
+            <div class="cf-legend">Less <i></i><i></i><i></i><i></i><i></i> More · questions solved per day (IST)</div>
             <div class="cf-bottom-stats">
-              <div><strong id="cf-total-solved">—</strong><span>Total questions solved</span></div>
+              <div><strong id="cf-total-solved">—</strong><span>Total unique questions solved</span></div>
               <div><strong id="cf-month-solved">—</strong><span>Questions solved this month</span></div>
               <button type="button" id="cf-refresh">↻ Refresh now</button>
             </div>
+            <p class="gh-heatmap-note">Each square counts distinct questions first solved correctly that day. Dates use India time (IST).</p>
             <p id="cf-status" class="gh-heatmap-note" role="status">Connecting to Codeforces…</p>
           </section>
         </div>
@@ -4994,31 +4995,33 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
 
 <script>
 (() => {
-  const handle='shashank_injeti93', key='cf-activity-full-v3-'+handle;
+  const handle='shashank_injeti93', key='cf-accepted-ist-v4-'+handle;
   const grid=document.getElementById('cf-grid'), summary=document.getElementById('cf-summary'), status=document.getElementById('cf-status');
-  const day=86400000, colors=['#26262b','#1b5839','#23864b','#30ad5d','#55d67a'];
+  const day=86400000, indiaOffset=19800000, colors=['#26262b','#1b5839','#23864b','#30ad5d','#55d67a'];
   let saved=null,busy=false,lastApiCall=0,serial=0;
   const button=document.getElementById('cf-refresh'),wrap=grid.closest('.gh-heatmap-wrap');
-  const dateKey=ms=>new Date(ms).toISOString().slice(0,10);
-  function startDate(){const now=new Date();return Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1);}
+  const dateKey=ms=>new Date(ms+indiaOffset).toISOString().slice(0,10);
+  function startDate(){const now=new Date(Date.now()+indiaOffset);return Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1)-indiaOffset;}
   function renderGrid(target,data,start,count) {
     target.replaceChildren();
-    for(let i=0;i<new Date(start).getUTCDay();i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');target.appendChild(blank);}
+    for(let i=0;i<new Date(start+indiaOffset).getUTCDay();i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');target.appendChild(blank);}
     for(let i=0;i<count;i++){
       const date=dateKey(start+i*day),n=data.days[date]||0;
       const cell=document.createElement('span');cell.className='cf-day';cell.style.background=colors[n===0?0:n<3?1:n<6?2:n<10?3:4];
-      cell.title=date+': '+n+' submission'+(n===1?'':'s');
+      cell.title=date+': '+n+' question'+(n===1?'':'s')+' solved correctly';
       if(date>dateKey(Date.now())){cell.classList.add('cf-future');cell.title=date+': upcoming day';}
       cell.setAttribute('aria-label',cell.title);target.appendChild(cell);
     }
   }
   function paint(data){
-    const start=startDate(),first=new Date(start),daysInMonth=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
-    const yearStart=Date.parse(dateKey(Date.now())+'T00:00:00Z')-364*day;
+    const start=startDate(),first=new Date(start+indiaOffset),daysInMonth=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+    const yearStart=Date.parse(dateKey(Date.now())+'T00:00:00Z')-indiaOffset-364*day;
+    data.days={};
+    for(const time of data.firstSolves){const date=dateKey(time*1000);data.days[date]=(data.days[date]||0)+1;}
     renderGrid(grid,data,start,daysInMonth);
     renderGrid(document.getElementById('cf-year-grid'),data,yearStart,365);
     let total=0,active=0;for(let i=0;i<daysInMonth;i++){const n=data.days[dateKey(start+i*day)]||0;total+=n;if(n)active++;}
-    summary.textContent=total+' submissions · '+active+' active days this month';
+    summary.textContent=total+' questions solved correctly · '+active+' active day'+(active===1?'':'s')+' this month';
     document.getElementById('cf-month-label').textContent='IN THE MONTH OF: '+first.toLocaleDateString('en',{month:'long',timeZone:'UTC'}).toUpperCase();
     document.getElementById('cf-total-solved').textContent=data.firstSolves.length;
     document.getElementById('cf-month-solved').textContent=data.firstSolves.filter(time=>time>=start/1000).length;
@@ -5044,13 +5047,12 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     if(manual)wrap.classList.add('cf-refreshing');
     const started=Date.now();status.textContent=saved?'Refreshing Codeforces activity…':'Loading Codeforces activity…';
     try{
-      const days={},seen=new Set(),firstSolved=new Map(),cutoff=(Date.parse(dateKey(Date.now())+'T00:00:00Z')-364*day)/1000;
+      const days={},seen=new Set(),firstSolved=new Map();
       for(let from=1;;from+=1000){
         const rows=await page(from);
         for(const row of rows){
           if(seen.has(row.id)||!Number.isFinite(row.creationTimeSeconds))continue;
           seen.add(row.id);
-          if(row.creationTimeSeconds>=cutoff){const date=dateKey(row.creationTimeSeconds*1000);days[date]=(days[date]||0)+1;}
           if(row.verdict==='OK'&&row.problem&&row.problem.index){
             const problem=row.problem,identity=JSON.stringify([problem.contestId??problem.problemsetName??'other',problem.index]);
             firstSolved.set(identity,Math.min(firstSolved.get(identity)??Infinity,row.creationTimeSeconds));
