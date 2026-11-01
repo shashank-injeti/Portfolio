@@ -2517,6 +2517,19 @@ a {
 /* Keep speech attached to ECHO, using the vacated right-side space. */
 .echo-bubble { max-width:var(--echo-bubble-width,260px); }
 
+
+.cf-maps { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:30px; align-items:start; }
+.cf-maps>div { min-width:0; }
+.cf-activity-grid,#cf-grid { display:grid; grid-template-rows:repeat(7,24px); grid-auto-flow:column; grid-auto-columns:24px; gap:5px; width:max-content; min-height:198px; }
+.cf-maps .cf-day { width:100%; height:100%; border-radius:3px; }
+#cf-year-grid { grid-template-rows:repeat(7,16px); grid-auto-columns:16px; gap:4px; min-height:136px; }
+.cf-year-panel .cf-scroll { padding-top:24px; padding-bottom:24px; scrollbar-width:thin; scrollbar-color:#4d7857 #15181a; }
+.cf-bottom-stats { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin:24px 0 14px; border-top:1px solid #ffffff15; padding-top:20px; }
+.cf-bottom-stats>div { display:flex; flex-direction:column; gap:6px; }
+.cf-bottom-stats strong { font-size:28px; color:#8de2a6; font-weight:600; }
+.cf-bottom-stats span { font:12px/1.5 var(--font-mono); color:var(--text-secondary); }
+@media(max-width:700px) { .cf-maps { grid-template-columns:1fr; gap:14px; } .cf-bottom-stats { gap:22px; } }
+
 </style>
 </head>
 <body>
@@ -2718,10 +2731,17 @@ a {
               <a class="gh-heatmap-link" href="https://codeforces.com/profile/shashank_injeti93" target="_blank" rel="noopener noreferrer">@shashank_injeti93 ↗</a>
             </div>
             <p id="cf-summary" class="gh-heatmap-note">Loading public submission activity…</p>
-            <p class="cf-month-label" id="cf-month-label"></p>
-            <div class="cf-scroll"><div id="cf-grid" aria-label="Daily submissions for the current calendar month"></div></div>
+            <div class="cf-maps">
+              <div class="cf-year-panel"><p class="cf-month-label">LAST 365 DAYS</p><div class="cf-scroll" id="cf-year-scroll"><div id="cf-year-grid" class="cf-activity-grid" aria-label="Daily activity over the last year"></div></div></div>
+              <div><p class="cf-month-label" id="cf-month-label"></p><div class="cf-scroll"><div id="cf-grid" class="cf-activity-grid" aria-label="Current month activity"></div></div></div>
+            </div>
             <div class="cf-legend">Less <i></i><i></i><i></i><i></i><i></i> More · submissions per day (UTC)</div>
-            <div class="cf-refresh-row"><p id="cf-status" class="gh-heatmap-note" role="status">Connecting to Codeforces…</p><button type="button" id="cf-refresh">↻ Refresh now</button></div>
+            <div class="cf-bottom-stats">
+              <div><strong id="cf-total-solved">—</strong><span>Total questions solved</span></div>
+              <div><strong id="cf-month-solved">—</strong><span>Questions solved this month</span></div>
+              <button type="button" id="cf-refresh">↻ Refresh now</button>
+            </div>
+            <p id="cf-status" class="gh-heatmap-note" role="status">Connecting to Codeforces…</p>
           </section>
         </div>
         </div>
@@ -4974,26 +4994,35 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
 
 <script>
 (() => {
-  const handle='shashank_injeti93', key='cf-activity-month-v2-'+handle;
+  const handle='shashank_injeti93', key='cf-activity-full-v3-'+handle;
   const grid=document.getElementById('cf-grid'), summary=document.getElementById('cf-summary'), status=document.getElementById('cf-status');
   const day=86400000, colors=['#26262b','#1b5839','#23864b','#30ad5d','#55d67a'];
   let saved=null,busy=false,lastApiCall=0,serial=0;
   const button=document.getElementById('cf-refresh'),wrap=grid.closest('.gh-heatmap-wrap');
   const dateKey=ms=>new Date(ms).toISOString().slice(0,10);
   function startDate(){const now=new Date();return Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1);}
-  function paint(data){
-    grid.replaceChildren();let total=0,active=0;const start=startDate();
-    const first=new Date(start),daysInMonth=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
-    for(let i=0;i<new Date(start).getUTCDay();i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');grid.appendChild(blank);}
-    for(let i=0;i<daysInMonth;i++){
-      const date=dateKey(start+i*day),n=data.days[date]||0;total+=n;if(n)active++;
+  function renderGrid(target,data,start,count) {
+    target.replaceChildren();
+    for(let i=0;i<new Date(start).getUTCDay();i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');target.appendChild(blank);}
+    for(let i=0;i<count;i++){
+      const date=dateKey(start+i*day),n=data.days[date]||0;
       const cell=document.createElement('span');cell.className='cf-day';cell.style.background=colors[n===0?0:n<3?1:n<6?2:n<10?3:4];
       cell.title=date+': '+n+' submission'+(n===1?'':'s');
-      if(date>dateKey(Date.now())){cell.classList.add('cf-future');cell.title=date+': upcoming day';}cell.setAttribute('aria-label',cell.title);grid.appendChild(cell);
+      if(date>dateKey(Date.now())){cell.classList.add('cf-future');cell.title=date+': upcoming day';}
+      cell.setAttribute('aria-label',cell.title);target.appendChild(cell);
     }
-    summary.textContent=total+' submissions · '+active+' active days';
+  }
+  function paint(data){
+    const start=startDate(),first=new Date(start),daysInMonth=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+    const yearStart=Date.parse(dateKey(Date.now())+'T00:00:00Z')-364*day;
+    renderGrid(grid,data,start,daysInMonth);
+    renderGrid(document.getElementById('cf-year-grid'),data,yearStart,365);
+    let total=0,active=0;for(let i=0;i<daysInMonth;i++){const n=data.days[dateKey(start+i*day)]||0;total+=n;if(n)active++;}
+    summary.textContent=total+' submissions · '+active+' active days this month';
     document.getElementById('cf-month-label').textContent='IN THE MONTH OF: '+first.toLocaleDateString('en',{month:'long',timeZone:'UTC'}).toUpperCase();
-    grid.setAttribute('aria-label',summary.textContent);
+    document.getElementById('cf-total-solved').textContent=data.firstSolves.length;
+    document.getElementById('cf-month-solved').textContent=data.firstSolves.filter(time=>time>=start/1000).length;
+    const scroller=document.getElementById('cf-year-scroll');scroller.scrollLeft=scroller.scrollWidth;
   }
   // Official Codeforces JSONP works on static hosts and downloaded HTML without a proxy.
   async function page(from){
@@ -5015,17 +5044,22 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     if(manual)wrap.classList.add('cf-refreshing');
     const started=Date.now();status.textContent=saved?'Refreshing Codeforces activity…':'Loading Codeforces activity…';
     try{
-      const days={},seen=new Set(),cutoff=startDate()/1000;
+      const days={},seen=new Set(),firstSolved=new Map(),cutoff=(Date.parse(dateKey(Date.now())+'T00:00:00Z')-364*day)/1000;
       for(let from=1;;from+=1000){
         const rows=await page(from);
         for(const row of rows){
-          if(seen.has(row.id)||!Number.isFinite(row.creationTimeSeconds)||row.creationTimeSeconds<cutoff)continue;
-          seen.add(row.id);const date=dateKey(row.creationTimeSeconds*1000);days[date]=(days[date]||0)+1;
+          if(seen.has(row.id)||!Number.isFinite(row.creationTimeSeconds))continue;
+          seen.add(row.id);
+          if(row.creationTimeSeconds>=cutoff){const date=dateKey(row.creationTimeSeconds*1000);days[date]=(days[date]||0)+1;}
+          if(row.verdict==='OK'&&row.problem&&row.problem.index){
+            const problem=row.problem,identity=JSON.stringify([problem.contestId??problem.problemsetName??'other',problem.index]);
+            firstSolved.set(identity,Math.min(firstSolved.get(identity)??Infinity,row.creationTimeSeconds));
+          }
         }
-        if(rows.length<1000||rows.some(row=>row.creationTimeSeconds<cutoff))break;
+        if(rows.length<1000)break;
         await new Promise(resolve=>setTimeout(resolve,2200));
       }
-      saved={days,updated:Date.now()};paint(saved);
+      saved={days,firstSolves:[...firstSolved.values()],updated:Date.now()};paint(saved);
       try{localStorage.setItem(key,JSON.stringify(saved));}catch(_){}
       status.textContent='Updated '+new Date(saved.updated).toLocaleString();
       if(manual){await new Promise(resolve=>setTimeout(resolve,Math.max(0,1500-(Date.now()-started))));document.dispatchEvent(new Event('cf-refreshed'));}
@@ -5034,7 +5068,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       if(!saved)summary.textContent='Activity not available yet — no live data received.';
     }finally{busy=false;button.disabled=false;button.textContent='↻ Refresh now';wrap.classList.remove('cf-refreshing');wrap.setAttribute('aria-busy','false');}
   }
-  try{const cache=JSON.parse(localStorage.getItem(key));if(cache&&cache.days&&typeof cache.days==='object'&&Number.isFinite(cache.updated)){saved=cache;paint(saved);}}catch(_){}
+  try{const cache=JSON.parse(localStorage.getItem(key));if(cache&&cache.days&&typeof cache.days==='object'&&Array.isArray(cache.firstSolves)&&Number.isFinite(cache.updated)){saved=cache;paint(saved);}}catch(_){}
   document.getElementById('cf-month-label').textContent='IN THE MONTH OF: '+new Date().toLocaleDateString('en',{month:'long',timeZone:'UTC'}).toUpperCase();
   button.addEventListener('click',()=>refresh(true));
   refresh();
