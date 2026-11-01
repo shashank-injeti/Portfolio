@@ -2530,6 +2530,11 @@ a {
 .cf-bottom-stats span { font:12px/1.5 var(--font-mono); color:var(--text-secondary); }
 @media(max-width:700px) { .cf-maps { grid-template-columns:1fr; gap:14px; } .cf-bottom-stats { gap:22px; } }
 
+
+/* Position from measured bounds instead of sharing menu and speech offsets. */
+#echo .echo-bubble,#echo .echo-panel { left:var(--echo-local-x,0px); top:var(--echo-local-y,0px); bottom:auto; overflow-y:auto; overscroll-behavior:contain; }
+#echo .echo-bubble.show { pointer-events:auto; scrollbar-width:thin; }
+
 </style>
 </head>
 <body>
@@ -3385,7 +3390,6 @@ a {
         <button type="button" class="echo-chip" data-go="contact">Contact</button>
       </div>
       <div class="echo-chips">
-        <button type="button" class="echo-chip primary" data-act="tour">▶ Take the tour</button>
         <button type="button" class="echo-chip" data-act="portal">◎ Portal</button>
         <button type="button" class="echo-chip" data-act="joke">😄 Joke</button>
         <button type="button" class="echo-chip" data-act="tip">💡 Tip</button>
@@ -3981,7 +3985,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
  * INTERACTIVE EFFECTS (added)
  * 1. Glowing cursor trail (toggleable)   2. Portal transitions
  * 3. Doors that open per section         4. ECHO, the Enhanced Cognitive Helper Operator
- *    (toggleable guide bot with moods, a menu, a tour and a tiny "ask me" brain)
+ *    (toggleable guide bot with moods, a menu and a tiny "ask me" brain)
  * Respects prefers-reduced-motion. The trail is skipped on touch devices.
  * Preferences are remembered in localStorage (fx-trail, echo-enabled).
  */
@@ -4105,7 +4109,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   const input = $('echo-input');
 
   let echoOn = store.get('echo-enabled') !== 'off';
-  let sleeping = false, panelOpen = false, tourIdx = -1;
+  let sleeping = false, panelOpen = false;
   let moodTimer = null, bubbleTimer = null, talkTimer = null, sleepTimer = null, goodbyeTimer = null;
   const seenSections = new Set();
 
@@ -4161,7 +4165,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     clearTimeout(sleepTimer);
     if (!echoOn) return;
     sleepTimer = setTimeout(() => {
-      if (tourIdx >= 0 || panelOpen || echoEl.classList.contains('flying')) { armSleep(); return; }
+      if (panelOpen || echoEl.classList.contains('flying')) { armSleep(); return; }
       sleeping = true;
       setMood('sleepy');
       showBubble('zzz\u2026', { ms: 2400 });
@@ -4230,48 +4234,6 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     glideTo(s.sel, () => say(s.line, { mood: s.mood, moodMs: 3800 }));
   }
 
-  /* ---- guided tour ---- */
-  const TOUR = [
-    ['#hero',       'Welcome aboard! I\u2019m ECHO (Enhanced Cognitive Helper Operator), your interactive guide. Seatbelts on \uD83D\uDE80', 'happy'],
-    ['#works',      'Works: tap or click a project row to open its full case study.', 'happy'],
-    ['#metrics',    'Competitive programming and metrics. Codeforces is warming up \uD83D\uDE09', 'wink'],
-    ['#hackathons', 'Hackathons: SIH, Hacktoberfest, ICPC. Busy autumn!', 'surprised'],
-    ['#skills',     'Skills: Python, C++ (learning), HTML5, Modern CSS, DSA, Git & GitHub, Linux & Bash.', 'happy'],
-    ['#terminal',   'The terminal! Type "help" and play around \uD83D\uDC7E', 'thinking'],
-    ['#about',      'About: first-year, loves DSA, hates segfaults.', 'happy'],
-    ['#contact',    'And that\u2019s the tour! Shashank is open for internships. Say hi \uD83D\uDC8C', 'love']
-  ];
-  function startTour() {
-    closePanel();
-    tourIdx = -1;
-    nextTour();
-  }
-  function nextTour() {
-    tourIdx++;
-    if (tourIdx >= TOUR.length) { endTour(true); return; }
-    const step = TOUR[tourIdx];
-    const idx = tourIdx;
-    const last = idx === TOUR.length - 1;
-    hideBubble();
-    setMood('happy');
-    glideTo(step[0], () => {
-      if (tourIdx !== idx) return;      // tour was ended while flying
-      seenSections.add(step[0].slice(1));
-      showBubble(step[1], {
-        mood: step[2], moodMs: 4000, sticky: true, bubble: true,
-        actions: last ? [{ label: 'Done \u2713', primary: true, fn: () => endTour(true) }]
-                      : [{ label: 'Next \u25B8', primary: true, fn: nextTour }, { label: 'End tour', fn: () => endTour(false) }]
-      });
-    });
-  }
-  function endTour(finished) {
-    const was = tourIdx >= 0;
-    tourIdx = -1;
-    hideBubble();
-    if (was) say(finished ? 'Tour complete! Tips are appreciated \uD83D\uDE04' : 'Tour ended. Click me if you get lost!',
-                 { mood: finished ? 'love' : 'neutral', moodMs: 3000 });
-  }
-
   /* ---- panel (menu) ---- */
   function openPanel() {
     if (panelOpen) return;
@@ -4325,7 +4287,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     const hasW = (...ws) => ws.some(match);
     const hasP = (...ps) => ps.some((p) => q.indexOf(p) !== -1);
 
-    if (hasP('tour', 'show me around', 'guide me', 'walk me')) return startTour();
+    if (hasP('tour', 'show me around', 'guide me', 'walk me')) return say('Choose a section from my menu, or ask me about skills, projects, or contact details.', { mood:'happy' });
     if (hasW('joke', 'funny', 'laugh')) return joke();
     if (hasW('tip', 'hint', 'advice')) return tip();
     if (hasW('bye', 'goodbye') || hasP('turn off echo', 'disable echo', 'go away', 'leave me alone')) {
@@ -4352,7 +4314,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     if (hasW('thanks', 'thank', 'thx', 'ty')) return say(pick(['Anytime! \uD83D\uDE0A', 'You\u2019re welcome! I accept tips in the form of internship offers for Shashank \uD83D\uDE0F']), { mood: 'love' });
     if (hasW('resume', 'cv')) return say('Try "curl resume" in the terminal, or email him directly. Want me to teleport you there?', { mood: 'thinking' });
     if (hasW('help') || hasP('what can you do', 'commands')) {
-      return say('Try: "tour", "show skills", "go to contact", "portal", "joke", "tip", or "turn off trail". I also respond to compliments \uD83D\uDE0C', { mood: 'happy' });
+      return say('Try: "show skills", "go to contact", "portal", "joke", "tip", or "turn off trail". I also respond to compliments \uD83D\uDE0C', { mood: 'happy' });
     }
     if (hasW('love', 'awesome', 'cool', 'great', 'nice', 'good') && hasW('you', 'echo', 'bot', 'robot')) {
       return say('Stop it, you\u2019re making my circuits blush \uD83D\uDE33', { mood: 'blush' });
@@ -4361,7 +4323,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       if (SECTIONS[key].words.some((w) => (w.indexOf(' ') !== -1 ? q.indexOf(w) !== -1 : match(w)))) return navigate(key);
     }
     say(pick([
-      'Hmm, my cognitive circuits say\u2026 no idea \uD83E\uDD14 Try "skills", "tour" or "joke".',
+      'Hmm, my cognitive circuits say\u2026 no idea \uD83E\uDD14 Try "skills", "projects" or "joke".',
       'I only know about this site, and that wasn\u2019t on it \uD83D\uDE05 Try "help"!',
       'Error 404: answer not found. Try "projects" or "contact"?'
     ]), { mood: 'thinking', moodMs: 3000 });
@@ -4409,7 +4371,6 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       }
     } else {
       closePanel();
-      tourIdx = -1;
       clearTimeout(sleepTimer);
       sleeping = false;
       if (silent) { echoEl.classList.add('is-hidden'); return; }
@@ -4503,7 +4464,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
         if (!echoOn) return;
         animateOnce('wave');
         say(seen ? 'Welcome back! I\u2019m ECHO \u2014 Enhanced Cognitive Helper Operator \uD83E\uDD16. Click me anytime to explore!'
-                 : (innerWidth <= 480 ? 'Hi, I\u2019m ECHO \uD83E\uDD16 Tap me for a quick tour!' : 'Hello! I\u2019m ECHO: Enhanced Cognitive Helper Operator \uD83E\uDD16 \u2014 your interactive portfolio guide and companion. Click me and I\u2019ll show you around!'),
+                 : (innerWidth <= 480 ? 'Hi, I\u2019m ECHO \uD83E\uDD16 Tap me to ask a question!' : 'Hello! I\u2019m ECHO: Enhanced Cognitive Helper Operator \uD83E\uDD16 \u2014 your interactive portfolio guide and companion. Click me and I\u2019ll show you around!'),
             { mood: 'happy', moodMs: 4500, ms: 6500 });
       }, 1100);
     }
@@ -4540,7 +4501,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       pokes.push(now);
       if (pokes.length >= 8) { closePanel(); animateOnce('dizzy'); say('That\u2019s it. I\u2019m calling HR. \uD83D\uDCDE', { mood: 'angry', moodMs: 3000 }); pokes = []; return; }
       if (pokes.length >= 4) { closePanel(); animateOnce('dizzy'); say(pick(DIZZY), { mood: 'surprised', moodMs: 2600 }); return; }
-      if (panelOpen) closePanel(); else { if (tourIdx >= 0) return; openPanel(); }
+      if (panelOpen) closePanel(); else openPanel();
     });
     $('echo-close').addEventListener('click', closePanel);
 
@@ -4548,8 +4509,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     panel.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.go)));
     panel.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
       const a = b.dataset.act;
-      if (a === 'tour') startTour();
-      else if (a === 'joke') joke();
+      if (a === 'joke') joke();
       else if (a === 'tip') tip();
       else if (a === 'portal') {
         say('Hold tight, opening a portal! \uD83C\uDF00', { mood: 'surprised', ms: 1600 });
@@ -4563,10 +4523,9 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       respond(v);
     });
 
-    // Esc closes the menu / ends the tour; clicking elsewhere closes the menu
+    // Esc closes the menu; clicking elsewhere closes the menu
     addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if (tourIdx >= 0) endTour(false);
       closePanel();
     });
     document.addEventListener('click', (e) => { if (panelOpen && !echoEl.contains(e.target) && !e.target.closest('#fx-echo')) closePanel(); });
@@ -4598,7 +4557,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
       entries.forEach((en) => {
         const id = en.target.id;
         if (!en.isIntersecting || seenSections.has(id)) return;
-        if (!echoOn || portalBusy || tourIdx >= 0 || panelOpen || echoEl.classList.contains('flying')) return;
+        if (!echoOn || portalBusy || panelOpen || echoEl.classList.contains('flying')) return;
         seenSections.add(id);
         say(COMMENTS[id][0], { mood: COMMENTS[id][1], moodMs: 3200, ms: 4200 });
       });
@@ -4885,25 +4844,33 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(Math.max(lo,hi),v));
   let x=12,y=Math.max(100,innerHeight-180),busy=false,token=0,held=false,perched=false;
-  let endActive=false,completed=0,roamingStep=0,timer=0,scrollTimer=0,mode='home',nextIdleAt=performance.now()+4000;
+  let endActive=false,completed=0,roamingStep=0,timer=0,scrollTimer=0,mode='home',nextIdleAt=performance.now()+4000,interactionUntil=0;
   const gates=[0,1].map(()=>{const el=document.createElement('div');el.className='echo-gate';el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el;});
   function popups() {
-    const menuOpen = panel.classList.contains('open');
-    const rightSide = innerWidth >= 900 && x > innerWidth / 2;
-    const speechWidth = rightSide ? 176 : 260;
-    const width = Math.min(menuOpen ? 292 : speechWidth, innerWidth - 24);
-    echo.style.setProperty('--echo-bubble-width', Math.min(speechWidth,innerWidth-24)+'px');
-    let offset = clamp(x + echo.offsetWidth / 2 - width / 2, 12, innerWidth - width - 12) - x;
-    const needs = panel.classList.contains('open') ? Math.min(panel.scrollHeight, 430) : bubble.offsetHeight;
-    const below = y < needs + 95 && innerHeight - y - echo.offsetHeight > needs + 12;
-    // Tuck right-side speech into the space vacated by the tracker.
-    if(rightSide&&!menuOpen)offset=innerWidth-width-12-x;
-    echo.style.setProperty('--echo-popup-x', offset + 'px');
-    echo.style.setProperty('--echo-tail-x', clamp(echo.offsetWidth / 2 - offset, 12, width - 20) + 'px');
-    echo.classList.toggle('popup-below', below);
-    echo.style.setProperty('--echo-popup-height', Math.max(100, below ? innerHeight - y - echo.offsetHeight - 20 : y - 85) + 'px');
+    const rect=echo.getBoundingClientRect(), viewport=innerWidth;
+    const menuOpen=panel.classList.contains('open');
+    const rightSide=viewport>=900&&rect.left>viewport/2&&!perched;
+    const speechWidth=Math.min(rightSide?176:260,viewport-24);
+    echo.style.setProperty('--echo-bubble-width',speechWidth+'px');
+    const anchor=(element,width,isBubble)=>{
+      const left=rightSide&&isBubble?viewport-width-12:clamp(rect.left+rect.width/2-width/2,12,viewport-width-12);
+      const above=Math.max(0,rect.top-90-12),below=Math.max(0,innerHeight-rect.bottom-16);
+      const preferredAbove=perched?above>=72:above>=Math.min(element.scrollHeight,260)||above>=below;
+      const space=preferredAbove?above:below;
+      const maxHeight=Math.max(60,space);
+      element.style.maxHeight=maxHeight+'px';
+      const height=Math.min(element.scrollHeight,maxHeight);
+      const top=clamp(preferredAbove?rect.top-height-12:rect.bottom+12,82,innerHeight-height-12);
+      element.style.setProperty('--echo-local-x',(left-rect.left)+'px');
+      element.style.setProperty('--echo-local-y',(top-rect.top)+'px');
+      if(isBubble){
+        echo.classList.toggle('popup-below',!preferredAbove);
+        echo.style.setProperty('--echo-tail-x',clamp(rect.width/2-(left-rect.left),12,width-20)+'px');
+      }
+    };
+    anchor(bubble,speechWidth,true);
+    if(menuOpen)anchor(panel,Math.min(292,viewport-24),false);
   }
-
 
   function syncEnd() {
     const r=monitor.getBoundingClientRect();
@@ -4923,7 +4890,7 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   function clean(){phases.forEach(c=>echo.classList.remove(c));gates.forEach(g=>g.classList.remove('open'));busy=false;echo.dataset.portalPhase='idle';}
   function cancel(){if(!busy)return;token++;clean();nextIdleAt=performance.now()+4000;}
   const line=phase=>{echo.dataset.portalPhase=phase;document.dispatchEvent(new CustomEvent('echo-portal-line',{detail:phase}));};
-  function unavailable(){return held||panel.classList.contains('open')||echo.classList.contains('is-hidden')||document.hidden;}
+  function unavailable(){return held||echo.contains(document.activeElement)||performance.now()<interactionUntil||panel.classList.contains('open')||(bubble.classList.contains('show')&&bubble.dataset.portalReply!=='true')||echo.classList.contains('is-hidden')||document.hidden;}
   function schedule(delay=0){clearTimeout(timer);timer=setTimeout(tick,delay);}
   async function travel(kind) {
     if(busy||unavailable())return false;
@@ -4974,12 +4941,17 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
     if(perched&&endActive&&!busy)place(destination('monitor'));
     clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>schedule(0),200);
   }
-  echo.addEventListener('pointerenter',()=>{held=true;});
-  echo.addEventListener('pointerleave',()=>{held=false;schedule(200);});
-  echo.addEventListener('focusin',()=>{held=true;cancel();});
-  echo.addEventListener('focusout',()=>{held=echo.contains(document.activeElement);schedule(200);});
-  echo.addEventListener('pointerdown',cancel);
-  document.addEventListener('echo-interact',()=>{cancel();schedule(1000);});
+  function pauseInteraction(){interactionUntil=performance.now()+4000;nextIdleAt=interactionUntil;cancel();schedule(500);}
+  echo.addEventListener('pointerenter',()=>{held=true;pauseInteraction();});
+  echo.addEventListener('pointerleave',()=>{held=false;pauseInteraction();});
+  echo.addEventListener('focusin',pauseInteraction);
+  echo.addEventListener('focusout',pauseInteraction);
+  echo.addEventListener('pointerdown',pauseInteraction);
+  echo.addEventListener('keydown',pauseInteraction);
+  document.addEventListener('echo-interact',pauseInteraction);
+  document.addEventListener('pointerdown',event=>{
+    if(!echo.contains(event.target)&&echo.contains(document.activeElement))document.activeElement.blur();
+  });
   addEventListener('scroll',update,{passive:true});
   addEventListener('resize',()=>{cancel();place(destination(endActive?'monitor':completed>=10?'home':mode));schedule(1000);},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();else schedule(4000);});
@@ -4987,6 +4959,8 @@ Direct contact for updated SWE/AI internship resume: <span class="green">injshas
   new MutationObserver(()=>{if(panel.classList.contains('open'))cancel();popups();}).observe(panel,{attributes:true,attributeFilter:['class']});
   new MutationObserver(()=>{if(echo.classList.contains('is-hidden'))cancel();}).observe(echo,{attributes:true,attributeFilter:['class']});
   new MutationObserver(popups).observe(bubble,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  const popupObserver=new ResizeObserver(()=>{popups();});
+  popupObserver.observe(bubble);popupObserver.observe(panel);popupObserver.observe(echo);
   place(innerWidth >= 900 ? {x:innerWidth-echo.offsetWidth-Math.max(24,innerWidth*.08),y:Math.max(100,innerHeight*.42),perch:false} : destination('home'));echo.dataset.portalCount='0';schedule(4000);
 })();
 </script>
