@@ -2579,6 +2579,25 @@ a {
   #about > .container > .section-header { grid-template-columns:1fr; gap:24px; }
 }
 
+
+/* Compact, keyboard-accessible project disclosures. */
+.work-row.project-accordion { display:block; padding:0; }
+.project-accordion > summary { display:grid; grid-template-columns:40px 1fr 24px; gap:20px; align-items:center; padding:28px 32px; list-style:none; cursor:pointer; }
+.project-accordion > summary::-webkit-details-marker { display:none; }
+.project-nano-title { font-size:20px; font-weight:500; letter-spacing:-.02em; }
+.project-expand { color:var(--text-muted); font-size:24px; text-align:center; transition:transform .2s ease; }
+.project-accordion[open] .project-expand { transform:rotate(45deg); }
+.project-accordion > summary:focus-visible { outline:2px solid var(--accent-white); outline-offset:-4px; }
+.project-expanded { padding:0 32px 28px 92px; display:grid; gap:20px; }
+.project-expanded .work-summary { margin:0; max-width:780px; }
+.project-links .work-action-btn { display:inline-flex; background:transparent; font:inherit; font-size:14px; text-decoration:none; cursor:pointer; }
+@media(max-width:600px) {
+ .project-accordion > summary { padding:24px 18px; grid-template-columns:26px 1fr 20px; gap:12px; }
+ .project-nano-title { font-size:18px; }
+ .project-expanded { padding:0 18px 24px; }
+}
+@media(prefers-reduced-motion:reduce) { .project-expand { transition:none; } }
+
 </style>
 </head>
 <body>
@@ -2814,94 +2833,62 @@ a {
 
           <!-- Works Category Filter Bar -->
           <div class="works-filter-bar">
-            <button type="button" class="filter-btn active" data-filter="all">All <span>[03]</span></button>
+            <button type="button" class="filter-btn active" data-filter="all">All <span>[04]</span></button>
             <button type="button" class="filter-btn" data-filter="hackathons">Hackathons <span>[01]</span></button>
-            <button type="button" class="filter-btn" data-filter="personal">Personal <span>[02]</span></button>
+            <button type="button" class="filter-btn" data-filter="personal">Personal <span>[03]</span></button>
           </div>
         </div>
 
         <!-- Works List (Ivan Minimal Row Layout) -->
         <div class="works-list">
           
-          <!-- Project 01: GICB (SIH Hackathon) -->
-          <div class="work-row" data-project-id="gicb" data-category="hackathons">
-            <div class="work-index">01</div>
-            <div class="work-title-col">
-              <div class="work-title">
-                <span>GICB — Government Interoperability And Consent Bus</span>
-                <span class="work-status-tag active">SIH Hackathon</span>
-              </div>
-              <div class="work-summary">
-                A thin, standardized layer between existing department systems and citizens — acting as a translator, traffic controller, and consent broker that every department plugs into once to communicate seamlessly.
-              </div>
-            </div>
-            <div class="work-tech-col">
+          <details class="work-row project-accordion" data-category="hackathons">
+            <summary><span class="work-index">01</span><span class="project-nano-title">GICB</span><span class="project-expand" aria-hidden="true">+</span></summary>
+            <div class="project-expanded">
+              <p class="work-summary"><strong>Government Interoperability and Consent Bus.</strong> A thin, standardized layer between existing department systems and citizens — acting as a translator, traffic controller, and consent broker that every department plugs into once to communicate seamlessly.</p>
+              <div class="work-tech-col">
               <span class="tech-badge">Python</span>
               <span class="tech-badge">FastAPI</span>
               <span class="tech-badge">Consent Broker</span>
               <span class="tech-badge">Interoperability Bus</span>
               <span class="tech-badge">REST</span>
             </div>
-            <div class="work-year-col">August 2026</div>
-            <div class="work-action-col">
-              <span class="work-action-btn">
-                <span>Case Study</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
-                </svg>
-              </span>
+              <div class="project-links"><button type="button" class="work-action-btn" data-project-id="gicb">Read case study ↗</button></div>
             </div>
-          </div>
+          </details>
 
-          <!-- Project 02: To-Do List -->
-          <a class="work-row" data-category="personal" href="https://github.com/shashank-injeti/To-Do-list" target="_blank" rel="noopener noreferrer">
-            <div class="work-index">02</div>
-            <div class="work-title-col">
-              <div class="work-title">
-                <span>To-Do List</span>
-                <span class="work-status-tag active">First Project</span>
-              </div>
-              <div class="work-summary">My first project: a simple to-do list built in Python, marking the start of my programming journey.</div>
+          <details class="work-row project-accordion" data-category="personal">
+            <summary><span class="work-index">02</span><span class="project-nano-title">To-Do List</span><span class="project-expand" aria-hidden="true">+</span></summary>
+            <div class="project-expanded">
+              <p class="work-summary">My first project: a simple to-do list built in Python, marking the start of my programming journey.</p>
+              <div class="work-tech-col"><span class="tech-badge">Python</span></div>
+              <div class="project-links"><a class="work-action-btn" href="https://github.com/shashank-injeti/To-Do-list">View GitHub ↗</a></div>
             </div>
-            <div class="work-tech-col"><span class="tech-badge">Python</span></div>
-            <div class="work-year-col">Personal Project</div>
-            <div class="work-action-col">
-              <span class="work-action-btn">
-                <span>GitHub</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
-                </svg>
-              </span>
-            </div>
-          </a>
+          </details>
 
-          <!-- Project 03: Lexiverse -->
-          <a class="work-row" data-category="personal" href="https://lexiverse-phi.vercel.app/">
-            <div class="work-index">03</div>
-            <div class="work-title-col">
-              <div class="work-title">
-                <span>Lexiverse — Interactive Language Playground</span>
-                <span class="work-status-tag active">Live</span>
-              </div>
-              <div class="work-summary">Explore how machines represent language through GPT token visualization, vocabulary statistics, and an interactive 3D semantic space. Uses MiniLM embeddings, PCA projection, and cosine similarity to compare words, with processing running locally in the browser.</div>
-            </div>
-            <div class="work-tech-col">
+          <details class="work-row project-accordion" data-category="personal">
+            <summary><span class="work-index">03</span><span class="project-nano-title">Lexiverse</span><span class="project-expand" aria-hidden="true">+</span></summary>
+            <div class="project-expanded">
+              <p class="work-summary">Explore how machines represent language through GPT token visualization, vocabulary statistics, and an interactive 3D semantic space. Uses MiniLM embeddings, PCA projection, and cosine similarity to compare words, with processing running locally in the browser.</p>
+              <div class="work-tech-col">
               <span class="tech-badge">JavaScript</span>
               <span class="tech-badge">GPT Tokenization</span>
               <span class="tech-badge">MiniLM</span>
               <span class="tech-badge">PCA</span>
               <span class="tech-badge">Canvas</span>
             </div>
-            <div class="work-year-col">Personal Project</div>
-            <div class="work-action-col">
-              <span class="work-action-btn">
-                <span>Live Demo</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17l9.2-9.2M17 17V8H8"></path>
-                </svg>
-              </span>
+              <div class="project-links"><a class="work-action-btn" href="https://lexiverse-phi.vercel.app/">Live Demo ↗</a></div>
             </div>
-          </a>
+          </details>
+
+          <details class="work-row project-accordion" data-category="personal">
+            <summary><span class="work-index">04</span><span class="project-nano-title">LLM Playground</span><span class="project-expand" aria-hidden="true">+</span></summary>
+            <div class="project-expanded">
+              <p class="work-summary">A Groq-powered chat playground for experimenting with GPT-OSS and Llama models. Adjust temperature, explore GPT-OSS reasoning levels and browser-search options, and inspect response latency, token usage, and request code. Uses your own Groq API key, held only for the current page session.</p>
+              <div class="work-tech-col"><span class="tech-badge">JavaScript</span><span class="tech-badge">Groq API</span><span class="tech-badge">GPT-OSS</span><span class="tech-badge">Llama</span></div>
+              <div class="project-links"><a class="work-action-btn" href="https://llm-playground-mu.vercel.app/">Live Demo ↗</a></div>
+            </div>
+          </details>
 
           <!-- Coming Soon Block -->
           <div style="background: var(--bg-primary); padding: 3.5rem 2rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.75rem;">
@@ -3688,7 +3675,7 @@ async def route_interdepartmental_request(
   }
 
   // Work row click handlers
-  document.querySelectorAll('.work-row').forEach(row => {
+  document.querySelectorAll('[data-project-id]').forEach(row => {
     row.addEventListener('click', (e) => {
       const projectId = row.getAttribute('data-project-id');
       if (projectId) {
