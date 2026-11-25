@@ -3349,6 +3349,21 @@ body { background: var(--v2-paper); }
   transform: translateX(-50%);
   filter: drop-shadow(4px 8px 13px #3a246834);
 }
+@media (hover: hover) and (pointer: fine) {
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+    background: rgba(15, 11, 39, .60); opacity: 0; transition: opacity .35s ease;
+  }
+  body:has(.cartoon-art:hover)::after { opacity: 1; }
+  body:has(.cartoon-art:hover) #hero .hero-intro { z-index: auto; }
+  #hero .hero-visual[data-cartoon] { transition: box-shadow .4s ease; }
+  .cartoon-art { transform-origin: 50% 95%; transition: transform .4s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+  body:has(.cartoon-art:hover) #hero .hero-visual[data-cartoon] {
+    z-index: 201;
+    box-shadow: 0 0 36px #a99cff99, 0 0 80px #6353df66, inset 0 0 50px #baaaff55;
+  }
+  .cartoon-art:hover { transform: translateX(-50%) scale(1.055); filter: drop-shadow(0 8px 16px #d0c7ff77); }
+}
 #hero .hero-visual[data-cartoon] .cartoon-art img {
   position: absolute;
   inset: 0;
@@ -3398,6 +3413,8 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
 @media (prefers-reduced-motion: reduce) {
   .cartoon-greeting { transition: none; }
   .portrait-shape { animation: none; }
+  body::after, #hero .hero-visual[data-cartoon], .cartoon-art { transition: none; }
+  .cartoon-art:hover { transform: translateX(-50%); }
 }
 
 /* Initial white stage. Removed from the DOM when the opening ends. */
@@ -3455,6 +3472,28 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
   text-wrap: balance;
 }
 .page-section .section-subtitle { margin-top: 20px; line-height: 1.6; }
+/* A compact, expandable index of contributed teaching examples. */
+#open-source { background: #f1eeff; }
+#open-source .section-header { margin-bottom: 32px; }
+#open-source .section-subtitle { max-width: 62ch; }
+.contribution-list { border: 1px solid #c9c0ed; border-radius: 22px; background: #ffffffb8; overflow: hidden; }
+.contribution-list > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 3vw, 34px); cursor: pointer; list-style: none; color: #211765; font-weight: 700; }
+.contribution-list > summary::-webkit-details-marker { display: none; }
+.contribution-list > summary:focus-visible { outline: 3px solid #3024b7; outline-offset: -4px; border-radius: 20px; }
+.contribution-list > summary small { display: block; color: #5c5577; font-size: .84rem; font-weight: 450; margin-top: 6px; }
+.contribution-toggle { position: relative; display: block; width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid #c2b7ec; border-radius: 50%; color: #3024b7; }
+.contribution-toggle::before, .contribution-toggle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+.contribution-toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s ease; }
+.contribution-list[open] .contribution-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.contribution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 clamp(16px, 2.6vw, 30px) clamp(16px, 2.6vw, 30px); }
+.contribution-card { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; border: 1px solid #d8d1ef; border-radius: 15px; background: white; padding: 20px; min-width: 0; }
+.contribution-meta { color: #5142b1; font: 600 .75rem/1.4 var(--font-mono); }
+.contribution-card h3 { color: #19143e; font: 700 1.12rem/1.2 var(--font-sans); letter-spacing: -.025em; }
+.contribution-card p { color: #514b66; font-size: .9rem; line-height: 1.55; }
+.contribution-card a { margin-top: auto; padding-top: 8px; color: #3024b7; font-weight: 700; font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; }
+.contribution-card a:focus-visible { outline: 2px solid #3024b7; outline-offset: 4px; }
+@media (max-width: 700px) { .contribution-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .contribution-toggle::after { transition: none; } }
 #metrics > .container { display: block; }
 #metrics .section-header { max-width: 850px; margin-bottom: 42px; }
 #metrics .metrics-grid {
@@ -3616,6 +3655,7 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="#works" class="nav-link">Projects</a></li>
+          <li><a href="#open-source" class="nav-link">Open source</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#metrics" class="nav-link">Activity</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
@@ -3823,6 +3863,32 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
   });
 })();
 </script>
+
+    <section class="page-section" id="open-source" aria-labelledby="open-source-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title" id="open-source-title">Open source contributions</h2>
+            <p class="section-subtitle">Teaching examples and Python exercises contributed to the S-AI-Projects fork of Data Science for Beginners.</p>
+          </div>
+        </div>
+        <details class="contribution-list">
+          <summary><span>Pull requests <small>10 contributions · Select to explore</small></span><span class="contribution-toggle" aria-hidden="true"></span></summary>
+          <div class="contribution-grid">
+            <article class="contribution-card"><span class="contribution-meta">R39-T011 · PR #83</span><h3>Applied scenario checker</h3><p>Introduces a structured exercise for identifying an asset, threat, control, and remaining risk in data science scenarios.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/83" target="_blank" rel="noopener noreferrer" aria-label="View pull request 83: Applied scenario checker">View pull request #83</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T012 · PR #96</span><h3>Category summaries for communication</h3><p>Shows how to keep category counts and totals aligned when presenting filtered data.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/96" target="_blank" rel="noopener noreferrer" aria-label="View pull request 96: Category summaries for communication">View pull request #96</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T013 · PR #97</span><h3>Training-only mean imputation</h3><p>Demonstrates filling missing values using a mean fitted on training data to illustrate data leakage.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/97" target="_blank" rel="noopener noreferrer" aria-label="View pull request 97: Training-only mean imputation">View pull request #97</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T014 · PR #98</span><h3>Group rates and denominators</h3><p>Explores group outcome rates, sample counts, empty groups, and a trace of each calculation.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/98" target="_blank" rel="noopener noreferrer" aria-label="View pull request 98: Group rates and denominators">View pull request #98</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T015 · PR #100</span><h3>Scenario rubric with a local adapter</h3><p>Adds fictional risk scenarios and a deterministic mock for checking whether listed threats and controls match.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/100" target="_blank" rel="noopener noreferrer" aria-label="View pull request 100: Scenario rubric with a local adapter">View pull request #100</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T016 · PR #102</span><h3>Proportions and a behavior-preserving refactor</h3><p>Calculates category proportions, handles zero totals, and extracts validation while preserving behavior.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/102" target="_blank" rel="noopener noreferrer" aria-label="View pull request 102: Proportions and a behavior-preserving refactor">View pull request #102</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T017 · PR #104</span><h3>Worked lifecycle scenario and regression test</h3><p>Provides a worked data-security scenario and a test that checks the published example against its output.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/104" target="_blank" rel="noopener noreferrer" aria-label="View pull request 104: Worked lifecycle scenario and regression test">View pull request #104</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T018 · PR #105</span><h3>Missing data, failure and recovery</h3><p>Shows how to report a missing required field and continue evaluating a subsequent valid record.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/105" target="_blank" rel="noopener noreferrer" aria-label="View pull request 105: Missing data, failure and recovery">View pull request #105</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T019 · PR #106</span><h3>Compare rubric work across input sizes</h3><p>Compares a structural checker across small scenario sets and records the number of required-field checks.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/106" target="_blank" rel="noopener noreferrer" aria-label="View pull request 106: Compare rubric work across input sizes">View pull request #106</a></article>
+            <article class="contribution-card"><span class="contribution-meta">R39-T020 · PR #107</span><h3>Three applied questions</h3><p>Adds executable exercises for predicting an output, diagnosing a missing field, and reviewing an unlisted control.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/107" target="_blank" rel="noopener noreferrer" aria-label="View pull request 107: Three applied questions">View pull request #107</a></article>
+          </div>
+        </details>
+      </div>
+    </section>
 
     <!-- =======================================================================
          TECHNICAL SKILLS MATRIX
