@@ -3474,8 +3474,21 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
 .page-section .section-subtitle { margin-top: 20px; line-height: 1.6; }
 /* A compact, expandable index of contributed teaching examples. */
 #open-source { background: #f1eeff; }
-#open-source .section-header { margin-bottom: 32px; }
+#open-source .section-header { margin-bottom: 32px; align-items: center; justify-content: flex-start; gap: 24px; }
 #open-source .section-subtitle { max-width: 62ch; }
+.github-emblem { flex: 0 0 auto; width: clamp(74px, 9vw, 114px); aspect-ratio: 1; perspective: 700px; }
+.github-emblem:focus-visible { outline: 3px solid #3024b7; outline-offset: 8px; border-radius: 25%; }
+.github-emblem-face {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 25%; border: 1px solid #aaa1d1;
+  background: linear-gradient(145deg, #514b73, #211e38 47%, #151126);
+  box-shadow: 1px 2px 0 #8881a8, 3px 4px 0 #554d78, 6px 8px 0 #30284e, 11px 16px 24px #22185036, inset 0 1px 2px #ffffff70;
+  transform: rotateX(var(--gh-rx, 8deg)) rotateY(var(--gh-ry, -13deg));
+  transition: transform .24s ease, box-shadow .24s ease; transform-style: preserve-3d;
+}
+.github-emblem-face::before { content: ''; position: absolute; inset: 7%; border: 1px solid #ffffff26; border-radius: 20%; }
+.github-emblem-face svg { width: 54%; height: 54%; fill: #fff; transform: translateZ(14px); filter: drop-shadow(0 3px 2px #0006); }
+.github-emblem:hover .github-emblem-face { box-shadow: 1px 2px 0 #aaa2d3, 4px 6px 0 #554d78, 8px 12px 0 #30284e, 14px 21px 28px #22185045, inset 0 1px 2px #ffffff70; }
 .contribution-list { border: 1px solid #c9c0ed; border-radius: 22px; background: #ffffffb8; overflow: hidden; }
 .contribution-list > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 3vw, 34px); cursor: pointer; list-style: none; color: #211765; font-weight: 700; }
 .contribution-list > summary::-webkit-details-marker { display: none; }
@@ -3493,7 +3506,8 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
 .contribution-card a { margin-top: auto; padding-top: 8px; color: #3024b7; font-weight: 700; font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; }
 .contribution-card a:focus-visible { outline: 2px solid #3024b7; outline-offset: 4px; }
 @media (max-width: 700px) { .contribution-grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .contribution-toggle::after { transition: none; } }
+@media (max-width: 520px) { #open-source .section-header { flex-wrap: nowrap; gap: 16px; } .github-emblem { width: 64px; } }
+@media (prefers-reduced-motion: reduce) { .contribution-toggle::after, .github-emblem-face { transition: none; } }
 #metrics > .container { display: block; }
 #metrics .section-header { max-width: 850px; margin-bottom: 42px; }
 #metrics .metrics-grid {
@@ -3573,60 +3587,6 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
     })();
   </script>
 
-  <div class="scroll-sculpture" data-scroll-logo="python" aria-hidden="true">
-    <div class="scroll-tile">
-      <span class="tile-layer" style="--depth: 0.0px"></span>
-      <span class="tile-layer" style="--depth: 1.5px"></span>
-      <span class="tile-layer" style="--depth: 3.0px"></span>
-      <span class="tile-layer" style="--depth: 4.5px"></span>
-      <span class="tile-layer" style="--depth: 6.0px"></span>
-      <span class="tile-layer" style="--depth: 7.5px"></span>
-      <span class="tile-layer" style="--depth: 9.0px"></span>
-      <span class="tile-layer" style="--depth: 10.5px"></span>
-      <span class="tile-layer" style="--depth: 12.0px"></span>
-      <span class="tile-layer" style="--depth: 13.5px"></span>
-      <span class="tile-layer" style="--depth: 15.0px"></span>
-      <span class="tile-layer" style="--depth: 16.5px"></span>
-      <span class="tile-layer" style="--depth: 18.0px"></span>
-      <span class="tile-front"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#3776ab" stroke="#c4eaff" stroke-width=".7" d="M49 9C28 9 29 17 29 17v13h22v4H20S8 33 8 50s11 17 11 17h8V55s-1-12 12-12h22s11 0 11-11V20S74 9 49 9Z"/><circle cx="39" cy="20" r="3" fill="white"/><path fill="#ffdb4d" stroke="#fff1ad" stroke-width=".7" d="M51 91c21 0 20-8 20-8V70H49v-4h31s12 1 12-16-11-17-11-17h-8v12s1 12-12 12H39s-11 0-11 11v12s-2 11 23 11Z"/><circle cx="61" cy="80" r="3" fill="white"/></svg></span>
-    </div>
-  </div>
-  <div class="scroll-sculpture" data-scroll-logo="vscode" aria-hidden="true">
-    <div class="scroll-tile">
-      <span class="tile-layer" style="--depth: 0.0px"></span>
-      <span class="tile-layer" style="--depth: 1.5px"></span>
-      <span class="tile-layer" style="--depth: 3.0px"></span>
-      <span class="tile-layer" style="--depth: 4.5px"></span>
-      <span class="tile-layer" style="--depth: 6.0px"></span>
-      <span class="tile-layer" style="--depth: 7.5px"></span>
-      <span class="tile-layer" style="--depth: 9.0px"></span>
-      <span class="tile-layer" style="--depth: 10.5px"></span>
-      <span class="tile-layer" style="--depth: 12.0px"></span>
-      <span class="tile-layer" style="--depth: 13.5px"></span>
-      <span class="tile-layer" style="--depth: 15.0px"></span>
-      <span class="tile-layer" style="--depth: 16.5px"></span>
-      <span class="tile-layer" style="--depth: 18.0px"></span>
-      <span class="tile-front"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#e9faff" d="M72 8 95 19v62L72 92 31 61 13 75 5 71V29l8-4 18 14Zm0 20L44 50l28 22ZM13 37v26l14-13Z"/><path fill="#b8e8ff" d="M72 8v84l23-11V19Z"/></svg></span>
-    </div>
-  </div>
-  <div class="scroll-sculpture" data-scroll-logo="cpp" aria-hidden="true">
-    <div class="scroll-tile">
-      <span class="tile-layer" style="--depth: 0.0px"></span>
-      <span class="tile-layer" style="--depth: 1.5px"></span>
-      <span class="tile-layer" style="--depth: 3.0px"></span>
-      <span class="tile-layer" style="--depth: 4.5px"></span>
-      <span class="tile-layer" style="--depth: 6.0px"></span>
-      <span class="tile-layer" style="--depth: 7.5px"></span>
-      <span class="tile-layer" style="--depth: 9.0px"></span>
-      <span class="tile-layer" style="--depth: 10.5px"></span>
-      <span class="tile-layer" style="--depth: 12.0px"></span>
-      <span class="tile-layer" style="--depth: 13.5px"></span>
-      <span class="tile-layer" style="--depth: 15.0px"></span>
-      <span class="tile-layer" style="--depth: 16.5px"></span>
-      <span class="tile-layer" style="--depth: 18.0px"></span>
-      <span class="tile-front"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#1762a1" stroke="#e7f8ff" stroke-width="2" d="m50 5 39 22v46L50 95 11 73V27Z"/><path d="M60 32a24 24 0 1 0 0 36" fill="none" stroke="white" stroke-width="10"/><path d="M66 43v14m-7-7h14m10-7v14m-7-7h14" stroke="white" stroke-width="4"/></svg></span>
-    </div>
-  </div>
 
   <!-- Ambient Mouse Spotlight & Grain Texture -->
   <div class="ambient-spotlight" aria-hidden="true"></div>
@@ -3869,11 +3829,11 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
         <div class="section-header">
           <div class="section-title-wrap">
             <h2 class="section-title" id="open-source-title">Open source contributions</h2>
-            <p class="section-subtitle">Teaching examples and Python exercises contributed to the S-AI-Projects fork of Data Science for Beginners.</p>
           </div>
+          <a class="github-emblem" href="https://github.com/shashank-injeti" target="_blank" rel="noopener noreferrer" aria-label="Visit Shashank Injeti’s GitHub profile"><div class="github-emblem-face"><svg viewBox="0 0 24 24"><path d="M12 .297a12 12 0 0 0-3.793 23.386c.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.006 0c2.291-1.552 3.297-1.23 3.297-1.23.653 1.652.242 2.873.119 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.294c0 .319.192.694.801.576A12.002 12.002 0 0 0 12 .297z"/></svg></div></a>
         </div>
         <details class="contribution-list">
-          <summary><span>Pull requests <small>10 contributions · Select to explore</small></span><span class="contribution-toggle" aria-hidden="true"></span></summary>
+          <summary><span>S-AI-Projects fork of Data Science for Beginners <small>Click on the + icon to view contributions</small></span><span class="contribution-toggle" aria-hidden="true"></span></summary>
           <div class="contribution-grid">
             <article class="contribution-card"><span class="contribution-meta">R39-T011 · PR #83</span><h3>Applied scenario checker</h3><p>Introduces a structured exercise for identifying an asset, threat, control, and remaining risk in data science scenarios.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/83" target="_blank" rel="noopener noreferrer" aria-label="View pull request 83: Applied scenario checker">View pull request #83</a></article>
             <article class="contribution-card"><span class="contribution-meta">R39-T012 · PR #96</span><h3>Category summaries for communication</h3><p>Shows how to keep category counts and totals aligned when presenting filtered data.</p><a href="https://github.com/S-AI-Projects/Data-Science-For-Beginners/pull/96" target="_blank" rel="noopener noreferrer" aria-label="View pull request 96: Category summaries for communication">View pull request #96</a></article>
@@ -4106,10 +4066,6 @@ body:has(#site-arrival:not([hidden])) .cartoon-greeting {
 
           <a href="mailto:injshashank@gmail.com" class="contact-email">injshashank@gmail.com</a>
           <div class="retro-scene">
-            <div class="tile-dock" id="tile-dock" aria-hidden="true">
-              <span class="tile-landing"></span><span class="tile-landing"></span><span class="tile-landing"></span>
-            </div>
-
             <div class="retro-computer" id="retro-computer">
               <div class="retro-monitor">
                 <div class="retro-screen">
@@ -4529,33 +4485,6 @@ async def route_interdepartmental_request(
   </script>
 
 
-
-<script>
-(() => {
-  const dock = document.getElementById('tile-dock');
-  const tiles = [...document.querySelectorAll('[data-scroll-logo]')];
-  if (!dock || !tiles.length) return;
-
-  const names = { python: 'Python', vscode: 'Visual Studio Code', cpp: 'C++' };
-  dock.replaceChildren(...tiles);
-  dock.removeAttribute('aria-hidden');
-  dock.setAttribute('role', 'group');
-  dock.setAttribute('aria-label', 'Technology icons');
-  tiles.forEach(tile => {
-    tile.dataset.settled = 'true';
-    tile.removeAttribute('tabindex');
-    tile.removeAttribute('aria-hidden');
-    tile.setAttribute('role', 'img');
-    tile.setAttribute('aria-label', names[tile.dataset.scrollLogo] + ' technology icon');
-  });
-  const entrance = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    dock.classList.add('tiles-arrived');
-    entrance.disconnect();
-  }, { threshold: .5 });
-  entrance.observe(dock);
-})();
-</script>
 
 <script>
 (() => {
@@ -5100,6 +5029,36 @@ async def route_interdepartmental_request(
       close();
     }
   });
+})();
+</script>
+
+<script>
+(() => {
+  const emblem = document.querySelector('.github-emblem');
+  const face = emblem?.querySelector('.github-emblem-face');
+  if (!face) return;
+  const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame = 0, rx = 0, ry = 0;
+  emblem.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType === 'touch') return;
+    const rect = emblem.getBoundingClientRect();
+    rx = 8 - ((event.clientY - rect.top) / rect.height - .5) * 22;
+    ry = -13 + ((event.clientX - rect.left) / rect.width - .5) * 28;
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      face.style.setProperty('--gh-rx', rx + 'deg');
+      face.style.setProperty('--gh-ry', ry + 'deg');
+    });
+  }, { passive: true });
+  function reset() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    face.style.removeProperty('--gh-rx');
+    face.style.removeProperty('--gh-ry');
+  }
+  emblem.addEventListener('pointerleave', reset);
+  emblem.addEventListener('pointercancel', reset);
+  motion.addEventListener('change', reset);
 })();
 </script>
 
