@@ -3975,7 +3975,7 @@
 
     .site-header .brand-logo {
       color: var(--v2-ink);
-      font: 650 .88rem/1.3 var(--font-sans);
+      font: 400 .88rem/1.3 var(--font-sans);
     }
 
     .brand-monogram {
@@ -7112,8 +7112,8 @@
        ========================================================================= -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#hero" class="brand-logo" aria-label="Shashank Injeti, home">
-        <span>Shashank Injeti</span>
+      <a href="#hero" class="brand-logo" aria-label="AI/ML Student, home">
+        <span>AI/ML Student</span>
       </a>
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
@@ -7146,7 +7146,6 @@
     <section class="hero-section" id="hero">
       <div class="container hero-intro">
         <div class="hero-headline">
-          <p class="hero-kicker">Software engineering &amp; AI/ML student</p>
           <h1 class="hero-title"><span class="name-hover-zone"><span class="name-hover-face"><span>Shashank</span>
                 <em>Injeti.</em></span></span></h1>
           <p class="hero-tagline">I build interactive tools to explore how AI works.</p>
@@ -7157,7 +7156,6 @@
             <a href="#works" class="btn-primary">Explore projects</a>
             <a href="#contact" class="btn-secondary">Get in touch</a>
           </div>
-          <p class="hero-availability"><span class="status-pulse" aria-hidden="true"></span> Open for internships</p>
         </div>
 
         <figure class="hero-visual" data-cartoon>
@@ -8501,7 +8499,6 @@ async def route_interdepartmental_request(
         }
       }
       register('.site-header', 'header', .84, 15, 1);
-      register('#hero .hero-kicker', 'type', .84, 8, 2);
       register('#hero .hero-title', 'type', .69, 31, 2);
       register('#hero .hero-tagline', 'type', .86, 12, 2);
       register('#hero .hero-curiosity', 'type', .87, 9, 1);
@@ -8510,7 +8507,6 @@ async def route_interdepartmental_request(
       groups.push({ element: document.querySelector('#hero .hero-visual'), kind: 'backdrop', arrive: .79, count: 14, shade: 1, opacity: -1, targetsOnly: true });
       groups.push({ element: document.querySelector('#hero'), kind: 'grid', arrive: .86, count: 10, shade: 0, opacity: -1, targetsOnly: true });
       register('#hero .hero-cta-group a', 'edge', .90, 5, 1);
-      register('#hero .hero-availability', 'type', .91, 5, 3);
 
 
       const inactive = [...document.body.children].filter(item =>
@@ -9096,7 +9092,7 @@ async def route_interdepartmental_request(
         const steps = 44;
         const speed = Math.hypot(vx, vy);
         const angleVel = Math.atan2(vy, vx);
-        const stretch = Math.min(speed * 0.012, 0.28);
+        const stretch = Math.min(speed * 0.009, 0.20);
         const cosA = Math.cos(angleVel);
         const sinA = Math.sin(angleVel);
 
@@ -9104,9 +9100,9 @@ async def route_interdepartmental_request(
         for (let i = 0; i < steps; i++) {
           const a = (i / steps) * Math.PI * 2;
           const wobble =
-            Math.sin(a * 3 + time * 2.6) * 0.075 +
-            Math.cos(a * 5 - time * 3.4) * 0.045 +
-            Math.sin(a * 2 + time * 1.7) * 0.055;
+            Math.sin(a * 3 + time * 2.0) * 0.055 +
+            Math.cos(a * 5 - time * 2.5) * 0.030 +
+            Math.sin(a * 2 + time * 1.4) * 0.040;
           const localR = r * (1 + wobble);
           let lx = Math.cos(a) * localR;
           let ly = Math.sin(a) * localR;
@@ -9120,7 +9116,7 @@ async def route_interdepartmental_request(
             lx = sx * cosA - sy * sinA;
             ly = sx * sinA + sy * cosA;
           }
-          pts.push({ x: cx + lx, y: cy + ly });
+          pts.push({ x: cx + lx * 0.82, y: cy + ly });
         }
 
         mCtx.beginPath();
@@ -9150,8 +9146,8 @@ async def route_interdepartmental_request(
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
-        const posFollow = 1 - Math.exp(-16 * dt);
-        const radFollow = 1 - Math.exp(-(active ? 11 : 8) * dt);
+        const posFollow = 1 - Math.exp(-12 * dt);
+        const radFollow = 1 - Math.exp(-(active ? 9 : 7) * dt);
 
         prevX = currX;
         prevY = currY;
@@ -9160,7 +9156,7 @@ async def route_interdepartmental_request(
         velX = (currX - prevX) / Math.max(dt, 0.008);
         velY = (currY - prevY) / Math.max(dt, 0.008);
 
-        const desiredR = active ? Math.max(64, Math.min(width, height) * 0.27) : 0;
+        const desiredR = active ? Math.max(64, Math.min(width, height) * 0.25) : 0;
         targetRadius += (desiredR - targetRadius) * radFollow;
         radius = targetRadius;
 
@@ -9179,7 +9175,7 @@ async def route_interdepartmental_request(
         // Decay trail droplets smoothly
         for (let i = trail.length - 1; i >= 0; i--) {
           trail[i].life -= dt * 2.2;
-          trail[i].r *= (1 - dt * 1.6);
+          trail[i].r *= Math.exp(-dt * 1.6);
           if (trail[i].life <= 0 || trail[i].r < 2) {
             trail.splice(i, 1);
           }
@@ -9199,13 +9195,17 @@ async def route_interdepartmental_request(
           for (let i = 0; i < trail.length; i++) {
             const drop = trail[i];
             const dr = drop.r;
-            const g = mCtx.createRadialGradient(drop.x, drop.y, dr * 0.35, drop.x, drop.y, dr);
+            mCtx.save();
+            mCtx.translate(drop.x, drop.y);
+            mCtx.scale(0.82, 1);
+            const g = mCtx.createRadialGradient(0, 0, dr * 0.35, 0, 0, dr);
             g.addColorStop(0, 'rgba(255, 255, 255, ' + Math.min(1, drop.life * 0.95).toFixed(3) + ')');
             g.addColorStop(1, 'rgba(255, 255, 255, 0)');
             mCtx.fillStyle = g;
             mCtx.beginPath();
-            mCtx.arc(drop.x, drop.y, dr, 0, Math.PI * 2);
+            mCtx.arc(0, 0, dr, 0, Math.PI * 2);
             mCtx.fill();
+            mCtx.restore();
           }
 
           // Draw main organic wobbling liquid puddle onto mask
@@ -9427,7 +9427,7 @@ async def route_interdepartmental_request(
         const steps = 44;
         const speed = Math.hypot(vx, vy);
         const angleVel = Math.atan2(vy, vx);
-        const stretch = Math.min(speed * 0.012, 0.28);
+        const stretch = Math.min(speed * 0.009, 0.20);
         const cosA = Math.cos(angleVel);
         const sinA = Math.sin(angleVel);
 
@@ -9435,9 +9435,9 @@ async def route_interdepartmental_request(
         for (let i = 0; i < steps; i++) {
           const a = (i / steps) * Math.PI * 2;
           const wobble =
-            Math.sin(a * 3 + time * 2.6) * 0.075 +
-            Math.cos(a * 5 - time * 3.4) * 0.045 +
-            Math.sin(a * 2 + time * 1.7) * 0.055;
+            Math.sin(a * 3 + time * 2.0) * 0.055 +
+            Math.cos(a * 5 - time * 2.5) * 0.030 +
+            Math.sin(a * 2 + time * 1.4) * 0.040;
           const localR = r * (1 + wobble);
           let lx = Math.cos(a) * localR;
           let ly = Math.sin(a) * localR;
@@ -9449,7 +9449,7 @@ async def route_interdepartmental_request(
             lx = sx * cosA - sy * sinA;
             ly = sx * sinA + sy * cosA;
           }
-          pts.push({ x: cx + lx, y: cy + ly });
+          pts.push({ x: cx + lx * 0.82, y: cy + ly });
         }
 
         mCtx.beginPath();
@@ -9474,8 +9474,8 @@ async def route_interdepartmental_request(
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
-        const posFollow = 1 - Math.exp(-16 * dt);
-        const radFollow = 1 - Math.exp(-(active ? 11 : 8) * dt);
+        const posFollow = 1 - Math.exp(-12 * dt);
+        const radFollow = 1 - Math.exp(-(active ? 9 : 7) * dt);
 
         prevX = currX;
         prevY = currY;
@@ -9484,7 +9484,7 @@ async def route_interdepartmental_request(
         velX = (currX - prevX) / Math.max(dt, 0.008);
         velY = (currY - prevY) / Math.max(dt, 0.008);
 
-        const desiredR = active ? Math.max(64, Math.min(artW, artH) * 0.27) : 0;
+        const desiredR = active ? Math.max(64, Math.min(artW, artH) * 0.25) : 0;
         targetRadius += (desiredR - targetRadius) * radFollow;
         radius = targetRadius;
 
@@ -9495,7 +9495,7 @@ async def route_interdepartmental_request(
         }
         for (let i = trail.length - 1; i >= 0; i--) {
           trail[i].life -= dt * 2.2;
-          trail[i].r *= (1 - dt * 1.6);
+          trail[i].r *= Math.exp(-dt * 1.6);
           if (trail[i].life <= 0 || trail[i].r < 2) trail.splice(i, 1);
         }
 
@@ -9519,13 +9519,17 @@ async def route_interdepartmental_request(
           for (let i = 0; i < trail.length; i++) {
             const drop = trail[i];
             const dr = drop.r;
-            const g = mCtx.createRadialGradient(drop.x, drop.y, dr * 0.35, drop.x, drop.y, dr);
+            mCtx.save();
+            mCtx.translate(drop.x, drop.y);
+            mCtx.scale(0.82, 1);
+            const g = mCtx.createRadialGradient(0, 0, dr * 0.35, 0, 0, dr);
             g.addColorStop(0, 'rgba(255, 255, 255, ' + Math.min(1, drop.life * 0.95).toFixed(3) + ')');
             g.addColorStop(1, 'rgba(255, 255, 255, 0)');
             mCtx.fillStyle = g;
             mCtx.beginPath();
-            mCtx.arc(drop.x, drop.y, dr, 0, Math.PI * 2);
+            mCtx.arc(0, 0, dr, 0, Math.PI * 2);
             mCtx.fill();
+            mCtx.restore();
           }
           if (radius > 0.5) drawOrganicBlob(currX, currY, radius, velX * 0.08, velY * 0.08, now * 0.001);
 
