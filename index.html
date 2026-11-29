@@ -7055,14 +7055,12 @@
     @media (max-width: 800px) { .resting-iron-divider { --figure-size: min(42px, calc((100vw - 48px) / 13)); --figure-gap: clamp(0px, calc((100vw - 594px) / 12), 10px); padding-left: 24px; } }
     @media (prefers-reduced-motion: reduce) { .resting-hero-leg-left, .resting-hero-leg-right { animation: none; } }
   </style>
+  <style id="cursor-arrival-style">.site-arrival { background: #000; }</style>
 </head>
 
 <body>
   <div id="site-arrival" class="site-arrival" hidden>
     <canvas aria-hidden="true"></canvas>
-    <div class="arrival-welcome" aria-hidden="true">
-      <span class="welcome-face" data-text="Welcome">Welcome</span>
-    </div>
   </div>
   <script>
     (() => {
@@ -7077,7 +7075,7 @@
         return;
       }
       const exit = () => overlay.dispatchEvent(new Event('arrival:end'));
-      const fallback = setTimeout(exit, 3500);
+      const fallback = setTimeout(exit, 8000);
       overlay.addEventListener('arrival:end', () => {
         clearTimeout(fallback);
         overlay.remove();
@@ -8381,451 +8379,95 @@ async def route_interdepartmental_request(
   </script>
 
 
-  <script>
+  <script id="cursor-arrival-animation">
     (() => {
       const overlay = document.getElementById('site-arrival');
       if (!overlay || overlay.hidden) return;
       const canvas = overlay.querySelector('canvas');
-      const picture = document.querySelector('#hero .hero-visual[data-cartoon] img');
+      const ctx = canvas.getContext('2d');
+      const mask = document.createElement('canvas');
+      const ink = mask.getContext('2d');
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       const close = () => overlay.dispatchEvent(new Event('arrival:end'));
-      const context = canvas.getContext('2d', { alpha: true });
-      if (!context || motion.matches || document.hidden) {
-        close();
-        return;
-      }
-
-      const duration = 2400;
-      const clamp = (x, min = 0, max = 1) => Math.max(min, Math.min(max, x));
-      const mix = (a, b, time) => a + (b - a) * time;
-      const ease = time => time * time * (3 - 2 * time);
-      const stage = (time, from, to) => ease(clamp((time - from) / (to - from)));
-      const palette = [
-        { base: '#ded3ff', liquid: '#c6b6ee' },
-        { base: '#a68cef', liquid: '#ab92f2' },
-        { base: '#6846cf', liquid: '#7151dc' },
-        { base: '#bdde52', liquid: '#c8e56d' },
-        { base: '#302a42', liquid: '#51465e' },
-        { base: '#cf6762', liquid: '#dc8c85' },
+      if (!ctx || !ink || motion.matches || document.hidden) { close(); return; }
+      const duration = 5200;
+      const paths = [
+        {from:[-.14,.23], c1:[.08,.12], c2:[.14,.36], to:[.39,.31], delay:0},
+        {from:[1.13,.12], c1:[.94,.06], c2:[.85,.25], to:[.63,.28], delay:.04},
+        {from:[-.10,.78], c1:[.11,.95], c2:[.24,.73], to:[.40,.64], delay:.09},
+        {from:[1.12,.82], c1:[.95,.91], c2:[.80,.68], to:[.61,.66], delay:.12},
+        {from:[.48,-.15], c1:[.37,.04], c2:[.53,.23], to:[.50,.48], delay:.16},
+        {from:[-.12,.50], c1:[.08,.46], c2:[.22,.56], to:[.34,.50], delay:.06},
+        {from:[1.12,.50], c1:[.94,.42], c2:[.79,.52], to:[.68,.49], delay:.10},
+        {from:[.50,1.14], c1:[.63,.96], c2:[.46,.79], to:[.50,.62], delay:.14}
       ];
-
-      function tile(size) {
-        const surface = document.createElement('canvas');
-        surface.width = surface.height = size;
-        return surface;
+      let w=0,h=0,dpr=1,frame=0,start=0,stopped=false;
+      const clamp=x=>Math.max(0,Math.min(1,x));
+      const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+      function fit(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=mask.width=Math.round(w*dpr);canvas.height=mask.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ink.setTransform(dpr,0,0,dpr,0,0);paths.forEach(p=>p.previous=null)}
+      function point(p,t){const u=1-t;return {x:(u*u*u*p.from[0]+3*u*u*t*p.c1[0]+3*u*t*t*p.c2[0]+t*t*t*p.to[0])*w,y:(u*u*u*p.from[1]+3*u*u*t*p.c1[1]+3*u*t*t*p.c2[1]+t*t*t*p.to[1])*h}}
+      const cursorPixels = [
+        '#........', '##.......', '#w#......', '#ww#.....', '#www#....', '#wwww#...',
+        '#wwwww#..', '#wwwwww#.', '#wwwwww##', '#www##...', '#ww#ww#..', '#w#.#w#..', '##..#ww#.', '#....##..'
+      ];
+      function cursor(x,y,opacity) {
+        ctx.save(); ctx.translate(Math.round(x),Math.round(y)); ctx.globalAlpha=opacity;
+        ctx.shadowColor='rgba(20,17,28,.18)'; ctx.shadowBlur=3; ctx.shadowOffsetY=2;
+        for (let row=0;row<cursorPixels.length;row++) for (let col=0;col<cursorPixels[row].length;col++) {
+          const pixel=cursorPixels[row][col]; if(pixel==='.')continue;
+          ctx.fillStyle=pixel==='#'?'#17151a':'#fffdf8'; ctx.fillRect(col*2,row*2,2,2);
+        }
+        ctx.restore();
       }
-      function makeSphereSprite(baseHex) {
-        const size = 112;
-        const surface = tile(size);
-        const brush = surface.getContext('2d');
-        const image = brush.createImageData(size, size);
-        const radius = size / 2 - 2;
-        const halfSize = size / 2;
-        const toLinear = color => color <= .04045 ? color / 12.92 : ((color + .055) / 1.055) ** 2.4;
-        const toSRGB = color => {
-          const level = Math.min(1, Math.max(0, color));
-          return 255 * (level <= .0031308 ? level * 12.92 : 1.055 * level ** (1 / 2.4) - .055);
-        };
-
-        let hex = baseHex.replace(/^#/, '');
-        if (hex.length === 3) hex = [...hex].map(char => char + char).join('');
-        const albedo = [0, 2, 4].map(offset => toLinear(parseInt(hex.slice(offset, offset + 2), 16) / 255));
-        const unit = (x, y, z) => {
-          const length = Math.hypot(x, y, z);
-          return [x / length, y / length, z / length];
-        };
-        const key = unit(-.55, -.65, .71);
-        const fill = unit(.55, .48, .59);
-        const backLight = unit(.86, .24, -.44);
-
-
-        // Bake an orthographic hemisphere once. Each pixel has a unit surface normal;
-        // highlights, the terminator and bounce light all follow the same geometry.
-        for (let y = 0; y < size; y++) {
-          const pixelY = y + .5 - halfSize;
-          for (let x = 0; x < size; x++) {
-            const pixelX = x + .5 - halfSize;
-            const distance = Math.hypot(pixelX, pixelY);
-            if (distance >= radius + .5) continue;
-            const denominator = Math.max(radius, distance);
-            const nx = pixelX / denominator;
-            const ny = pixelY / denominator;
-            const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
-            const light = direction => Math.max(0, nx * direction[0] + ny * direction[1] + nz * direction[2]);
-            const diffuse = .15 + .84 * light(key) + .16 * light(fill);
-            // Diffuse-only shading gives the spheres a soft, chalky matte finish.
-            const shine = 0;
-            const rim = (1 - nz) ** 2.45 * (.016 + .24 * light(backLight));
-            const index = (y * size + x) * 4;
-            image.data[index] = toSRGB(albedo[0] * diffuse + shine + rim * .56);
-            image.data[index + 1] = toSRGB(albedo[1] * diffuse + shine * .97 + rim * .51);
-            image.data[index + 2] = toSRGB(albedo[2] * diffuse + shine * .94 + rim * .89);
-            image.data[index + 3] = 255 * Math.min(1, radius + .5 - distance);
+      function liquidBlob(x,y,r,time,phase) {
+        const points=[];
+        for(let i=0;i<32;i++) {
+          const a=i*Math.PI*2/32;
+          const wobble=1+.10*Math.sin(a*3+time*.0021+phase)+.045*Math.cos(a*5-time*.0017+phase);
+          points.push({x:x+Math.cos(a)*r*wobble,y:y+Math.sin(a)*r*wobble*.88});
+        }
+        ink.beginPath();let last=points[points.length-1],first=points[0];ink.moveTo((last.x+first.x)/2,(last.y+first.y)/2);
+        for(let i=0;i<points.length;i++){let q=points[i],next=points[(i+1)%points.length];ink.quadraticCurveTo(q.x,q.y,(q.x+next.x)/2,(q.y+next.y)/2)}
+        ink.closePath();ink.fillStyle='#fff';ink.fill();
+      }
+      // After entering, each cursor takes a separate strip and sweeps across it.
+      // The strips overlap, so the black cover is fully erased by the cursors.
+      const lanes = [1,2,5,6,3,4,0,7];
+      function cursorPosition(p,index,t) {
+        const entryDelay=p.delay*.6;
+        if(t<entryDelay)return null;
+        if(t<.37)return point(p,ease((t-entryDelay)/(.37-entryDelay)));
+        const origin=point(p,1), laneY=(lanes[index]+.5)*h/8;
+        const fromLeft=index%2===0, startX=fromLeft?0:w, endX=fromLeft?w:0;
+        if(t<.55){const f=ease((t-.37)/.18);return {x:origin.x+(startX-origin.x)*f,y:origin.y+(laneY-origin.y)*f};}
+        const f=ease((t-.55)/.45);return {x:startX+(endX-startX)*f,y:laneY};
+      }
+      function draw(now){
+        if(stopped||!overlay.isConnected)return;
+        start ||= now;
+        const t=clamp((now-start)/duration), radius=Math.max(42,h*.10);
+        paths.forEach((p,index)=>{
+          const pos=cursorPosition(p,index,t);if(!pos)return;
+          const wave=1+.09*Math.sin(t*12+index*1.3), r=radius*wave;
+          if(p.previous){ink.globalCompositeOperation='source-over';ink.strokeStyle='#fff';ink.lineWidth=r*1.8;ink.lineCap='round';ink.lineJoin='round';ink.beginPath();ink.moveTo(p.previous.x,p.previous.y);ink.lineTo(pos.x,pos.y);ink.stroke();}
+          liquidBlob(pos.x,pos.y,r,now,index*1.7);
+          const step=Math.floor(t*16);
+          if(step>0 && step<15 && step!==p.lastDrop){
+            const angle=index*2.4+step*2.1,offset=r*(1.10+.12*Math.sin(step));
+            liquidBlob(pos.x+Math.cos(angle)*offset,pos.y+Math.sin(angle)*offset,r*(.10+.025*(step%3)),now,index);
+            p.lastDrop=step;
           }
-        }
-        brush.putImageData(image, 0, 0);
-        return surface;
-      }
-
-      function makeShadowSprite() {
-        const surface = tile(64);
-        const brush = surface.getContext('2d');
-        const gradient = brush.createRadialGradient(32, 30, 0, 32, 30, 31);
-        gradient.addColorStop(0, '#26174765');
-        gradient.addColorStop(.23, '#26174746');
-        gradient.addColorStop(.56, '#26174720');
-        gradient.addColorStop(1, '#26174700');
-        brush.fillStyle = gradient;
-        brush.fillRect(0, 0, 64, 64);
-        return surface;
-      }
-
-      const glyphSurface = tile(42);
-      const glyphInk = glyphSurface.getContext('2d', { willReadFrequently: true });
-      const portraitSurface = tile(160);
-      const portraitInk = portraitSurface.getContext('2d', { willReadFrequently: true });
-      const glyphCache = new Map();
-      let width = 0;
-      let height = 0;
-      let animation = 0;
-      let route = [];
-      let start;
-      let stopped = false;
-
-      const groups = [];
-      function register(selector, kind, arrive, count, shade = 1) {
-        for (const element of document.querySelectorAll(selector)) {
-          groups.push({ element, kind, arrive, count, shade, opacity: -1 });
-        }
-      }
-      register('.site-header', 'header', .84, 15, 1);
-      register('#hero .hero-title', 'type', .69, 31, 2);
-      register('#hero .hero-tagline', 'type', .86, 12, 2);
-      register('#hero .hero-curiosity', 'type', .87, 9, 1);
-      register('#hero .hero-study', 'type', .88, 7, 1);
-      register('#hero .hero-visual', 'portrait', .77, 31, 1);
-      groups.push({ element: document.querySelector('#hero .hero-visual'), kind: 'backdrop', arrive: .79, count: 14, shade: 1, opacity: -1, targetsOnly: true });
-      groups.push({ element: document.querySelector('#hero'), kind: 'grid', arrive: .86, count: 10, shade: 0, opacity: -1, targetsOnly: true });
-      register('#hero .hero-cta-group a', 'edge', .90, 5, 1);
-
-
-      const inactive = [...document.body.children].filter(item =>
-        item !== overlay && !item.inert && !item.matches('script, style, link, noscript')
-      );
-
-      function pointOn(rect, x, y) {
-        return { x: rect.left + rect.width * x, y: rect.top + rect.height * y };
-      }
-      function inView(rect) {
-        return !!rect.width && !!rect.height && rect.right > 0 && rect.left < width &&
-          rect.bottom > 0 && rect.top < height;
-      }
-      function textPoints(element) {
-        const points = [];
-        const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-        const range = document.createRange();
-        while (text.nextNode()) {
-          const node = text.currentNode;
-          const style = getComputedStyle(node.parentElement);
-          if (style.visibility === 'hidden' || style.display === 'none') continue;
-          const font = `${style.fontStyle} ${style.fontWeight} 30px ${style.fontFamily}`;
-          for (let i = 0; i < node.length; i++) {
-            const glyph = node.textContent[i];
-            if (!glyph.trim()) continue;
-            range.setStart(node, i);
-            range.setEnd(node, i + 1);
-            const rect = range.getBoundingClientRect();
-            if (!inView(rect)) continue;
-            const key = font + ' ' + glyph;
-            if (!glyphCache.has(key)) {
-              glyphInk.font = font;
-              glyphInk.textAlign = 'center';
-              glyphInk.textBaseline = 'alphabetic';
-              const size = glyphInk.measureText(glyph);
-              const baseline = 21 + (size.actualBoundingBoxAscent - size.actualBoundingBoxDescent) / 2;
-              glyphInk.clearRect(0, 0, 42, 42);
-              glyphInk.fillText(glyph, 21, baseline);
-              const data = glyphInk.getImageData(0, 0, 42, 42).data;
-              const pixels = [];
-              for (let y = 7; y < 38; y += 3) {
-                for (let x = 4; x < 40; x += 3) {
-                  if (data[(y * 42 + x) * 4 + 3] > 110) {
-                    const point = [clamp(.5 + (x - 21) / Math.max(size.width, 5)), .5 + (y - 21) / 32];
-                    pixels.push(point);
-                    if (data[(y * 42 + x - 2) * 4 + 3] < 110 || data[((y - 2) * 42 + x) * 4 + 3] < 110 ||
-                      data[(y * 42 + x + 2) * 4 + 3] < 110 || data[((y + 2) * 42 + x) * 4 + 3] < 110) pixels.push(point, point);
-                  }
-                }
-              }
-              glyphCache.set(key, pixels.length ? pixels : [[.5, .5]]);
-            }
-            points.push(glyphCache.get(key).map(([x, y]) => pointOn(rect, x, y)));
-          }
-        }
-        return points;
-      }
-      function portraitPoints() {
-        if (!picture?.naturalWidth || !portraitInk) return [];
-        const style = getComputedStyle(picture);
-        const rect = picture.getBoundingClientRect();
-        if (!inView(rect)) return [];
-        const px = parseFloat(style.paddingLeft) || 0;
-        const py = parseFloat(style.paddingTop) || 0;
-        const availableX = rect.width - px - (parseFloat(style.paddingRight) || 0);
-        const availableY = rect.height - py - (parseFloat(style.paddingBottom) || 0);
-        const fit = style.objectFit;
-        const scale = fit === 'cover'
-          ? Math.max(availableX / picture.naturalWidth, availableY / picture.naturalHeight)
-          : Math.min(availableX / picture.naturalWidth, availableY / picture.naturalHeight);
-        const imageWidth = fit === 'fill' ? availableX : picture.naturalWidth * scale;
-        const imageHeight = fit === 'fill' ? availableY : picture.naturalHeight * scale;
-        const position = style.objectPosition.split(/ +/);
-        const anchor = (value, distance) => value.endsWith('%')
-          ? (parseFloat(value) / 100) * distance
-          : parseFloat(value) || 0;
-        const area = {
-          left: rect.left + px + anchor(position[0] || '50%', availableX - imageWidth),
-          top: rect.top + py + anchor(position[1] || '50%', availableY - imageHeight),
-          width: imageWidth,
-          height: imageHeight
-        };
-        portraitInk.clearRect(0, 0, 160, 160);
-        portraitInk.drawImage(picture, 0, 0, 160, 160);
-        const data = portraitInk.getImageData(0, 0, 160, 160).data;
-        const points = [];
-        const contour = [];
-        const frame = groupFrame();
-        for (let y = 2; y < 158; y += 2) {
-          for (let x = 2; x < 158; x += 2) {
-            const pixel = (y * 160 + x) * 4;
-            if (data[pixel + 3] < 190) continue;
-            const point = pointOn(area, x / 159, y / 159);
-            if (point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom) {
-              if (point.x < frame.left || point.x > frame.right || point.y < frame.top || point.y > frame.bottom) continue;
-              const [red, green, blue] = data.slice(pixel, pixel + 3);
-              point.shade = red > green * 1.45 && red > blue * 1.15 ? 5 : (red + green + blue < 300 ? 4 : 1);
-              points.push(point);
-              if (data[(y * 160 + x - 2) * 4 + 3] < 190 || data[(y * 160 + x + 2) * 4 + 3] < 190 ||
-                data[((y - 2) * 160 + x) * 4 + 3] < 190 || data[((y + 2) * 160 + x) * 4 + 3] < 190) contour.push(point);
-            }
-          }
-        }
-        return { points, contour };
-      }
-      function groupFrame() { return document.querySelector('#hero .hero-visual').getBoundingClientRect(); }
-
-      function sampleGroup(group, rect, count) {
-        if (group.kind === 'type') {
-          const glyphs = textPoints(group.element);
-          if (glyphs.length) {
-            return Array.from({ length: count }, (_, index) => {
-              const glyph = glyphs[Math.floor((index + .5) / count * glyphs.length)];
-              return glyph[(index * 5 + Math.floor(glyph.length / 2)) % glyph.length];
-            });
-          }
-        }
-        if (group.kind === 'portrait') {
-          let pixels;
-          try { pixels = portraitPoints(); } catch { pixels = null; }
-          if (pixels?.points?.length) {
-            return Array.from({ length: count }, (_, index) => {
-              const pool = index % 3 !== 0 && pixels.contour.length ? pixels.contour : pixels.points;
-              return pool[(index * 37) % pool.length];
-            });
-          }
-        }
-        if (group.kind === 'backdrop') {
-          const shapes = [...group.element.querySelectorAll('.portrait-shape')].map(el => el.getBoundingClientRect());
-          return Array.from({ length: count }, (_, index) => {
-            if (index % 3 === 0 && shapes.length) {
-              const shape = shapes[index % shapes.length];
-              const angle = index * 2.39996;
-              return pointOn(shape, .5 + .42 * Math.cos(angle), .5 + .42 * Math.sin(angle));
-            }
-            return pointOn(rect, ((index * 37) % 997) / 997, ((index * 71) % 991) / 991);
-          });
-        }
-        if (group.kind === 'grid') {
-          return Array.from({ length: count }, (_, index) => ({
-            x: rect.left + 13 + ((index * 29) % Math.max(1, Math.floor(rect.width / 26))) * 26,
-            y: rect.top + 13 + ((index * 47) % Math.max(1, Math.floor(Math.min(rect.height, height) / 26))) * 26
-          }));
-        }
-        if (group.kind === 'header') {
-          const anchors = [...group.element.querySelectorAll('a, button')].map(el => el.getBoundingClientRect()).filter(inView);
-          if (anchors.length) return Array.from({ length: count }, (_, index) => {
-            const pass = Math.floor(index / anchors.length);
-            return pointOn(anchors[index % anchors.length], [.28, .56, .76][pass % 3], .52);
-          });
-        }
-        return Array.from({ length: count }, (_, index) => {
-          const x = .08 + .84 * (index + .5) / count;
-          const y = [.25, .56, .77][index % 3];
-          return pointOn(rect, x, y);
+          p.previous=pos;
         });
+        ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);overlay.style.background='transparent';ctx.globalCompositeOperation='destination-out';ctx.drawImage(mask,0,0,mask.width,mask.height,0,0,w,h);ctx.globalCompositeOperation='source-over';
+        paths.forEach((p,index)=>{const pos=cursorPosition(p,index,t);if(pos)cursor(pos.x,pos.y,1)});
+        if(t>=1)close();else frame=requestAnimationFrame(draw);
       }
-
-      function fit() {
-        width = overlay.clientWidth;
-        height = overlay.clientHeight;
-        if (!width || !height) return;
-        const density = Math.min(devicePixelRatio || 1, 1.45);
-        canvas.width = Math.ceil(width * density);
-        canvas.height = Math.ceil(height * density);
-        context.setTransform(density, 0, 0, density, 0, 0);
-        const narrow = width < 750;
-        const particles = [];
-        for (const group of groups) {
-          const rect = group.element.getBoundingClientRect();
-          if (!inView(rect)) continue;
-          const count = Math.ceil(group.count * (narrow ? 18 : 42));
-          for (const target of sampleGroup(group, rect, count)) {
-            particles.push({
-              target, group, lane: 0, offset: 0, radius: 0, color: target.shade ?? group.shade,
-              partner: -1,
-              sx: 0, sy: 0, depth: 0, r: 0, alpha: 0, gather: 0,
-            });
-          }
-        }
-        const welcomeGlyphs = textPoints(overlay.querySelector('.welcome-face'));
-        // Some spheres emerge from the actual lettering, while the rest enter from
-        // the edges. Both streams settle into their assigned page elements.
-        // Reverse 3D particle disintegration: particles start in a deep 3D cloud
-        // (or disintegrate outward from WELCOME) and spiral into their exact 2D targets.
-        // Some spheres emerge from the actual lettering, while the rest enter from
-        // the edges. Both streams settle into their assigned page elements.
-        particles.forEach((particle, index) => {
-          const distances = [particle.target.x, width - particle.target.x, particle.target.y, height - particle.target.y];
-          const edge = distances.indexOf(Math.min(...distances));
-          const margin = 40 + (index % 23) * 9;
-          const spread = ((index * 73) % 181) - 90;
-          particle.entryX = edge === 0 ? -margin : edge === 1 ? width + margin : particle.target.x + spread;
-          particle.entryY = edge === 2 ? -margin : edge === 3 ? height + margin : particle.target.y + spread;
-          particle.fromWelcome = welcomeGlyphs.length && index % 3 !== 0;
-          if (particle.fromWelcome) {
-            const glyph = welcomeGlyphs[index % welcomeGlyphs.length];
-            const point = glyph[Math.floor(index / welcomeGlyphs.length) % glyph.length];
-            particle.entryX = point.x;
-            particle.entryY = point.y;
-          }
-          particle.delay = (index % 29) * .002;
-          particle.z = Math.random() * 1.1 - .55;
-          particle.radius = particle.fromWelcome
-            ? .45 + Math.random() * .6
-            : index % 35 === 0
-              ? 4 + Math.random() * (narrow ? 7 : 11)
-              : .8 + Math.pow(Math.random(), 2) * (narrow ? 3 : 4.5);
-          if (particle.group.kind !== 'portrait') particle.color = index % 11 === 0 ? 3 : Math.floor(Math.random() * 3);
-        });
-        // Fixed painter order avoids sorting the dense field on every frame.
-        particles.sort((a, b) => a.z - b.z);
-        route = particles;
-      }
-
-      const sprites = palette.map(item => makeSphereSprite(item.base));
-      const shadow = makeShadowSprite();
-      function move(particle, time) {
-        const reach = stage(time, (particle.fromWelcome ? .31 : .10) + particle.delay, particle.group.arrive);
-        particle.sx = mix(particle.entryX, particle.target.x, reach);
-        particle.sy = mix(particle.entryY, particle.target.y, reach);
-        particle.depth = particle.z * (1 - reach);
-        particle.r = particle.radius * mix(1, particle.fromWelcome ? .55 : .24, reach);
-        const appearing = particle.fromWelcome ? stage(time, .19, .46) : stage(time, .10, .16);
-        particle.alpha = appearing * (1 - stage(time, particle.group.arrive + .005, particle.group.arrive + .12));
-        particle.gather = reach;
-      }
-
-      function draw(now) {
-        if (!overlay.isConnected || stopped) return;
-        start ??= now;
-        const time = clamp((now - start) / duration);
-        context.clearRect(0, 0, width, height);
-        const welcomeFade = stage(time, .20, .50);
-        const pulse = Math.sin(Math.PI * stage(time, .01, .22));
-        const shine = stage(time, .025, .31);
-        overlay.style.setProperty('--welcome-opacity', (1 - welcomeFade).toFixed(3));
-        overlay.style.setProperty('--welcome-pulse', (1 + .025 * pulse).toFixed(3));
-        overlay.style.setProperty('--welcome-brightness', (1 + .08 * pulse).toFixed(3));
-        overlay.style.setProperty('--shine-position', ((1 - shine) * 100).toFixed(1) + '%');
-        overlay.style.setProperty('--shine-opacity', (stage(time, .025, .075) * (1 - stage(time, .28, .36))).toFixed(3));
-        overlay.style.setProperty('--welcome-stretch', (1 + .025 * welcomeFade).toFixed(4));
-        overlay.style.setProperty('--welcome-skew', (.8 * welcomeFade).toFixed(2) + 'deg');
-        const veil = (1 - stage(time, .50, .85)).toFixed(3);
-        overlay.style.setProperty('--arrival-veil', veil);
-        for (const group of groups) {
-          if (group.targetsOnly) continue;
-          const opacity = stage(time, group.arrive - .015, group.arrive + .095).toFixed(3);
-          if (opacity !== group.opacity) {
-            group.element.style.setProperty('--liquid-arrival-opacity', opacity);
-            group.opacity = opacity;
-          }
-        }
-        for (const particle of route) move(particle, time);
-        const colorMix = stage(time, .25, .76);
-        for (const p of route) {
-          if (p.alpha < .01 || p.sx < -3 * p.r || p.sy < -3 * p.r || p.sx > width + 3 * p.r || p.sy > height + 3 * p.r) continue;
-          if (p.radius > 5 && p.gather < .86) {
-            context.globalAlpha = p.alpha * (1 - p.gather * .7);
-            context.drawImage(shadow, p.sx - 1.28 * p.r, p.sy + .36 * p.r, 2.56 * p.r, 1.3 * p.r);
-          }
-          context.globalAlpha = p.alpha * (1 - colorMix);
-          if (colorMix < .99) context.drawImage(sprites[0], p.sx - p.r, p.sy - p.r, 2 * p.r, 2 * p.r);
-          context.globalAlpha = p.alpha * colorMix;
-          if (colorMix > .01) context.drawImage(sprites[p.color], p.sx - p.r, p.sy - p.r, 2 * p.r, 2 * p.r);
-        }
-        context.globalAlpha = 1;
-        if (time >= 1) close();
-        else animation = requestAnimationFrame(draw);
-      }
-
-      const stopOnHidden = () => { if (document.hidden) close(); };
-      const stopOnReduce = () => { if (motion.matches) close(); };
-      const escape = event => { if (event.key === 'Escape') close(); };
-      const stopScroll = event => event.preventDefault();
-      overlay.addEventListener('wheel', stopScroll, { passive: false });
-      overlay.addEventListener('touchmove', stopScroll, { passive: false });
-      overlay.addEventListener('arrival:end', () => {
-        stopped = true;
-        cancelAnimationFrame(animation);
-        for (const group of groups) {
-          group.element.classList.remove('liquid-arrival-target');
-          group.element.style.removeProperty('--liquid-arrival-opacity');
-        }
-        inactive.forEach(item => { item.inert = false; });
-        document.removeEventListener('visibilitychange', stopOnHidden);
-        window.removeEventListener('pagehide', close);
-        window.removeEventListener('resize', fit);
-        window.removeEventListener('keydown', escape);
-        motion.removeEventListener('change', stopOnReduce);
-      }, { once: true });
-      document.addEventListener('visibilitychange', stopOnHidden);
-      document.addEventListener('site:arrival-complete', () => {
-        const shapes = document.querySelector('.portrait-shapes');
-        if (!shapes || motion.matches || document.hidden) return;
-        shapes.classList.add('is-settling');
-        shapes.addEventListener('animationend', () => shapes.classList.remove('is-settling'), { once: true });
-      }, { once: true });
-      window.addEventListener('pagehide', close);
-      window.addEventListener('resize', fit);
-      window.addEventListener('keydown', escape);
-      motion.addEventListener('change', stopOnReduce);
-      inactive.forEach(item => { item.inert = true; });
-      groups.forEach(({ element, targetsOnly }) => { if (!targetsOnly) element.classList.add('liquid-arrival-target'); });
-
-      // Give the font and embedded image one brief chance to settle before targeting them.
-      const assetsReady = Promise.allSettled([
-        document.fonts?.ready,
-        picture?.decode ? picture.decode() : undefined,
-      ]);
-      Promise.race([assetsReady, new Promise(resolve => setTimeout(resolve, 115))]).then(() => {
-        if (stopped) return;
-        try {
-          fit();
-          animation = requestAnimationFrame(draw);
-        } catch {
-          close();
-        }
-      });
+      const onHidden=()=>{if(document.hidden)close()};const onMotion=()=>{if(motion.matches)close()};const onKey=e=>{if(e.key==='Escape')close()};
+      overlay.addEventListener('wheel',e=>e.preventDefault(),{passive:false});overlay.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+      overlay.addEventListener('arrival:end',()=>{stopped=true;cancelAnimationFrame(frame);window.removeEventListener('resize',fit);window.removeEventListener('keydown',onKey);window.removeEventListener('pagehide',close);document.removeEventListener('visibilitychange',onHidden);motion.removeEventListener('change',onMotion)},{once:true});
+      window.addEventListener('resize',fit);window.addEventListener('keydown',onKey);window.addEventListener('pagehide',close);document.addEventListener('visibilitychange',onHidden);motion.addEventListener('change',onMotion);
+      try{fit();frame=requestAnimationFrame(draw)}catch{close()}
     })();
   </script>
 
