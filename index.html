@@ -7073,6 +7073,26 @@
     @media (prefers-reduced-motion:no-preference) { #project-meetmind summary:focus-visible .meetmind-logo-face { transform:rotateX(10deg) rotateY(-12deg); } }
     @media (prefers-reduced-motion:reduce) { .meetmind-logo-face { transform:none; transition:none; } }
   </style>
+  <style id="winter-certificate-style">
+    #hackathons .winter-certificate-link { display:inline-flex; align-items:center; margin-top:14px; padding:8px 14px; border:1px solid currentColor; border-radius:999px; color:var(--text-primary); font:600 .75rem/1.2 var(--font-sans); text-decoration:none; transition:background-color .2s ease, color .2s ease; }
+    #hackathons .winter-certificate-link:hover, #hackathons .winter-certificate-link:focus-visible { background:#141418; color:#fff; }
+    #hackathons .winter-certificate-link:focus-visible { outline:2px solid #5141a8; outline-offset:3px; }
+    @media (prefers-reduced-motion:reduce) { #hackathons .winter-certificate-link { transition:none; } }
+  </style>
+  <style id="hackathon-heading-refinement">
+    #hackathons .section-header { padding-top:clamp(18px,3vw,30px); }
+    #hackathons .section-title { font-family:var(--font-serif); font-size:clamp(2.8rem,4.4vw,3.6rem); font-weight:400; line-height:1.03; letter-spacing:-.025em; text-wrap:balance; }
+    #hackathons .section-subtitle { margin-top:1rem; line-height:1.55; }
+    #hackathons .timeline-item { align-items:start; }
+    #hackathons .timeline-badge-wrap { gap:7px; }
+    #hackathons .timeline-event { font-family:var(--font-sans); font-size:.78rem; font-weight:650; line-height:1.3; letter-spacing:.07em; text-transform:uppercase; }
+    #hackathons .timeline-details h3 { font-family:var(--font-serif); font-size:clamp(1.35rem,2.2vw,1.65rem); font-weight:400; line-height:1.1; letter-spacing:-.015em; margin:0 0 .65rem; }
+    @media (max-width:840px) { #hackathons .section-header { padding-top:0; } #hackathons > .container { gap:clamp(25px,5vw,40px); } }
+    @media (max-width:600px) { #hackathons .section-title { font-size:clamp(2.5rem,11vw,3.4rem); } #hackathons .timeline-item { gap:12px; } #hackathons .icpc-emblem { width:min(112px,100%); margin:5px 0 7px; } }
+  </style>
+  <style id="hackathon-heading-inset">
+    #hackathons .timeline-item { padding-inline:clamp(14px,1.5vw,22px); }
+  </style>
 </head>
 
 <body>
@@ -7614,7 +7634,7 @@
         <div class="timeline-stream">
           <div class="timeline-item">
             <div class="timeline-badge-wrap"><span class="timeline-event">Winter Hacks</span><span class="timeline-year">2026 / Hackathon</span></div>
-            <div class="timeline-details"><h3>Winter Hacks 2026 — MeetMind</h3><p>As team leader, I started MeetMind from scratch, divided the work among four members, and brought their contributions together into one prototype. I connected the app to hosted AI, resolved integration and deployment issues, and launched a public demo on AWS Lambda.</p></div>
+            <div class="timeline-details"><h3>Winter Hacks 2026 — MeetMind</h3><p>As team leader, I started MeetMind from scratch, divided the work among four members, and brought their contributions together into one prototype. I connected the app to hosted AI, resolved integration and deployment issues, and launched a public demo on AWS Lambda.</p><a class="winter-certificate-link" href="winter-hacks-2026-certificate.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Winter Hacks 2026 participation certificate">View certificate</a></div>
             <div class="timeline-highlight"><span>Team lead</span></div>
           </div>
           <!-- Timeline Item 2: ICPC -->
